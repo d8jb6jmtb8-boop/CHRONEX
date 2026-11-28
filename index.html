@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<title>CHRONEX — TIME IS YOURS</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --black:#080808;
+  --dark:#111;
+  --gold:#c5a46d;
+  --white:#f5f3ef;
+  --grey:#999;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--white);font-family:'DM Sans',sans-serif}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+a{text-decoration:none;color:inherit}
+
+header{
+  height:85px;padding:0 7%;display:flex;align-items:center;
+  justify-content:space-between;border-bottom:1px solid #242424;
+  position:sticky;top:0;z-index:20;background:rgba(8,8,8,.96);
+  backdrop-filter:blur(12px)
+}
+.logo{font-family:'Playfair Display',serif;font-size:29px;letter-spacing:5px;color:var(--gold)}
+nav{display:flex;gap:35px;align-items:center}
+nav a{font-size:12px;letter-spacing:2px;color:#ccc;transition:.3s}
+nav a:hover{color:var(--gold)}
+.cart-button{background:transparent;color:var(--gold);border:1px solid var(--gold);padding:11px 17px;font-size:12px;letter-spacing:1px}
+.cart-button:hover{background:var(--gold);color:black}
+
+.hero{
+  min-height:650px;display:flex;align-items:center;padding:80px 10%;
+  background:linear-gradient(90deg,rgba(0,0,0,.94),rgba(0,0,0,.38)),
+  url("https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1800&q=85") center/cover
+}
+.hero-content{max-width:570px}
+.small-title{color:var(--gold);letter-spacing:5px;font-size:11px;margin-bottom:25px}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(55px,8vw,100px);font-weight:400;line-height:1;margin-bottom:25px}
+.hero h1 span{color:var(--gold);font-style:italic}
+.hero p{color:#c5c5c5;max-width:410px;line-height:1.8;font-size:14px;margin-bottom:35px}
+.gold-button{display:inline-block;background:var(--gold);color:#080808;padding:16px 28px;font-size:11px;letter-spacing:2px;border:none;transition:.3s}
+.gold-button:hover{background:#e0c18b;transform:translateY(-2px)}
+
+.section{padding:100px 8%}
+.section-heading{text-align:center;margin-bottom:55px}
+.section-heading span{color:var(--gold);letter-spacing:4px;font-size:10px}
+.section-heading h2{font-family:'Playfair Display',serif;font-size:42px;font-weight:400;margin-top:15px}
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.product{background:#111;border:1px solid #242424;transition:.3s}
+.product:hover{transform:translateY(-7px);border-color:var(--gold)}
+.product img{width:100%;height:310px;object-fit:cover;display:block}
+.product-info{padding:25px}
+.product-info h3{font-family:'Playfair Display',serif;font-size:24px;font-weight:400;margin-bottom:8px}
+.product-info p{color:var(--grey);font-size:12px;margin-bottom:18px}
+.price{color:var(--gold);font-size:18px;margin-bottom:20px}
+.add-button{width:100%;background:transparent;border:1px solid var(--gold);color:var(--gold);padding:14px;font-size:11px;letter-spacing:2px;transition:.3s}
+.add-button:hover{background:var(--gold);color:black}
+.add-button:disabled{opacity:.4;cursor:not-allowed}
+
+.philosophy{background:#101010;text-align:center;padding:100px 12%}
+.philosophy h2{font-family:'Playfair Display',serif;font-size:clamp(35px,5vw,58px);font-weight:400;margin-bottom:25px}
+.philosophy h2 span{color:var(--gold);font-style:italic}
+.philosophy p{max-width:650px;margin:auto;color:#aaa;line-height:2;font-size:14px}
+footer{padding:45px 8%;border-top:1px solid #252525;display:flex;justify-content:space-between;align-items:center;gap:20px}
+footer p{color:#777;font-size:11px}
+
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:29;display:none}
+.overlay.active{display:block}
+.cart-panel{position:fixed;right:-500px;top:0;width:min(440px,100%);height:100%;background:#111;z-index:30;padding:30px 24px;overflow-y:auto;transition:.35s}
+.cart-panel.active{right:0}
+.cart-header{display:flex;justify-content:space-between;align-items:center;padding-bottom:25px;border-bottom:1px solid #333}
+.cart-header h2{font-family:'Playfair Display',serif;font-weight:400;font-size:27px}
+.close-cart{color:white;background:none;border:none;font-size:27px}
+.cart-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 0;border-bottom:1px solid #292929}
+.cart-item h4{font-size:14px;margin-bottom:7px}
+.cart-item p{font-size:12px;color:var(--gold)}
+.quantity{display:flex;align-items:center;gap:12px}
+.quantity button,.remove-button{background:none;color:white;border:1px solid #555;padding:5px 9px}
+.remove-button{color:#d77;margin-top:8px;font-size:10px}
+.total{display:flex;justify-content:space-between;padding:25px 0;font-size:16px}
+.total strong{color:var(--gold)}
+.checkout-form{border-top:1px solid #333;padding-top:25px}
+.checkout-form h3{font-family:'Playfair Display',serif;font-size:23px;font-weight:400;margin-bottom:20px}
+.checkout-form label{display:block;font-size:11px;color:#bbb;margin-bottom:8px}
+.checkout-form input,.checkout-form textarea{width:100%;background:#1c1c1c;border:1px solid #383838;color:white;padding:13px;margin-bottom:17px;outline:none;border-radius:0}
+.checkout-form input:focus,.checkout-form textarea:focus{border-color:var(--gold)}
+.checkout-form textarea{resize:vertical;min-height:75px}
+.whatsapp-button{width:100%;background:#1eae5a;border:none;padding:16px;color:white;font-weight:600;font-size:12px;letter-spacing:1px;transition:.3s}
+.whatsapp-button:hover{background:#168c48}
+.whatsapp-button:disabled{opacity:.5;cursor:wait}
+.empty-cart{color:#888;text-align:center;padding:40px 0;font-size:13px}
+.loading-message{text-align:center;color:#aaa;padding:40px 10px;grid-column:1/-1;font-size:13px}
+.stock-message{font-size:11px;color:#999;margin-bottom:12px}
+
+@media(max-width:800px){
+  header{padding:0 5%;height:72px}
+  nav{display:none}
+  .logo{font-size:24px}
+  .hero{min-height:570px;padding:65px 7%;background-position:60% center}
+  .products{grid-template-columns:1fr;max-width:470px;margin:auto}
+  .product img{height:300px}
+  .section{padding:75px 7%}
+  .section-heading h2{font-size:34px}
+  footer{flex-direction:column;text-align:center}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a href="#" class="logo">CHRONEX.</a>
+  <nav>
+    <a href="#accueil">ACCUEIL</a>
+    <a href="#collection">COLLECTION</a>
+    <a href="#histoire">NOTRE UNIVERS</a>
+  </nav>
+  <button class="cart-button" onclick="openCart()">
+    PANIER (<span id="cart-count">0</span>)
+  </button>
+</header>
+
+<section class="hero" id="accueil">
+  <div class="hero-content">
+    <div class="small-title">L'ÉLÉGANCE DU TEMPS</div>
+    <h1>TIME IS <span>YOURS.</span></h1>
+    <p>Découvrez une collection de montres pensée pour ceux qui savent que le style ne se mesure pas au temps, mais à l'instant.</p>
+    <a href="#collection" class="gold-button">DÉCOUVRIR LA COLLECTION</a>
+  </div>
+</section>
+
+<section class="section" id="collection">
+  <div class="section-heading">
+    <span>LA SÉLECTION CHRONEX</span>
+    <h2>Notre collection</h2>
+  </div>
+  <div class="products" id="products-list">
+    <div class="loading-message">Chargement de la collection...</div>
+  </div>
+</section>
+
+<section class="philosophy" id="histoire">
+  <div class="small-title">L'ESPRIT CHRONEX</div>
+  <h2>Plus qu'une montre.<br><span>Une signature.</span></h2>
+  <p>Le temps est la seule richesse que nous possédons tous. Chez CHRONEX, nous croyons que chaque instant mérite d'être vécu avec élégance. Affirmez votre style, imposez votre présence et faites de chaque seconde une signature.</p>
+</section>
+
+<footer>
+  <a href="#" class="logo">CHRONEX.</a>
+  <p>TIME IS YOURS. — © 2026 CHRONEX</p>
+  <p>Élégance. Précision. Identité.</p>
+</footer>
+
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+
+<aside class="cart-panel" id="cart-panel">
+  <div class="cart-header">
+    <h2>Votre panier</h2>
+    <button class="close-cart" onclick="closeCart()">×</button>
+  </div>
+
+  <div id="cart-items"></div>
+
+  <div class="total">
+    <span>Total</span>
+    <strong id="cart-total">0 FCFA</strong>
+  </div>
+
+  <form class="checkout-form" id="checkout-form">
+    <h3>Informations de livraison</h3>
+
+    <label for="customer-name">Votre nom complet</label>
+    <input type="text" id="customer-name" placeholder="Ex : Jean Dupont" required>
+
+    <label for="customer-phone">Votre numéro WhatsApp</label>
+    <input type="tel" id="customer-phone" placeholder="Ex : 6XXXXXXXX" required>
+
+    <label for="customer-address">Adresse de livraison</label>
+    <textarea id="customer-address" placeholder="Votre quartier, ville, lieu de livraison..." required></textarea>
+
+    <label for="customer-note">Informations supplémentaires (facultatif)</label>
+    <textarea id="customer-note" placeholder="Couleur souhaitée, indications..."></textarea>
+
+    <button type="submit" class="whatsapp-button" id="checkout-button">
+      COMMANDER SUR WHATSAPP
+    </button>
+  </form>
+</aside>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+/* CONFIGURATION SUPABASE */
+const SUPABASE_URL = "https://gnctjbrlferfltwahivd.supabase.co";
+const SUPABASE_KEY = "sb_publishable_QgGrW7Kn8GYEddO67p_tOQ_qv9EmitL";
+const WHATSAPP_NUMBER = "237640567293";
+
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+let products = [];
+let cart = [];
+
+function formatPrice(price) {
+  return new Intl.NumberFormat("fr-FR").format(Number(price) || 0) + " FCFA";
+}
+
+/* CHARGEMENT DES PRODUITS DEPUIS SUPABASE */
+async function loadProducts() {
+  const container = document.getElementById("products-list");
+  container.innerHTML = '<div class="loading-message">Chargement de la collection...</div>';
+
+  const { data, error } = await db
+    .from("products")
+    .select("id,name,description,price,stock,image_url,active")
+    .eq("active", true)
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    console.error("Erreur produits :", error);
+    container.innerHTML = '<div class="loading-message">Impossible de charger la collection. Réessaie plus tard.</div>';
+    return;
+  }
+
+  products = data || [];
+
+  if (products.length === 0) {
+    container.innerHTML = '<div class="loading-message">Notre collection sera bientôt disponible.</div>';
+    return;
+  }
+
+  container.innerHTML = "";
+
+  products.forEach(product => {
+    const article = document.createElement("article");
+    article.className = "product";
+
+    const img = document.createElement("img");
+    img.src = product.image_url || "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=85";
+    img.alt = product.name;
+    img.loading = "lazy";
+
+    const info = document.createElement("div");
+    info.className = "product-info";
+
+    const title = document.createElement("h3");
+    title.textContent = product.name;
+
+    const description = document.createElement("p");
+    description.textContent = product.description || "Une pièce de notre collection CHRONEX.";
+
+    const price = document.createElement("div");
+    price.className = "price";
+    price.textContent = formatPrice(product.price);
+
+    const stock = document.createElement("div");
+    stock.className = "stock-message";
+    stock.textContent = Number(product.stock) > 0
+      ? "Disponible"
+      : "Rupture de stock";
+
+    const button = document.createElement("button");
+    button.className = "add-button";
+    button.textContent = Number(product.stock) > 0
+      ? "AJOUTER AU PANIER"
+      : "INDISPONIBLE";
+    button.disabled = Number(product.stock) <= 0;
+
+    button.addEventListener("click", () => addToCart(product.id));
+
+    info.append(title, description, price, stock, button);
+    article.append(img, info);
+    container.appendChild(article);
+  });
+}
+
+/* PANIER */
+function addToCart(id) {
+  const product = products.find(p => String(p.id) === String(id));
+  if (!product) return;
+
+  const existing = cart.find(item => String(item.id) === String(id));
+  const quantity = existing ? existing.quantity : 0;
+
+  if (quantity >= Number(product.stock)) {
+    alert("La quantité disponible pour ce produit est limitée.");
+    return;
+  }
+
+  if (existing) {
+    existing.quantity++;
+  } else {
+    cart.push({
+      id: product.id,
+      name: product.name,
+      price: Number(product.price),
+      stock: Number(product.stock),
+      quantity: 1
+    });
+  }
+
+  updateCart();
+  openCart();
+}
+
+function updateCart() {
+  const container = document.getElementById("cart-items");
+  const count = document.getElementById("cart-count");
+  const totalElement = document.getElementById("cart-total");
+
+  container.innerHTML = "";
+
+  let total = 0;
+  let totalQuantity = 0;
+
+  if (cart.length === 0) {
+    container.innerHTML = '<p class="empty-cart">Votre panier est vide.</p>';
+  }
+
+  cart.forEach(item => {
+    const subtotal = item.price * item.quantity;
+    total += subtotal;
+    totalQuantity += item.quantity;
+
+    const div = document.createElement("div");
+    div.className = "cart-item";
+
+    const details = document.createElement("div");
+
+    const name = document.createElement("h4");
+    name.textContent = item.name;
+
+    const price = document.createElement("p");
+    price.textContent = formatPrice(subtotal);
+
+    const remove = document.createElement("button");
+    remove.className = "remove-button";
+    remove.textContent = "Supprimer";
+    remove.onclick = () => removeItem(item.id);
+
+    details.append(name, price, remove);
+
+    const quantity = document.createElement("div");
+    quantity.className = "quantity";
+
+    const minus = document.createElement("button");
+    minus.textContent = "−";
+    minus.onclick = () => changeQuantity(item.id, -1);
+
+    const number = document.createElement("span");
+    number.textContent = item.quantity;
+
+    const plus = document.createElement("button");
+    plus.textContent = "+";
+    plus.onclick = () => changeQuantity(item.id, 1);
+
+    quantity.append(minus, number, plus);
+    div.append(details, quantity);
+    container.appendChild(div);
+  });
+
+  count.textContent = totalQuantity;
+  totalElement.textContent = formatPrice(total);
+}
+
+function changeQuantity(id, change) {
+  const item = cart.find(p => String(p.id) === String(id));
+  if (!item) return;
+
+  if (change > 0 && item.quantity >= item.stock) {
+    alert("Stock disponible insuffisant.");
+    return;
+  }
+
+  item.quantity += change;
+
+  if (item.quantity <= 0) {
+    cart = cart.filter(p => String(p.id) !== String(id));
+  }
+
+  updateCart();
+}
+
+function removeItem(id) {
+  cart = cart.filter(p => String(p.id) !== String(id));
+  updateCart();
+}
+
+function openCart() {
+  document.getElementById("cart-panel").classList.add("active");
+  document.getElementById("overlay").classList.add("active");
+}
+
+function closeCart() {
+  document.getElementById("cart-panel").classList.remove("active");
+  document.getElementById("overlay").classList.remove("active");
+}
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") closeCart();
+});
+
+/* ENREGISTREMENT DE LA COMMANDE DANS SUPABASE */
+document.getElementById("checkout-form").addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  if (cart.length === 0) {
+    alert("Votre panier est vide.");
+    return;
+  }
+
+  const name = document.getElementById("customer-name").value.trim();
+  const phone = document.getElementById("customer-phone").value.trim();
+  const address = document.getElementById("customer-address").value.trim();
+  const note = document.getElementById("customer-note").value.trim();
+
+  if (!name || !phone || !address) {
+    alert("Veuillez remplir toutes les informations obligatoires.");
+    return;
+  }
+
+  const button = document.getElementById("checkout-button");
+  button.disabled = true;
+  button.textContent = "ENREGISTREMENT DE LA COMMANDE...";
+
+  try {
+    /* Vérifier les produits et les prix actuels */
+    const ids = cart.map(item => item.id);
+
+    const { data: currentProducts, error: productError } = await db
+      .from("products")
+      .select("id,name,price,stock,active")
+      .in("id", ids);
+
+    if (productError) throw productError;
+
+    if (!currentProducts || currentProducts.length !== cart.length) {
+      throw new Error("Un produit de votre panier n'est plus disponible.");
+    }
+
+    let total = 0;
+    const orderItems = [];
+
+    for (const item of cart) {
+      const current = currentProducts.find(p => String(p.id) === String(item.id));
+
+      if (!current || !current.active || Number(current.stock) < item.quantity) {
+        throw new Error("Stock insuffisant pour : " + item.name);
+      }
+
+      const subtotal = Number(current.price) * item.quantity;
+      total += subtotal;
+
+      orderItems.push({
+        product_id: current.id,
+        product_name: current.name,
+        quantity: item.quantity,
+        unit_price: Number(current.price)
+      });
+    }
+
+    /* Créer la commande */
+    const { data: order, error: orderError } = await db
+      .from("orders")
+      .insert({
+        customer_name: name,
+        phone: phone,
+        address: address,
+        note: note,
+        total: total,
+        status: "pending"
+      })
+      .select("id")
+      .single();
+
+    if (orderError) throw orderError;
+
+    /* Enregistrer les articles de la commande */
+    const itemsToInsert = orderItems.map(item => ({
+      ...item,
+      order_id: order.id
+    }));
+
+    const { error: itemsError } = await db
+      .from("order_items")
+      .insert(itemsToInsert);
+
+    if (itemsError) {
+      throw new Error("La commande a été créée, mais les articles n'ont pas pu être enregistrés. Contacte CHRONEX avant de recommencer. " + itemsError.message);
+    }
+
+    /* Préparer WhatsApp */
+    let message = "Bonjour CHRONEX ! Je souhaite passer une commande.\n\n";
+    message += "COMMANDE N° : " + order.id + "\n";
+    message += "-------------------------\n\n";
+    message += "CLIENT : " + name + "\n";
+    message += "TÉLÉPHONE : " + phone + "\n";
+    message += "ADRESSE : " + address + "\n\n";
+    message += "ARTICLES COMMANDÉS :\n";
+
+    cart.forEach(item => {
+      const subtotal = item.price * item.quantity;
+      message += "\n- " + item.name;
+      message += " x " + item.quantity;
+      message += " = " + formatPrice(subtotal) + "\n";
+    });
+
+    message += "\n-------------------------\n";
+    message += "TOTAL : " + formatPrice(total) + "\n";
+
+    if (note) {
+      message += "\nINFORMATIONS SUPPLÉMENTAIRES :\n" + note + "\n";
+    }
+
+    message += "\nMerci de confirmer ma commande.";
+
+    const whatsappURL = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message);
+
+    cart = [];
+    updateCart();
+    document.getElementById("checkout-form").reset();
+
+    alert("Votre commande a été enregistrée. WhatsApp va maintenant s'ouvrir pour confirmer votre commande.");
+
+    window.location.href = whatsappURL;
+
+  } catch (error) {
+    console.error("Erreur commande :", error);
+    alert(error.message || "Une erreur est survenue. Veuillez réessayer.");
+  } finally {
+    button.disabled = false;
+    button.textContent = "COMMANDER SUR WHATSAPP";
+  }
+});
+
+/* INITIALISATION */
+updateCart();
+loadProducts();
+
+/* Actualiser les produits quand l'administration change la collection */
+db.channel("chronex-products")
+  .on("postgres_changes", {
+    event: "*",
+    schema: "public",
+    table: "products"
+  }, () => {
+    loadProducts();
+  })
+  .subscribe();
+
+</script>
+</body>
+</html>
