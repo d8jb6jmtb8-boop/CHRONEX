@@ -1,0 +1,1917 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+
+<title>CHRONEX — Montres de caractère | TIME IS YOURS</title>
+
+<meta name="description" content="Découvrez la collection CHRONEX : des montres de caractère sélectionnées pour affirmer votre élégance. TIME IS YOURS.">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="CHRONEX — TIME IS YOURS">
+<meta property="og:description" content="Plus qu'une montre. Une signature. Découvrez notre collection.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1200&q=85">
+
+<link rel="icon" href="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=64&q=80">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --black:#080808;
+  --dark:#111;
+  --gold:#c5a46d;
+  --gold-light:#e3c58f;
+  --white:#f5f3ef;
+  --grey:#999;
+  --green:#1eae5a;
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html {
+  scroll-behavior:smooth;
+  scroll-padding-top:100px;
+}
+
+body {
+  background:var(--black);
+  color:var(--white);
+  font-family:'DM Sans',sans-serif;
+  overflow-x:hidden;
+}
+
+body.locked {
+  overflow:hidden;
+}
+
+button,input,textarea,select {
+  font:inherit;
+}
+
+button {
+  cursor:pointer;
+}
+
+a {
+  color:inherit;
+  text-decoration:none;
+}
+
+img {
+  max-width:100%;
+}
+
+/* LOADER */
+
+.preloader {
+  position:fixed;
+  inset:0;
+  background:#080808;
+  z-index:9999;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  transition:.7s;
+}
+
+.preloader.hide {
+  opacity:0;
+  visibility:hidden;
+}
+
+.preloader-logo {
+  color:var(--gold);
+  font-family:'Playfair Display',serif;
+  font-size:35px;
+  letter-spacing:8px;
+}
+
+.loader-line {
+  width:100px;
+  height:1px;
+  background:#333;
+  margin-top:22px;
+  overflow:hidden;
+}
+
+.loader-line::after {
+  content:"";
+  display:block;
+  width:40%;
+  height:100%;
+  background:var(--gold);
+  animation:loading 1.2s infinite;
+}
+
+@keyframes loading {
+  from {transform:translateX(-100%)}
+  to {transform:translateX(250%)}
+}
+
+/* HEADER */
+
+header {
+  height:82px;
+  padding:0 7%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:rgba(8,8,8,.95);
+  border-bottom:1px solid #242424;
+  backdrop-filter:blur(15px);
+}
+
+.logo {
+  font-family:'Playfair Display',serif;
+  font-size:29px;
+  letter-spacing:5px;
+  color:var(--gold);
+}
+
+nav {
+  display:flex;
+  align-items:center;
+  gap:32px;
+}
+
+nav a {
+  font-size:11px;
+  letter-spacing:2px;
+  color:#ccc;
+  transition:.3s;
+}
+
+nav a:hover {
+  color:var(--gold);
+}
+
+.header-actions {
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.cart-button {
+  background:transparent;
+  border:1px solid var(--gold);
+  color:var(--gold);
+  padding:12px 17px;
+  font-size:11px;
+  letter-spacing:1px;
+  transition:.3s;
+}
+
+.cart-button:hover {
+  background:var(--gold);
+  color:#080808;
+}
+
+/* HERO */
+
+.hero {
+  min-height:650px;
+  display:flex;
+  align-items:center;
+  padding:80px 10%;
+  position:relative;
+  background:
+    linear-gradient(90deg,rgba(0,0,0,.94),rgba(0,0,0,.35)),
+    url("https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1800&q=85") center/cover;
+}
+
+.hero-content {
+  max-width:580px;
+  animation:heroEnter 1s ease both;
+}
+
+@keyframes heroEnter {
+  from {
+    opacity:0;
+    transform:translateY(35px);
+  }
+  to {
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+.small-title {
+  color:var(--gold);
+  letter-spacing:5px;
+  font-size:11px;
+  margin-bottom:24px;
+}
+
+.hero h1 {
+  font-family:'Playfair Display',serif;
+  font-weight:400;
+  font-size:clamp(55px,8vw,100px);
+  line-height:1;
+  margin-bottom:25px;
+}
+
+.hero h1 span {
+  color:var(--gold);
+  font-style:italic;
+}
+
+.hero p {
+  max-width:420px;
+  color:#ccc;
+  line-height:1.9;
+  font-size:14px;
+  margin-bottom:35px;
+}
+
+.gold-button {
+  display:inline-block;
+  background:var(--gold);
+  color:#080808;
+  padding:17px 29px;
+  font-size:10px;
+  letter-spacing:2px;
+  border:none;
+  transition:.3s;
+}
+
+.gold-button:hover {
+  background:var(--gold-light);
+  transform:translateY(-3px);
+}
+
+/* COLLECTION */
+
+.section {
+  padding:100px 8%;
+}
+
+.section-heading {
+  text-align:center;
+  margin-bottom:45px;
+}
+
+.section-heading span {
+  color:var(--gold);
+  font-size:10px;
+  letter-spacing:4px;
+}
+
+.section-heading h2 {
+  font-family:'Playfair Display',serif;
+  font-weight:400;
+  font-size:43px;
+  margin-top:14px;
+}
+
+/* SEARCH AND FILTERS */
+
+.catalog-tools {
+  max-width:1050px;
+  margin:0 auto 40px;
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+
+.search-box {
+  flex:1;
+  min-width:220px;
+  max-width:420px;
+}
+
+.search-box input,
+.catalog-tools select {
+  width:100%;
+  background:#141414;
+  color:white;
+  border:1px solid #333;
+  padding:14px 16px;
+  outline:none;
+  font-size:12px;
+}
+
+.search-box input:focus,
+.catalog-tools select:focus {
+  border-color:var(--gold);
+}
+
+.catalog-tools select {
+  width:auto;
+  min-width:165px;
+}
+
+.catalog-tools select option {
+  background:#111;
+}
+
+.products {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:28px;
+}
+
+.product {
+  background:#111;
+  border:1px solid #242424;
+  overflow:hidden;
+  transition:.4s;
+  cursor:pointer;
+}
+
+.product:hover {
+  transform:translateY(-8px);
+  border-color:var(--gold);
+  box-shadow:0 18px 45px rgba(0,0,0,.35);
+}
+
+.product-image {
+  position:relative;
+  overflow:hidden;
+  background:#171717;
+}
+
+.product-image img {
+  width:100%;
+  height:310px;
+  object-fit:cover;
+  display:block;
+  transition:transform .7s;
+}
+
+.product:hover .product-image img {
+  transform:scale(1.06);
+}
+
+.product-info {
+  padding:24px;
+}
+
+.product-info h3 {
+  font-family:'Playfair Display',serif;
+  font-size:23px;
+  font-weight:400;
+  margin-bottom:9px;
+}
+
+.product-info p {
+  color:var(--grey);
+  font-size:12px;
+  line-height:1.7;
+  margin-bottom:15px;
+}
+
+.price {
+  color:var(--gold);
+  font-size:18px;
+  margin-bottom:15px;
+}
+
+.stock-message {
+  font-size:11px;
+  color:#999;
+  margin-bottom:13px;
+}
+
+.add-button {
+  width:100%;
+  padding:14px;
+  border:1px solid var(--gold);
+  background:transparent;
+  color:var(--gold);
+  font-size:10px;
+  letter-spacing:2px;
+  transition:.3s;
+}
+
+.add-button:hover {
+  background:var(--gold);
+  color:black;
+}
+
+.add-button:disabled {
+  opacity:.4;
+  cursor:not-allowed;
+}
+
+.no-results {
+  grid-column:1/-1;
+  text-align:center;
+  color:#888;
+  padding:50px 10px;
+  font-size:13px;
+}
+
+/* PRODUCT MODAL */
+
+.modal-overlay {
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.85);
+  z-index:200;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  opacity:0;
+  visibility:hidden;
+  transition:.3s;
+  backdrop-filter:blur(7px);
+}
+
+.modal-overlay.active {
+  opacity:1;
+  visibility:visible;
+}
+
+.product-modal {
+  width:min(850px,100%);
+  max-height:90vh;
+  overflow-y:auto;
+  background:#111;
+  border:1px solid #333;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  transform:translateY(25px);
+  transition:.35s;
+  position:relative;
+}
+
+.modal-overlay.active .product-modal {
+  transform:translateY(0);
+}
+
+.modal-image img {
+  width:100%;
+  height:100%;
+  min-height:420px;
+  object-fit:cover;
+}
+
+.modal-info {
+  padding:45px 35px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+
+.modal-info h2 {
+  font-family:'Playfair Display',serif;
+  font-size:32px;
+  font-weight:400;
+  margin-bottom:15px;
+}
+
+.modal-info p {
+  color:#aaa;
+  font-size:13px;
+  line-height:1.9;
+  margin-bottom:25px;
+}
+
+.modal-price {
+  color:var(--gold);
+  font-size:23px;
+  margin-bottom:20px;
+}
+
+.modal-close {
+  position:absolute;
+  right:15px;
+  top:10px;
+  border:0;
+  background:#111;
+  color:white;
+  font-size:30px;
+  z-index:2;
+}
+
+.modal-add {
+  padding:16px;
+  background:var(--gold);
+  color:black;
+  border:0;
+  font-size:11px;
+  letter-spacing:2px;
+}
+
+/* TRUST */
+
+.trust-section {
+  padding:65px 8%;
+  background:#101010;
+  border-top:1px solid #222;
+  border-bottom:1px solid #222;
+}
+
+.trust-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:30px;
+  max-width:1050px;
+  margin:auto;
+  text-align:center;
+}
+
+.trust-item {
+  padding:15px;
+}
+
+.trust-icon {
+  color:var(--gold);
+  font-size:28px;
+  margin-bottom:15px;
+}
+
+.trust-item h3 {
+  font-family:'Playfair Display',serif;
+  font-size:21px;
+  font-weight:400;
+  margin-bottom:10px;
+}
+
+.trust-item p {
+  color:#999;
+  font-size:12px;
+  line-height:1.8;
+}
+
+/* PHILOSOPHY */
+
+.philosophy {
+  padding:110px 12%;
+  text-align:center;
+}
+
+.philosophy h2 {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(36px,5vw,58px);
+  font-weight:400;
+  line-height:1.3;
+  margin-bottom:25px;
+}
+
+.philosophy h2 span {
+  color:var(--gold);
+  font-style:italic;
+}
+
+.philosophy p {
+  max-width:650px;
+  margin:auto;
+  color:#aaa;
+  font-size:14px;
+  line-height:2;
+}
+
+/* FOOTER */
+
+footer {
+  border-top:1px solid #252525;
+  padding:45px 8%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+}
+
+footer p {
+  color:#777;
+  font-size:11px;
+}
+
+/* CART */
+
+.overlay {
+  position:fixed;
+  inset:0;
+  z-index:300;
+  background:rgba(0,0,0,.75);
+  opacity:0;
+  visibility:hidden;
+  transition:.35s;
+  backdrop-filter:blur(3px);
+}
+
+.overlay.active {
+  opacity:1;
+  visibility:visible;
+}
+
+.cart-panel {
+  position:fixed;
+  right:0;
+  top:0;
+  width:min(450px,100%);
+  height:100%;
+  background:#111;
+  z-index:301;
+  padding:28px 24px;
+  overflow-y:auto;
+  transform:translateX(105%);
+  transition:transform .4s cubic-bezier(.2,.8,.2,1);
+}
+
+.cart-panel.active {
+  transform:translateX(0);
+}
+
+.cart-header {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding-bottom:22px;
+  border-bottom:1px solid #333;
+}
+
+.cart-header h2 {
+  font-family:'Playfair Display',serif;
+  font-weight:400;
+  font-size:27px;
+}
+
+.close-cart {
+  border:0;
+  background:none;
+  color:white;
+  font-size:28px;
+}
+
+.cart-item {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:20px 0;
+  border-bottom:1px solid #292929;
+}
+
+.cart-item h4 {
+  font-size:13px;
+  margin-bottom:7px;
+}
+
+.cart-item p {
+  color:var(--gold);
+  font-size:12px;
+}
+
+.quantity {
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.quantity button,
+.remove-button {
+  background:none;
+  color:white;
+  border:1px solid #555;
+  padding:5px 9px;
+}
+
+.remove-button {
+  color:#d77;
+  margin-top:8px;
+  font-size:10px;
+}
+
+.total {
+  display:flex;
+  justify-content:space-between;
+  padding:25px 0;
+  font-size:16px;
+}
+
+.total strong {
+  color:var(--gold);
+}
+
+.checkout-form {
+  border-top:1px solid #333;
+  padding-top:25px;
+}
+
+.checkout-form h3 {
+  font-family:'Playfair Display',serif;
+  font-size:23px;
+  font-weight:400;
+  margin-bottom:20px;
+}
+
+.checkout-form label {
+  display:block;
+  color:#bbb;
+  font-size:11px;
+  margin-bottom:8px;
+}
+
+.checkout-form input,
+.checkout-form textarea {
+  width:100%;
+  background:#1c1c1c;
+  border:1px solid #383838;
+  color:white;
+  padding:13px;
+  margin-bottom:17px;
+  outline:none;
+  border-radius:0;
+}
+
+.checkout-form input:focus,
+.checkout-form textarea:focus {
+  border-color:var(--gold);
+}
+
+.checkout-form textarea {
+  min-height:75px;
+  resize:vertical;
+}
+
+.whatsapp-button {
+  width:100%;
+  background:var(--green);
+  color:white;
+  border:0;
+  padding:16px;
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:1px;
+  transition:.3s;
+}
+
+.whatsapp-button:hover {
+  background:#168c48;
+}
+
+.whatsapp-button:disabled {
+  opacity:.5;
+  cursor:wait;
+}
+
+.empty-cart {
+  text-align:center;
+  color:#888;
+  padding:40px 0;
+  font-size:13px;
+}
+
+/* TOAST */
+
+.toast {
+  position:fixed;
+  left:50%;
+  bottom:25px;
+  z-index:1000;
+  transform:translate(-50%,20px);
+  opacity:0;
+  visibility:hidden;
+  background:#171717;
+  border:1px solid var(--gold);
+  color:white;
+  padding:14px 22px;
+  font-size:12px;
+  transition:.3s;
+  text-align:center;
+}
+
+.toast.show {
+  opacity:1;
+  visibility:visible;
+  transform:translate(-50%,0);
+}
+
+/* REVEAL */
+
+.reveal {
+  opacity:0;
+  transform:translateY(30px);
+  transition:.8s;
+}
+
+.reveal.visible {
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:850px) {
+  header {
+    padding:0 5%;
+    height:72px;
+  }
+
+  nav {
+    display:none;
+  }
+
+  .logo {
+    font-size:23px;
+  }
+
+  .hero {
+    min-height:580px;
+    padding:60px 7%;
+    background-position:60% center;
+  }
+
+  .products {
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .product-modal {
+    grid-template-columns:1fr;
+    max-width:480px;
+  }
+
+  .modal-image img {
+    height:260px;
+    min-height:260px;
+  }
+
+  .modal-info {
+    padding:25px;
+  }
+
+  .trust-grid {
+    grid-template-columns:1fr;
+    gap:15px;
+  }
+
+  footer {
+    flex-direction:column;
+    text-align:center;
+  }
+}
+
+@media(max-width:560px) {
+  .hero {
+    min-height:550px;
+  }
+
+  .hero h1 {
+    font-size:57px;
+  }
+
+  .section {
+    padding:75px 6%;
+  }
+
+  .section-heading h2 {
+    font-size:35px;
+  }
+
+  .products {
+    grid-template-columns:1fr;
+    max-width:430px;
+    margin:auto;
+  }
+
+  .product-image img {
+    height:310px;
+  }
+
+  .catalog-tools {
+    flex-direction:column;
+  }
+
+  .search-box,
+  .catalog-tools select {
+    width:100%;
+    max-width:none;
+  }
+
+  .philosophy {
+    padding:80px 8%;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration:.01ms!important;
+    transition-duration:.01ms!important;
+    scroll-behavior:auto!important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="preloader" id="preloader">
+  <div class="preloader-logo">CHRONEX.</div>
+  <div class="loader-line"></div>
+</div>
+
+<header>
+  <a href="#accueil" class="logo">CHRONEX.</a>
+
+  <nav>
+    <a href="#accueil">ACCUEIL</a>
+    <a href="#collection">COLLECTION</a>
+    <a href="#histoire">NOTRE UNIVERS</a>
+  </nav>
+
+  <div class="header-actions">
+    <button class="cart-button" onclick="openCart()">
+      PANIER (<span id="cart-count">0</span>)
+    </button>
+  </div>
+</header>
+
+<section class="hero" id="accueil">
+  <div class="hero-content">
+    <div class="small-title">L'ÉLÉGANCE DU TEMPS</div>
+
+    <h1>TIME IS <span>YOURS.</span></h1>
+
+    <p>
+      Découvrez une collection de montres pensée pour ceux qui savent
+      que le style ne se mesure pas au temps, mais à l'instant.
+    </p>
+
+    <a href="#collection" class="gold-button">
+      DÉCOUVRIR LA COLLECTION
+    </a>
+  </div>
+</section>
+
+<section class="section" id="collection">
+
+  <div class="section-heading reveal">
+    <span>LA SÉLECTION CHRONEX</span>
+    <h2>Notre collection</h2>
+  </div>
+
+  <div class="catalog-tools reveal">
+
+    <div class="search-box">
+      <input
+        type="search"
+        id="search-input"
+        placeholder="Rechercher une montre ou une marque..."
+        aria-label="Rechercher un produit"
+      >
+    </div>
+
+    <select id="sort-select" aria-label="Trier les produits">
+      <option value="default">Trier par défaut</option>
+      <option value="price-asc">Prix croissant</option>
+      <option value="price-desc">Prix décroissant</option>
+      <option value="name">Nom A à Z</option>
+    </select>
+
+    <select id="availability-select" aria-label="Disponibilité">
+      <option value="all">Toutes les montres</option>
+      <option value="available">Disponibles</option>
+      <option value="unavailable">Rupture de stock</option>
+    </select>
+
+  </div>
+
+  <div class="products" id="products-list">
+    <div class="no-results">Chargement de la collection...</div>
+  </div>
+
+</section>
+
+<section class="trust-section reveal">
+
+  <div class="trust-grid">
+
+    <div class="trust-item">
+      <div class="trust-icon">✧</div>
+      <h3>Une sélection soignée</h3>
+      <p>Découvrez les pièces proposées dans notre collection.</p>
+    </div>
+
+    <div class="trust-item">
+      <div class="trust-icon">⌖</div>
+      <h3>Service client</h3>
+      <p>Notre équipe est disponible pour répondre à vos questions.</p>
+    </div>
+
+    <div class="trust-item">
+      <div class="trust-icon">◷</div>
+      <h3>Suivi personnalisé</h3>
+      <p>Contactez-nous pour obtenir des informations sur votre commande.</p>
+    </div>
+
+  </div>
+
+</section>
+
+<section class="philosophy reveal" id="histoire">
+  <div class="small-title">L'ESPRIT CHRONEX</div>
+
+  <h2>
+    Plus qu'une montre.<br>
+    <span>Une signature.</span>
+  </h2>
+
+  <p>
+    Le temps est la seule richesse que nous possédons tous.
+    Chez CHRONEX, nous croyons que chaque instant mérite d'être
+    vécu avec élégance. Affirmez votre style, imposez votre présence
+    et faites de chaque seconde une signature.
+  </p>
+</section>
+
+<footer>
+  <a href="#accueil" class="logo">CHRONEX.</a>
+  <p>TIME IS YOURS. — © 2026 CHRONEX</p>
+  <p>Élégance. Précision. Identité.</p>
+</footer>
+
+<!-- FICHE PRODUIT -->
+
+<div class="modal-overlay" id="product-modal" onclick="closeProductModal(event)">
+  <div class="product-modal" onclick="event.stopPropagation()">
+
+    <button class="modal-close" onclick="closeProductModal()">×</button>
+
+    <div class="modal-image">
+      <img id="modal-image" src="" alt="Montre CHRONEX">
+    </div>
+
+    <div class="modal-info">
+      <div class="small-title">COLLECTION CHRONEX</div>
+
+      <h2 id="modal-name"></h2>
+
+      <p id="modal-description"></p>
+
+      <div class="modal-price" id="modal-price"></div>
+
+      <p id="modal-stock"></p>
+
+      <button class="modal-add" id="modal-add-button">
+        AJOUTER AU PANIER
+      </button>
+    </div>
+
+  </div>
+</div>
+
+<!-- PANIER -->
+
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+
+<aside class="cart-panel" id="cart-panel">
+
+  <div class="cart-header">
+    <h2>Votre panier</h2>
+    <button class="close-cart" onclick="closeCart()">×</button>
+  </div>
+
+  <div id="cart-items"></div>
+
+  <div class="total">
+    <span>Total</span>
+    <strong id="cart-total">0 FCFA</strong>
+  </div>
+
+  <form class="checkout-form" id="checkout-form">
+
+    <h3>Informations de livraison</h3>
+
+    <label for="customer-name">Votre nom complet</label>
+    <input
+      type="text"
+      id="customer-name"
+      placeholder="Ex : Jean Dupont"
+      autocomplete="name"
+      maxlength="100"
+      required
+    >
+
+    <label for="customer-phone">Votre numéro WhatsApp</label>
+    <input
+      type="tel"
+      id="customer-phone"
+      placeholder="Ex : 6XXXXXXXX"
+      autocomplete="tel"
+      maxlength="25"
+      required
+    >
+
+    <label for="customer-address">Adresse de livraison</label>
+    <textarea
+      id="customer-address"
+      placeholder="Votre quartier, ville, lieu de livraison..."
+      maxlength="500"
+      required
+    ></textarea>
+
+    <label for="customer-note">Informations supplémentaires</label>
+    <textarea
+      id="customer-note"
+      placeholder="Indications facultatives..."
+      maxlength="500"
+    ></textarea>
+
+    <button type="submit" class="whatsapp-button" id="checkout-button">
+      COMMANDER SUR WHATSAPP
+    </button>
+
+  </form>
+
+</aside>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+"use strict";
+
+/* CONFIGURATION */
+
+const SUPABASE_URL = "https://gnctjbrlferfltwahivd.supabase.co";
+const SUPABASE_KEY = "sb_publishable_QgGrW7Kn8GYEddO67p_tOQ_qv9EmitL";
+const WHATSAPP_NUMBER = "237640567293";
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+const CART_STORAGE_KEY = "chronex_cart_v2";
+
+let products = [];
+let cart = [];
+let currentProduct = null;
+let checkoutInProgress = false;
+
+const fallbackImage =
+  "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=85";
+
+/* OUTILS */
+
+function formatPrice(value) {
+  return new Intl.NumberFormat("fr-FR").format(
+    Number(value) || 0
+  ) + " FCFA";
+}
+
+function safeNumber(value) {
+  const number = Number(value);
+  return Number.isFinite(number) ? number : 0;
+}
+
+/* LOADER */
+
+window.addEventListener("load", () => {
+  setTimeout(() => {
+    document.getElementById("preloader").classList.add("hide");
+  }, 400);
+});
+
+/* TOAST */
+
+let toastTimer;
+
+function showToast(message) {
+  const toast = document.getElementById("toast");
+
+  toast.textContent = message;
+  toast.classList.add("show");
+
+  clearTimeout(toastTimer);
+
+  toastTimer = setTimeout(() => {
+    toast.classList.remove("show");
+  }, 2600);
+}
+
+/* ANIMATIONS */
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold:0.12 });
+
+document.querySelectorAll(".reveal").forEach(element => {
+  observer.observe(element);
+});
+
+/* STOCKAGE PANIER */
+
+function saveCart() {
+  try {
+    localStorage.setItem(
+      CART_STORAGE_KEY,
+      JSON.stringify(cart)
+    );
+  } catch(error) {
+    console.warn("Panier non sauvegardé :", error);
+  }
+}
+
+function restoreCart() {
+  try {
+    const saved = JSON.parse(
+      localStorage.getItem(CART_STORAGE_KEY) || "[]"
+    );
+
+    if (!Array.isArray(saved)) return;
+
+    cart = saved.filter(item =>
+      item &&
+      item.id !== undefined &&
+      Number.isInteger(Number(item.quantity)) &&
+      Number(item.quantity) > 0
+    ).map(item => ({
+      id:item.id,
+      name:String(item.name || ""),
+      price:safeNumber(item.price),
+      stock:safeNumber(item.stock),
+      quantity:Number(item.quantity)
+    }));
+
+  } catch(error) {
+    cart = [];
+  }
+}
+
+/* CHARGEMENT PRODUITS */
+
+async function loadProducts() {
+
+  const container = document.getElementById("products-list");
+
+  container.innerHTML =
+    '<div class="no-results">Chargement de la collection...</div>';
+
+  const { data,error } = await db
+    .from("products")
+    .select("id,name,description,price,stock,image_url,active")
+    .eq("active",true)
+    .order("created_at",{ascending:false});
+
+  if (error) {
+    console.error(error);
+
+    container.innerHTML =
+      '<div class="no-results">Impossible de charger la collection. Vérifie les autorisations Supabase.</div>';
+
+    return;
+  }
+
+  products = data || [];
+
+  refreshCartStock();
+  renderProducts();
+}
+
+/* AFFICHAGE CATALOGUE */
+
+function renderProducts() {
+
+  const container = document.getElementById("products-list");
+
+  const search = document
+    .getElementById("search-input")
+    .value
+    .trim()
+    .toLowerCase();
+
+  const sort = document.getElementById("sort-select").value;
+  const availability = document.getElementById("availability-select").value;
+
+  let filtered = products.filter(product => {
+
+    const text = (
+      (product.name || "") + " " +
+      (product.description || "")
+    ).toLowerCase();
+
+    if (!text.includes(search)) return false;
+
+    if (availability === "available" && Number(product.stock) <= 0) {
+      return false;
+    }
+
+    if (availability === "unavailable" && Number(product.stock) > 0) {
+      return false;
+    }
+
+    return true;
+  });
+
+  if (sort === "price-asc") {
+    filtered.sort((a,b) => safeNumber(a.price) - safeNumber(b.price));
+  }
+
+  if (sort === "price-desc") {
+    filtered.sort((a,b) => safeNumber(b.price) - safeNumber(a.price));
+  }
+
+  if (sort === "name") {
+    filtered.sort((a,b) =>
+      String(a.name).localeCompare(String(b.name))
+    );
+  }
+
+  container.innerHTML = "";
+
+  if (!filtered.length) {
+    container.innerHTML =
+      '<div class="no-results">Aucune montre ne correspond à votre recherche.</div>';
+    return;
+  }
+
+  filtered.forEach((product,index) => {
+
+    const article = document.createElement("article");
+    article.className = "product reveal";
+
+    article.addEventListener("click",() => {
+      openProductModal(product.id);
+    });
+
+    const imageBox = document.createElement("div");
+    imageBox.className = "product-image";
+
+    const img = document.createElement("img");
+    img.src = product.image_url || fallbackImage;
+    img.alt = product.name || "Montre CHRONEX";
+    img.loading = "lazy";
+
+    img.onerror = () => {
+      img.onerror = null;
+      img.src = fallbackImage;
+    };
+
+    imageBox.appendChild(img);
+
+    const info = document.createElement("div");
+    info.className = "product-info";
+
+    const title = document.createElement("h3");
+    title.textContent = product.name || "Montre CHRONEX";
+
+    const description = document.createElement("p");
+    description.textContent =
+      product.description || "Une pièce de notre collection.";
+
+    const price = document.createElement("div");
+    price.className = "price";
+    price.textContent = formatPrice(product.price);
+
+    const stock = document.createElement("div");
+    stock.className = "stock-message";
+    stock.textContent = Number(product.stock) > 0
+      ? "Disponible"
+      : "Rupture de stock";
+
+    const button = document.createElement("button");
+    button.className = "add-button";
+
+    button.textContent = Number(product.stock) > 0
+      ? "AJOUTER AU PANIER"
+      : "INDISPONIBLE";
+
+    button.disabled = Number(product.stock) <= 0;
+
+    button.addEventListener("click",event => {
+      event.stopPropagation();
+      addToCart(product.id);
+    });
+
+    info.append(title,description,price,stock,button);
+    article.append(imageBox,info);
+    container.appendChild(article);
+
+    observer.observe(article);
+  });
+}
+
+/* RECHERCHE ET FILTRES */
+
+document.getElementById("search-input")
+  .addEventListener("input",renderProducts);
+
+document.getElementById("sort-select")
+  .addEventListener("change",renderProducts);
+
+document.getElementById("availability-select")
+  .addEventListener("change",renderProducts);
+
+/* FICHE PRODUIT */
+
+function openProductModal(id) {
+
+  const product = products.find(p =>
+    String(p.id) === String(id)
+  );
+
+  if (!product) return;
+
+  currentProduct = product;
+
+  document.getElementById("modal-name").textContent =
+    product.name || "Montre CHRONEX";
+
+  document.getElementById("modal-description").textContent =
+    product.description || "Une pièce de notre collection.";
+
+  document.getElementById("modal-price").textContent =
+    formatPrice(product.price);
+
+  document.getElementById("modal-stock").textContent =
+    Number(product.stock) > 0
+      ? "Disponible"
+      : "Actuellement indisponible";
+
+  const image = document.getElementById("modal-image");
+
+  image.src = product.image_url || fallbackImage;
+  image.alt = product.name || "Montre CHRONEX";
+
+  image.onerror = () => {
+    image.onerror = null;
+    image.src = fallbackImage;
+  };
+
+  const button = document.getElementById("modal-add-button");
+
+  button.disabled = Number(product.stock) <= 0;
+
+  button.textContent = Number(product.stock) > 0
+    ? "AJOUTER AU PANIER"
+    : "INDISPONIBLE";
+
+  button.onclick = () => {
+    addToCart(product.id);
+    closeProductModal();
+  };
+
+  document.getElementById("product-modal").classList.add("active");
+  document.body.classList.add("locked");
+}
+
+function closeProductModal(event) {
+
+  if (event && event.target !== document.getElementById("product-modal")) {
+    return;
+  }
+
+  document.getElementById("product-modal").classList.remove("active");
+  document.body.classList.remove("locked");
+}
+
+/* PANIER */
+
+function addToCart(id) {
+
+  const product = products.find(p =>
+    String(p.id) === String(id)
+  );
+
+  if (!product) return;
+
+  const existing = cart.find(item =>
+    String(item.id) === String(id)
+  );
+
+  const quantity = existing ? existing.quantity : 0;
+
+  if (quantity >= Number(product.stock)) {
+    showToast("Stock disponible insuffisant.");
+    return;
+  }
+
+  if (existing) {
+    existing.quantity++;
+  } else {
+    cart.push({
+      id:product.id,
+      name:product.name,
+      price:safeNumber(product.price),
+      stock:safeNumber(product.stock),
+      quantity:1
+    });
+  }
+
+  saveCart();
+  updateCart();
+  openCart();
+
+  showToast("Article ajouté au panier.");
+}
+
+function updateCart() {
+
+  const container = document.getElementById("cart-items");
+
+  let total = 0;
+  let quantityTotal = 0;
+
+  container.innerHTML = "";
+
+  if (!cart.length) {
+    container.innerHTML =
+      '<p class="empty-cart">Votre panier est vide.</p>';
+  }
+
+  cart.forEach(item => {
+
+    const subtotal = item.price * item.quantity;
+
+    total += subtotal;
+    quantityTotal += item.quantity;
+
+    const row = document.createElement("div");
+    row.className = "cart-item";
+
+    const details = document.createElement("div");
+
+    const name = document.createElement("h4");
+    name.textContent = item.name;
+
+    const price = document.createElement("p");
+    price.textContent = formatPrice(subtotal);
+
+    const remove = document.createElement("button");
+    remove.className = "remove-button";
+    remove.textContent = "Supprimer";
+
+    remove.onclick = () => removeItem(item.id);
+
+    details.append(name,price,remove);
+
+    const quantity = document.createElement("div");
+    quantity.className = "quantity";
+
+    const minus = document.createElement("button");
+    minus.textContent = "−";
+    minus.setAttribute("aria-label","Diminuer");
+
+    minus.onclick = () => changeQuantity(item.id,-1);
+
+    const number = document.createElement("span");
+    number.textContent = item.quantity;
+
+    const plus = document.createElement("button");
+    plus.textContent = "+";
+    plus.setAttribute("aria-label","Augmenter");
+
+    plus.onclick = () => changeQuantity(item.id,1);
+
+    quantity.append(minus,number,plus);
+    row.append(details,quantity);
+
+    container.appendChild(row);
+  });
+
+  document.getElementById("cart-count").textContent = quantityTotal;
+  document.getElementById("cart-total").textContent = formatPrice(total);
+}
+
+function changeQuantity(id,change) {
+
+  const item = cart.find(p =>
+    String(p.id) === String(id)
+  );
+
+  if (!item) return;
+
+  if (change > 0 && item.quantity >= item.stock) {
+    showToast("Stock disponible insuffisant.");
+    return;
+  }
+
+  item.quantity += change;
+
+  if (item.quantity <= 0) {
+    cart = cart.filter(p =>
+      String(p.id) !== String(id)
+    );
+  }
+
+  saveCart();
+  updateCart();
+}
+
+function removeItem(id) {
+
+  cart = cart.filter(p =>
+    String(p.id) !== String(id)
+  );
+
+  saveCart();
+  updateCart();
+
+  showToast("Article supprimé.");
+}
+
+/* MISE À JOUR STOCK */
+
+function refreshCartStock() {
+
+  cart = cart.filter(item => {
+
+    const product = products.find(p =>
+      String(p.id) === String(item.id)
+    );
+
+    if (!product || !product.active || Number(product.stock) <= 0) {
+      return false;
+    }
+
+    item.name = product.name;
+    item.price = safeNumber(product.price);
+    item.stock = safeNumber(product.stock);
+
+    if (item.quantity > item.stock) {
+      item.quantity = item.stock;
+    }
+
+    return true;
+  });
+
+  saveCart();
+  updateCart();
+}
+
+/* PANIER PANEL */
+
+function openCart() {
+
+  document.getElementById("cart-panel").classList.add("active");
+  document.getElementById("overlay").classList.add("active");
+
+  document.body.classList.add("locked");
+}
+
+function closeCart() {
+
+  document.getElementById("cart-panel").classList.remove("active");
+  document.getElementById("overlay").classList.remove("active");
+
+  document.body.classList.remove("locked");
+}
+
+document.addEventListener("keydown",event => {
+
+  if (event.key === "Escape") {
+    closeCart();
+    document.getElementById("product-modal").classList.remove("active");
+    document.body.classList.remove("locked");
+  }
+
+});
+
+/* VALIDATION COMMANDE */
+
+document.getElementById("checkout-form")
+.addEventListener("submit",async function(event) {
+
+  event.preventDefault();
+
+  if (checkoutInProgress) return;
+
+  if (!cart.length) {
+    showToast("Votre panier est vide.");
+    return;
+  }
+
+  const name = document.getElementById("customer-name").value.trim();
+  const phone = document.getElementById("customer-phone").value.trim();
+  const address = document.getElementById("customer-address").value.trim();
+  const note = document.getElementById("customer-note").value.trim();
+
+  if (!name || !phone || !address) {
+    showToast("Remplis les informations obligatoires.");
+    return;
+  }
+
+  if (phone.replace(/\D/g,"").length < 8) {
+    showToast("Vérifie ton numéro de téléphone.");
+    return;
+  }
+
+  if (!cart.length) return;
+
+  checkoutInProgress = true;
+
+  const button = document.getElementById("checkout-button");
+
+  button.disabled = true;
+  button.textContent = "VÉRIFICATION EN COURS...";
+
+  /*
+    Ouvre une fenêtre immédiatement pour éviter le blocage
+    des fenêtres WhatsApp par certains navigateurs.
+  */
+
+  const whatsappWindow = window.open("about:blank","_blank");
+
+  try {
+
+    const ids = cart.map(item => item.id);
+
+    const { data:latestProducts,error:productsError } = await db
+      .from("products")
+      .select("id,name,price,stock,active")
+      .in("id",ids);
+
+    if (productsError) {
+      throw new Error("Vérification impossible : " + productsError.message);
+    }
+
+    if (!latestProducts || latestProducts.length !== cart.length) {
+      throw new Error("Un produit n'est plus disponible.");
+    }
+
+    let total = 0;
+    const orderItems = [];
+
+    for (const item of cart) {
+
+      const current = latestProducts.find(p =>
+        String(p.id) === String(item.id)
+      );
+
+      if (!current || !current.active) {
+        throw new Error("Un produit n'est plus disponible.");
+      }
+
+      if (Number(current.stock) < item.quantity) {
+        throw new Error("Stock insuffisant pour : " + item.name);
+      }
+
+      const unitPrice = Number(current.price);
+
+      if (!Number.isFinite(unitPrice) || unitPrice < 0) {
+        throw new Error("Prix invalide pour : " + item.name);
+      }
+
+      total += unitPrice * item.quantity;
+
+      orderItems.push({
+        product_id:current.id,
+        product_name:current.name,
+        quantity:item.quantity,
+        unit_price:unitPrice
+      });
+    }
+
+    if (!window.crypto || !window.crypto.randomUUID) {
+      throw new Error("Navigateur incompatible. Utilise un navigateur récent en HTTPS.");
+    }
+
+    const orderId = window.crypto.randomUUID();
+
+    button.textContent = "ENREGISTREMENT DE LA COMMANDE...";
+
+    const { error:orderError } = await db
+      .from("orders")
+      .insert({
+        id:orderId,
+        customer_name:name,
+        phone:phone,
+        address:address,
+        note:note || null,
+        total:total,
+        status:"pending"
+      });
+
+    if (orderError) {
+      throw new Error(
+        "Impossible d'enregistrer la commande : " +
+        orderError.message
+      );
+    }
+
+    const itemsToInsert = orderItems.map(item => ({
+      ...item,
+      order_id:orderId
+    }));
+
+    const { error:itemsError } = await db
+      .from("order_items")
+      .insert(itemsToInsert);
+
+    if (itemsError) {
+
+      console.error(itemsError);
+
+      throw new Error(
+        "La commande a été créée mais les articles n'ont pas été enregistrés. Contacte CHRONEX avec le numéro : " +
+        orderId
+      );
+    }
+
+    let message = "Bonjour CHRONEX ! Je souhaite confirmer ma commande.\n\n";
+
+    message += "COMMANDE N° : " + orderId + "\n";
+    message += "-------------------------\n";
+    message += "CLIENT : " + name + "\n";
+    message += "TÉLÉPHONE : " + phone + "\n";
+    message += "ADRESSE : " + address + "\n\n";
+    message += "ARTICLES :\n";
+
+    orderItems.forEach(item => {
+
+      message += "\n- " + item.product_name;
+      message += " x " + item.quantity;
+      message += " = " +
+        formatPrice(item.unit_price * item.quantity) + "\n";
+
+    });
+
+    message += "\n-------------------------\n";
+    message += "TOTAL : " + formatPrice(total) + "\n";
+
+    if (note) {
+      message += "\nNOTE : " + note + "\n";
+    }
+
+    message += "\nMerci de confirmer ma commande.";
+
+    const whatsappURL =
+      "https://wa.me/" +
+      WHATSAPP_NUMBER +
+      "?text=" +
+      encodeURIComponent(message);
+
+    cart = [];
+    saveCart();
+    updateCart();
+
+    document.getElementById("checkout-form").reset();
+
+    closeCart();
+
+    showToast("Commande enregistrée.");
+
+    if (whatsappWindow && !whatsappWindow.closed) {
+      whatsappWindow.location.href = whatsappURL;
+    } else {
+      window.location.href = whatsappURL;
+    }
+
+  } catch(error) {
+
+    console.error("Erreur commande :",error);
+
+    if (whatsappWindow && !whatsappWindow.closed) {
+      whatsappWindow.close();
+    }
+
+    alert(error.message || "Une erreur est survenue.");
+
+  } finally {
+
+    checkoutInProgress = false;
+    button.disabled = false;
+    button.textContent = "COMMANDER SUR WHATSAPP";
+
+  }
+
+});
+
+/* INITIALISATION */
+
+restoreCart();
+updateCart();
+loadProducts();
+
+/* SYNCHRONISATION AVEC ADMIN */
+
+db.channel("chronex-products")
+.on("postgres_changes",{
+  event:"*",
+  schema:"public",
+  table:"products"
+},() => {
+  loadProducts();
+})
+.subscribe();
+
+</script>
+
+</body>
+</html>
