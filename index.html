@@ -1,10 +1,11 @@
+```html
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#111111">
-<meta name="description" content="CHRONEX — Découvrez une sélection de montres au design intemporel. Élégance, caractère et précision.">
+<meta name="theme-color" content="#F5F1E9">
+<meta name="description" content="CHRONEX — Une vision contemporaine de l'élégance horlogère. Découvrez notre sélection de montres.">
 <meta property="og:title" content="CHRONEX — Beyond Time">
 <meta property="og:description" content="Découvrez l'univers horloger CHRONEX.">
 <title>CHRONEX — Beyond Time</title>
@@ -15,30 +16,30 @@
 
 <style>
 :root{
-  --bg:#10100f;
-  --surface:#181817;
-  --card:#20201e;
-  --text:#f4f1eb;
-  --muted:#aaa69d;
-  --line:rgba(255,255,255,.11);
-  --gold:#c6a36b;
-  --gold2:#e2c28c;
-  --danger:#d76c6c;
-  --shadow:0 20px 60px rgba(0,0,0,.25);
+  --bg:#F5F1E9;
+  --surface:#FFFEFB;
+  --card:#EAE3D7;
+  --text:#493B30;
+  --muted:#897D70;
+  --line:rgba(73,59,48,.16);
+  --gold:#B69A70;
+  --gold2:#D3BC98;
+  --danger:#A65D52;
+  --shadow:0 20px 60px rgba(73,59,48,.09);
   --serif:'Playfair Display',serif;
   --sans:'DM Sans',sans-serif;
 }
 
-body.light{
-  --bg:#f6f4ef;
-  --surface:#fff;
-  --card:#eeece6;
-  --text:#171715;
-  --muted:#77736c;
-  --line:rgba(0,0,0,.12);
-  --gold:#99733d;
-  --gold2:#b48a4e;
-  --shadow:0 20px 60px rgba(0,0,0,.08);
+body.dark{
+  --bg:#171512;
+  --surface:#211E19;
+  --card:#2B2721;
+  --text:#F1E9DC;
+  --muted:#B5A897;
+  --line:rgba(241,233,220,.15);
+  --gold:#C6A77B;
+  --gold2:#E0C9A5;
+  --shadow:0 20px 60px rgba(0,0,0,.3);
 }
 
 *{box-sizing:border-box;margin:0;padding:0}
@@ -47,8 +48,8 @@ body{
   background:var(--bg);
   color:var(--text);
   font-family:var(--sans);
-  transition:background .3s,color .3s;
-  line-height:1.6;
+  transition:background .35s,color .35s;
+  line-height:1.7;
 }
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
@@ -64,64 +65,79 @@ img{display:block;width:100%}
 .topbar{
   text-align:center;
   padding:9px;
-  font-size:10px;
-  letter-spacing:2px;
-  background:var(--gold);
-  color:#17130d;
+  font-size:9px;
+  letter-spacing:2.5px;
+  background:#E8DFD0;
+  color:#493B30;
   text-transform:uppercase;
+}
+
+body.dark .topbar{
+  background:#3A3026;
+  color:#E8D9C3;
 }
 
 header{
   position:sticky;
   top:0;
   z-index:100;
-  background:color-mix(in srgb,var(--bg) 92%,transparent);
-  backdrop-filter:blur(16px);
+  background:color-mix(in srgb,var(--bg) 94%,transparent);
+  backdrop-filter:blur(18px);
   border-bottom:1px solid var(--line);
 }
+
 .nav{
-  height:78px;
+  height:82px;
   display:flex;
   align-items:center;
   justify-content:space-between;
   gap:25px;
 }
+
 .logo{
   font-family:var(--serif);
   font-size:28px;
   letter-spacing:5px;
-  font-weight:600;
+  font-weight:500;
 }
 .logo span{color:var(--gold)}
+
 .navlinks{
   display:flex;
   align-items:center;
-  gap:28px;
+  gap:30px;
 }
 .navlinks a{
-  font-size:11px;
+  font-size:10px;
   text-transform:uppercase;
-  letter-spacing:1.4px;
+  letter-spacing:1.6px;
   color:var(--muted);
-  transition:.2s;
+  transition:.25s;
 }
 .navlinks a:hover{color:var(--gold)}
+
 .nav-actions{display:flex;align-items:center;gap:12px}
+
 .icon-btn{
-  background:none;
+  background:transparent;
   color:var(--text);
   border:1px solid var(--line);
-  border-radius:50%;
   width:38px;height:38px;
   display:grid;place-items:center;
+  border-radius:50%;
+  transition:.25s;
 }
-.icon-btn:hover{border-color:var(--gold);color:var(--gold)}
+.icon-btn:hover{
+  border-color:var(--gold);
+  color:var(--gold);
+}
+
 .cart-button{position:relative}
 .cart-count{
   position:absolute;
   top:-5px;right:-5px;
   background:var(--gold);
-  color:#111;
+  color:#fff;
   border-radius:50%;
   width:17px;height:17px;
   font-size:10px;
@@ -130,70 +146,91 @@ header{
 .menu-toggle{display:none}
 
 .hero{
-  min-height:650px;
+  min-height:680px;
   display:flex;
   align-items:center;
   position:relative;
   overflow:hidden;
   background:
-    linear-gradient(90deg,rgba(0,0,0,.88),rgba(0,0,0,.25)),
-    url('https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=2000&q=85') center/cover;
+    linear-gradient(90deg,rgba(25,20,15,.72),rgba(25,20,15,.12)),
+    url('https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=2000&q=90') center/cover;
 }
-.hero-content{max-width:650px;padding:100px 0}
+
+.hero-content{
+  max-width:650px;
+  padding:110px 0;
+  color:#fff;
+}
 .eyebrow{
-  color:var(--gold2);
-  letter-spacing:4px;
-  font-size:10px;
+  color:var(--gold);
+  letter-spacing:3.5px;
+  font-size:9px;
   text-transform:uppercase;
-  margin-bottom:22px;
+  margin-bottom:20px;
 }
+.hero .eyebrow{color:#E8D2AE}
 .hero h1{
   font-family:var(--serif);
   font-weight:400;
   font-size:clamp(48px,7vw,88px);
-  line-height:1.08;
+  line-height:1.1;
   margin-bottom:25px;
 }
-.hero p{color:#d0ccc5;max-width:440px;font-size:14px;margin-bottom:32px}
+.hero p{
+  color:#E9E2D8;
+  max-width:450px;
+  font-size:13px;
+  margin-bottom:32px;
+  font-weight:300;
+}
+
 .btn{
   display:inline-flex;
   align-items:center;
   justify-content:center;
   gap:10px;
   border:1px solid var(--gold);
-  padding:14px 25px;
+  padding:15px 27px;
   text-transform:uppercase;
   letter-spacing:1.6px;
-  font-size:10px;
+  font-size:9px;
   font-weight:600;
-  transition:.25s;
+  transition:.3s;
   background:var(--gold);
-  color:#15120d;
+  color:#fff;
 }
-.btn:hover{background:transparent;color:var(--gold)}
+.btn:hover{
+  background:transparent;
+  color:var(--gold);
+}
 .btn-outline{background:transparent;color:var(--gold)}
-.btn-outline:hover{background:var(--gold);color:#111}
+.btn-outline:hover{background:var(--gold);color:white}
 .btn-dark{background:var(--text);border-color:var(--text);color:var(--bg)}
 .btn:disabled{opacity:.5;cursor:not-allowed}
 
-.section{padding:100px 0}
+.section{padding:105px 0}
 .section-head{
   display:flex;
   justify-content:space-between;
   align-items:end;
   gap:25px;
-  margin-bottom:40px;
+  margin-bottom:42px;
 }
 .section-title{
   font-family:var(--serif);
-  font-size:clamp(32px,4vw,48px);
+  font-size:clamp(34px,4vw,49px);
   font-weight:400;
   line-height:1.2;
 }
-.section-subtitle{font-size:13px;color:var(--muted);max-width:450px;margin-top:12px}
+.section-subtitle{
+  font-size:12px;
+  color:var(--muted);
+  max-width:450px;
+  margin-top:13px;
+}
 .text-link{
   color:var(--gold);
-  font-size:11px;
+  font-size:10px;
   letter-spacing:1.5px;
   text-transform:uppercase;
   border-bottom:1px solid var(--gold);
@@ -203,7 +240,7 @@ header{
 .product-grid{
   display:grid;
   grid-template-columns:repeat(3,1fr);
-  gap:25px;
+  gap:30px;
 }
 .product-card{min-width:0}
 .product-image{
@@ -215,35 +252,35 @@ header{
 .product-image img{
   height:100%;
   object-fit:cover;
-  transition:transform .7s;
+  transition:transform .8s;
 }
-.product-card:hover .product-image img{transform:scale(1.06)}
+.product-card:hover .product-image img{transform:scale(1.045)}
 .product-tag{
   position:absolute;
-  top:15px;left:15px;
-  background:var(--gold);
-  color:#17130d;
-  padding:6px 10px;
-  font-size:9px;
+  top:16px;left:16px;
+  background:#F5F1E9;
+  color:#493B30;
+  padding:7px 12px;
+  font-size:8px;
   letter-spacing:1px;
   text-transform:uppercase;
 }
 .quick-add{
   position:absolute;
   bottom:15px;left:15px;right:15px;
-  padding:12px;
-  background:rgba(15,15,15,.88);
-  color:#fff;
-  border:1px solid rgba(255,255,255,.3);
+  padding:13px;
+  background:rgba(245,241,233,.94);
+  color:#493B30;
+  border:1px solid rgba(73,59,48,.15);
   text-transform:uppercase;
-  font-size:10px;
+  font-size:9px;
   letter-spacing:1.5px;
   opacity:0;
   transform:translateY(8px);
   transition:.3s;
 }
 .product-card:hover .quick-add{opacity:1;transform:translateY(0)}
-.product-info{padding:17px 0}
+.product-info{padding:18px 0}
 .product-info h3{
   font-family:var(--serif);
   font-size:21px;
@@ -254,7 +291,7 @@ header{
   justify-content:space-between;
   gap:10px;
   color:var(--muted);
-  font-size:12px;
+  font-size:11px;
   margin-top:7px;
 }
 .product-price{color:var(--gold);font-weight:600}
@@ -262,24 +299,32 @@ header{
 .story{
   display:grid;
   grid-template-columns:1fr 1fr;
-  min-height:530px;
+  min-height:550px;
   background:var(--surface);
 }
-.story-image img{height:100%;object-fit:cover;min-height:450px}
+.story-image img{
+  height:100%;
+  object-fit:cover;
+  min-height:450px;
+}
 .story-content{
   display:flex;
   flex-direction:column;
   justify-content:center;
-  padding:70px;
+  padding:75px;
 }
 .story-content h2{
   font-family:var(--serif);
-  font-size:45px;
+  font-size:clamp(35px,4vw,49px);
   font-weight:400;
   line-height:1.2;
-  margin-bottom:22px;
+  margin-bottom:24px;
 }
-.story-content p{font-size:13px;color:var(--muted);margin-bottom:25px}
+.story-content p{
+  font-size:12px;
+  color:var(--muted);
+  margin-bottom:25px;
+}
 
 .values{
   display:grid;
@@ -288,30 +333,49 @@ header{
   margin-top:40px;
 }
 .value-card{
-  padding:30px;
+  padding:35px 25px;
   border:1px solid var(--line);
   text-align:center;
+  background:var(--surface);
+  transition:.3s;
+}
+.value-card:hover{
+  transform:translateY(-5px);
+  box-shadow:var(--shadow);
 }
 .value-icon{font-size:25px;color:var(--gold);margin-bottom:15px}
-.value-card h3{font-family:var(--serif);font-size:20px;font-weight:400;margin-bottom:8px}
-.value-card p{font-size:12px;color:var(--muted)}
+.value-card h3{
+  font-family:var(--serif);
+  font-size:21px;
+  font-weight:400;
+  margin-bottom:8px;
+}
+.value-card p{font-size:11px;color:var(--muted)}
 
 .banner{
-  padding:85px 20px;
+  padding:100px 20px;
   text-align:center;
   background:
-    linear-gradient(rgba(0,0,0,.78),rgba(0,0,0,.78)),
-    url('https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?auto=format&fit=crop&w=1800&q=85') center/cover;
+    linear-gradient(rgba(35,27,19,.65),rgba(35,27,19,.65)),
+    url('https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?auto=format&fit=crop&w=1800&q=90') center/cover;
   color:white;
 }
-.banner h2{font-family:var(--serif);font-size:clamp(32px,5vw,55px);font-weight:400}
-.banner p{color:#ccc;margin:15px auto 25px;font-size:13px}
+.banner h2{
+  font-family:var(--serif);
+  font-size:clamp(34px,5vw,57px);
+  font-weight:400;
+}
+.banner p{color:#E9E1D6;margin:15px auto 28px;font-size:12px}
 
 .page{display:none;min-height:60vh}
 .page.active{display:block}
-.page-intro{padding:75px 0 40px}
-.page-intro h1{font-family:var(--serif);font-size:52px;font-weight:400}
-.page-intro p{color:var(--muted);font-size:13px;margin-top:10px}
+.page-intro{padding:85px 0 45px}
+.page-intro h1{
+  font-family:var(--serif);
+  font-size:clamp(40px,5vw,56px);
+  font-weight:400;
+}
+.page-intro p{color:var(--muted);font-size:12px;margin-top:10px}
 
 .shop-tools{
   display:flex;
@@ -321,7 +385,7 @@ header{
 }
 .field,select,textarea{
   width:100%;
-  padding:13px 14px;
+  padding:14px;
   background:var(--surface);
   border:1px solid var(--line);
   color:var(--text);
@@ -335,22 +399,21 @@ header{
 .detail-layout{
   display:grid;
   grid-template-columns:1.1fr 1fr;
-  gap:65px;
-  padding:65px 0 100px;
+  gap:70px;
+  padding:70px 0 110px;
 }
 .detail-image{background:var(--card);aspect-ratio:4/5}
 .detail-image img{height:100%;object-fit:cover}
-.detail-info{padding-top:30px}
-.detail-info h1{font-family:var(--serif);font-size:48px;font-weight:400}
-.detail-price{font-size:22px;color:var(--gold);margin:15px 0}
-.detail-info p{font-size:13px;color:var(--muted);margin:20px 0}
-.detail-info ul{font-size:12px;color:var(--muted);padding-left:18px;margin-bottom:25px}
-.qty{
-  display:flex;
-  align-items:center;
-  gap:15px;
-  margin:25px 0;
+.detail-info{padding-top:35px}
+.detail-info h1{
+  font-family:var(--serif);
+  font-size:48px;
+  font-weight:400;
 }
+.detail-price{font-size:22px;color:var(--gold);margin:15px 0}
+.detail-info p{font-size:12px;color:var(--muted);margin:20px 0}
+.detail-info ul{font-size:12px;color:var(--muted);padding-left:18px;margin-bottom:25px}
+.qty{display:flex;align-items:center;gap:15px;margin:25px 0}
 .qty button{
   width:35px;height:35px;
   border:1px solid var(--line);
@@ -367,24 +430,46 @@ header{
   display:grid;
   grid-template-columns:95px 1fr auto;
   gap:18px;
-  padding:18px 0;
+  padding:20px 0;
   border-bottom:1px solid var(--line);
   align-items:center;
 }
 .cart-item img{width:95px;height:110px;object-fit:cover}
 .cart-item h3{font-family:var(--serif);font-size:19px;font-weight:400}
-.cart-item p{font-size:12px;color:var(--muted)}
+.cart-item p{font-size:11px;color:var(--muted)}
 .cart-summary{
   background:var(--surface);
   border:1px solid var(--line);
-  padding:28px;
+  padding:30px;
   height:max-content;
 }
-.cart-summary h3{font-family:var(--serif);font-size:25px;font-weight:400;margin-bottom:20px}
-.summary-row{display:flex;justify-content:space-between;font-size:13px;margin:12px 0;color:var(--muted)}
-.summary-total{border-top:1px solid var(--line);padding-top:18px;color:var(--text);font-size:17px}
-.empty-state{text-align:center;padding:65px 20px;color:var(--muted)}
-.empty-state h2{font-family:var(--serif);font-size:30px;color:var(--text);font-weight:400;margin-bottom:10px}
+.cart-summary h3{
+  font-family:var(--serif);
+  font-size:26px;
+  font-weight:400;
+  margin-bottom:20px;
+}
+.summary-row{
+  display:flex;
+  justify-content:space-between;
+  font-size:12px;
+  margin:13px 0;
+  color:var(--muted);
+}
+.summary-total{
+  border-top:1px solid var(--line);
+  padding-top:18px;
+  color:var(--text);
+  font-size:16px;
+}
+.empty-state{text-align:center;padding:70px 20px;color:var(--muted)}
+.empty-state h2{
+  font-family:var(--serif);
+  font-size:32px;
+  color:var(--text);
+  font-weight:400;
+  margin-bottom:10px;
+}
 
 .checkout-grid{
   display:grid;
@@ -394,35 +479,40 @@ header{
 .form-section{
   background:var(--surface);
   border:1px solid var(--line);
-  padding:28px;
+  padding:30px;
   margin-bottom:20px;
 }
-.form-section h3{font-family:var(--serif);font-size:23px;font-weight:400;margin-bottom:22px}
+.form-section h3{
+  font-family:var(--serif);
+  font-size:24px;
+  font-weight:400;
+  margin-bottom:23px;
+}
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
 .form-group{margin-bottom:15px}
 .form-group label{
   display:block;
-  font-size:10px;
-  letter-spacing:1px;
+  font-size:9px;
+  letter-spacing:1.2px;
   text-transform:uppercase;
   color:var(--muted);
-  margin-bottom:7px;
+  margin-bottom:8px;
 }
 .form-group.full{grid-column:1/-1}
 textarea{min-height:90px;resize:vertical}
-.form-note{font-size:11px;color:var(--muted);margin-top:15px}
-.checkbox-line{display:flex;align-items:flex-start;gap:10px;font-size:12px;color:var(--muted)}
+.form-note{font-size:10px;color:var(--muted);margin-top:15px}
+.checkbox-line{display:flex;align-items:flex-start;gap:10px;font-size:11px;color:var(--muted)}
 .checkbox-line input{margin-top:4px;accent-color:var(--gold)}
 
 .review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .review{
-  padding:28px;
+  padding:30px;
   border:1px solid var(--line);
   background:var(--surface);
 }
 .stars{color:var(--gold);letter-spacing:3px;margin-bottom:15px}
-.review p{font-size:13px;color:var(--muted);margin-bottom:18px}
-.review strong{font-size:12px;font-weight:500}
+.review p{font-size:12px;color:var(--muted);margin-bottom:18px}
+.review strong{font-size:11px;font-weight:500}
 
 .faq-list{max-width:800px;margin:auto}
 .faq-item{border-bottom:1px solid var(--line)}
@@ -432,29 +522,47 @@ textarea{min-height:90px;resize:vertical}
   display:flex;
   justify-content:space-between;
   gap:20px;
-  padding:22px 0;
+  padding:23px 0;
   background:none;
   color:var(--text);
   border:0;
   font-family:var(--serif);
   font-size:19px;
 }
-.faq-answer{display:none;color:var(--muted);font-size:13px;padding:0 0 22px}
+.faq-answer{display:none;color:var(--muted);font-size:12px;padding:0 0 22px}
 .faq-item.open .faq-answer{display:block}
 .faq-item.open .faq-question span{color:var(--gold)}
 
 .content-box{max-width:850px}
-.content-box h2{font-family:var(--serif);font-weight:400;font-size:25px;margin:30px 0 10px}
-.content-box p{font-size:13px;color:var(--muted);margin-bottom:14px}
+.content-box h2{
+  font-family:var(--serif);
+  font-weight:400;
+  font-size:25px;
+  margin:30px 0 10px;
+}
+.content-box p{font-size:12px;color:var(--muted);margin-bottom:14px}
 
 .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px}
-.contact-card{padding:30px;background:var(--surface);border:1px solid var(--line)}
-.contact-card h2{font-family:var(--serif);font-size:30px;font-weight:400;margin-bottom:15px}
+.contact-card{
+  padding:35px;
+  background:var(--surface);
+  border:1px solid var(--line);
+}
+.contact-card h2{
+  font-family:var(--serif);
+  font-size:30px;
+  font-weight:400;
+  margin-bottom:15px;
+}
 
 footer{
-  background:#0b0b0a;
-  color:#eee;
-  padding:70px 0 25px;
+  background:#E9E1D5;
+  color:#493B30;
+  padding:75px 0 25px;
+}
+body.dark footer{
+  background:#100F0D;
+  color:#F1E9DC;
 }
 .footer-grid{
   display:grid;
@@ -463,40 +571,43 @@ footer{
   padding-bottom:45px;
 }
 .footer-brand .logo{display:inline-block;margin-bottom:18px}
-.footer-brand p{font-size:12px;color:#999;max-width:270px}
+.footer-brand p{font-size:11px;color:#817466;max-width:270px}
+body.dark .footer-brand p{color:#A99D8E}
 .footer-col h4{
-  color:var(--gold);
-  font-size:10px;
+  color:#A1845A;
+  font-size:9px;
   letter-spacing:2px;
   text-transform:uppercase;
   margin-bottom:18px;
 }
 .footer-col a{
   display:block;
-  color:#aaa;
-  font-size:12px;
-  margin:10px 0;
+  color:#817466;
+  font-size:11px;
+  margin:11px 0;
 }
 .footer-col a:hover{color:var(--gold)}
+body.dark .footer-col a{color:#B5A897}
 .footer-bottom{
-  border-top:1px solid #292929;
+  border-top:1px solid rgba(73,59,48,.2);
   padding-top:20px;
   display:flex;
   justify-content:space-between;
   gap:20px;
-  font-size:10px;
-  color:#777;
+  font-size:9px;
+  color:#897D70;
 }
+body.dark .footer-bottom{border-color:var(--line);color:#8C8173}
 
 .toast{
   position:fixed;
   right:20px;
   bottom:20px;
   background:var(--gold);
-  color:#17130d;
+  color:white;
   padding:14px 20px;
   z-index:300;
-  font-size:12px;
+  font-size:11px;
   box-shadow:var(--shadow);
   transform:translateY(100px);
   opacity:0;
@@ -510,7 +621,7 @@ footer{
   bottom:85px;
   width:42px;height:42px;
   background:var(--gold);
-  color:#111;
+  color:white;
   border:0;
   display:none;
   z-index:90;
@@ -522,10 +633,11 @@ footer{
   left:20px;
   bottom:20px;
   z-index:90;
-  background:#188b53;
+  background:#43866A;
   color:white;
   width:48px;height:48px;
-  display:grid;place-items:center;
+  display:grid;
+  place-items:center;
   border-radius:50%;
   font-size:22px;
   box-shadow:var(--shadow);
@@ -535,7 +647,7 @@ footer{
   .navlinks{
     display:none;
     position:absolute;
-    top:78px;left:0;right:0;
+    top:82px;left:0;right:0;
     background:var(--bg);
     padding:25px 5%;
     border-bottom:1px solid var(--line);
@@ -550,14 +662,15 @@ footer{
   .detail-layout{gap:30px}
   .footer-grid{grid-template-columns:1fr 1fr}
 }
+
 @media(max-width:650px){
   .topbar{font-size:8px;letter-spacing:1px}
-  .nav{height:68px}
+  .nav{height:70px}
   .logo{font-size:23px}
-  .navlinks{top:68px}
+  .navlinks{top:70px}
   .hero{min-height:570px;background-position:60% center}
   .hero-content{padding:75px 0}
-  .section{padding:70px 0}
+  .section{padding:75px 0}
   .section-head{display:block}
   .section-head .text-link{display:inline-block;margin-top:20px}
   .product-grid{gap:15px}
@@ -565,7 +678,6 @@ footer{
   .product-meta{font-size:10px}
   .quick-add{opacity:1;transform:none;font-size:9px;padding:9px}
   .story-content{padding:35px 25px}
-  .story-content h2{font-size:35px}
   .values,.review-grid{grid-template-columns:1fr}
   .detail-layout,.cart-layout,.checkout-grid,.contact-grid{grid-template-columns:1fr}
   .detail-info{padding-top:0}
@@ -588,524 +700,509 @@ L'élégance n'est pas une tendance. C'est une signature.
 </div>
 
 <header>
-  <div class="container nav">
-    <a href="#" class="logo" onclick="showPage('home');return false;">CHRON<span>EX</span></a>
+<div class="container nav">
+<a href="#" class="logo" onclick="showPage('home');return false;">CHRON<span>EX</span></a>
 
-    <nav class="navlinks" id="navlinks">
-      <a href="#" onclick="showPage('home');return false;" data-fr="Accueil" data-en="Home">Accueil</a>
-      <a href="#" onclick="showPage('shop');return false;" data-fr="Collection" data-en="Collection">Collection</a>
-      <a href="#" onclick="showPage('about');return false;" data-fr="Notre univers" data-en="Our world">Notre univers</a>
-      <a href="#" onclick="showPage('journal');return false;">Journal</a>
-      <a href="#" onclick="showPage('contact');return false;" data-fr="Contact" data-en="Contact">Contact</a>
-    </nav>
+<nav class="navlinks" id="navlinks">
+<a href="#" onclick="showPage('home');return false;" data-fr="Accueil" data-en="Home">Accueil</a>
+<a href="#" onclick="showPage('shop');return false;" data-fr="Collection" data-en="Collection">Collection</a>
+<a href="#" onclick="showPage('about');return false;" data-fr="Notre univers" data-en="Our world">Notre univers</a>
+<a href="#" onclick="showPage('journal');return false;">Journal</a>
+<a href="#" onclick="showPage('contact');return false;" data-fr="Contact" data-en="Contact">Contact</a>
+</nav>
 
-    <div class="nav-actions">
-      <button class="icon-btn" onclick="toggleTheme()" aria-label="Changer de thème">◐</button>
-      <button class="icon-btn" onclick="toggleLanguage()" id="langButton">EN</button>
-      <button class="icon-btn cart-button" onclick="showPage('cart')" aria-label="Panier">
-        ♧ <span class="cart-count" id="cartCount">0</span>
-      </button>
-      <button class="icon-btn menu-toggle" onclick="toggleMenu()" aria-label="Menu">☰</button>
-    </div>
-  </div>
+<div class="nav-actions">
+<button class="icon-btn" onclick="toggleTheme()" aria-label="Changer de thème">◐</button>
+<button class="icon-btn" onclick="toggleLanguage()" id="langButton">EN</button>
+<button class="icon-btn cart-button" onclick="showPage('cart')" aria-label="Panier">
+♧ <span class="cart-count" id="cartCount">0</span>
+</button>
+<button class="icon-btn menu-toggle" onclick="toggleMenu()" aria-label="Menu">☰</button>
+</div>
+</div>
 </header>
 
 <main>
 
-<!-- ACCUEIL -->
 <section class="page active" id="home">
-  <div class="hero">
-    <div class="container">
-      <div class="hero-content">
-        <div class="eyebrow">CHRONEX — BEYOND TIME</div>
-        <h1 data-fr="Le temps a son élégance." data-en="Time has its elegance.">Le temps a son élégance.</h1>
-        <p data-fr="Découvrez une vision contemporaine de l'horlogerie. Des pièces sélectionnées pour celles et ceux qui savent que chaque détail compte."
-           data-en="Discover a contemporary vision of watchmaking. Pieces selected for those who know every detail matters.">
-          Découvrez une vision contemporaine de l'horlogerie. Des pièces sélectionnées pour celles et ceux qui savent que chaque détail compte.
-        </p>
-        <button class="btn" onclick="showPage('shop')" data-fr="Explorer la collection →" data-en="Explore the collection →">Explorer la collection →</button>
-      </div>
-    </div>
-  </div>
+<div class="hero">
+<div class="container">
+<div class="hero-content">
+<div class="eyebrow">CHRONEX — BEYOND TIME</div>
+<h1 data-fr="Le temps a son élégance." data-en="Time has its elegance.">Le temps a son élégance.</h1>
+<p data-fr="Découvrez une vision contemporaine de l'horlogerie. Des pièces sélectionnées pour celles et ceux qui savent que chaque détail compte."
+data-en="Discover a contemporary vision of watchmaking. Pieces selected for those who know every detail matters.">
+Découvrez une vision contemporaine de l'horlogerie. Des pièces sélectionnées pour celles et ceux qui savent que chaque détail compte.
+</p>
+<button class="btn" onclick="showPage('shop')" data-fr="Explorer la collection →" data-en="Explore the collection →">Explorer la collection →</button>
+</div>
+</div>
+</div>
 
-  <section class="section container">
-    <div class="section-head">
-      <div>
-        <div class="eyebrow">THE SELECTION</div>
-        <h2 class="section-title" data-fr="Nos pièces signature" data-en="Our signature pieces">Nos pièces signature</h2>
-        <p class="section-subtitle" data-fr="Une sélection pensée autour du design, de l'allure et du caractère."
-           data-en="A selection built around design, style and character.">
-          Une sélection pensée autour du design, de l'allure et du caractère.
-        </p>
-      </div>
-      <a href="#" class="text-link" onclick="showPage('shop');return false;" data-fr="Toute la collection →" data-en="View all →">Toute la collection →</a>
-    </div>
-    <div class="product-grid" id="featuredProducts"></div>
-  </section>
-
-  <section class="story">
-    <div class="story-image">
-      <img src="https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=1100&q=85" alt="Montre élégante">
-    </div>
-    <div class="story-content">
-      <div class="eyebrow">THE CHRONEX SPIRIT</div>
-      <h2 data-fr="Plus qu'une montre. Une présence." data-en="More than a watch. A presence.">Plus qu'une montre. Une présence.</h2>
-      <p data-fr="CHRONEX célèbre l'élégance dans sa forme la plus simple. Notre univers repose sur une conviction : le style se reconnaît dans les détails."
-         data-en="CHRONEX celebrates elegance in its simplest form. Our world is built on one belief: style is found in the details.">
-        CHRONEX célèbre l'élégance dans sa forme la plus simple. Notre univers repose sur une conviction : le style se reconnaît dans les détails.
-      </p>
-      <button class="btn btn-outline" onclick="showPage('about')" data-fr="Découvrir notre univers" data-en="Discover our world">Découvrir notre univers</button>
-    </div>
-  </section>
-
-  <section class="section container">
-    <div class="section-head">
-      <div>
-        <div class="eyebrow">THE CHRONEX STANDARD</div>
-        <h2 class="section-title" data-fr="Notre engagement" data-en="Our commitment">Notre engagement</h2>
-      </div>
-    </div>
-    <div class="values">
-      <div class="value-card">
-        <div class="value-icon">✧</div>
-        <h3 data-fr="Style intemporel" data-en="Timeless style">Style intemporel</h3>
-        <p data-fr="Des lignes pensées pour traverser les tendances." data-en="Design made to outlast trends.">Des lignes pensées pour traverser les tendances.</p>
-      </div>
-      <div class="value-card">
-        <div class="value-icon">◇</div>
-        <h3 data-fr="Sélection soignée" data-en="Careful selection">Sélection soignée</h3>
-        <p data-fr="Chaque pièce est présentée avec attention." data-en="Every piece is presented with care.">Chaque pièce est présentée avec attention.</p>
-      </div>
-      <div class="value-card">
-        <div class="value-icon">⌖</div>
-        <h3 data-fr="Service client" data-en="Customer service">Service client</h3>
-        <p data-fr="Une équipe disponible pour accompagner votre commande." data-en="A team available to assist with your order.">Une équipe disponible pour accompagner votre commande.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="banner">
-    <div class="eyebrow">CHRONEX — BEYOND TIME</div>
-    <h2 data-fr="Votre temps. Votre signature." data-en="Your time. Your signature.">Votre temps. Votre signature.</h2>
-    <p data-fr="Découvrez la pièce qui correspond à votre style." data-en="Discover the piece that matches your style.">Découvrez la pièce qui correspond à votre style.</p>
-    <button class="btn" onclick="showPage('shop')" data-fr="Voir la collection" data-en="Shop the collection">Voir la collection</button>
-  </section>
-
-  <section class="section container">
-    <div class="section-head">
-      <div>
-        <div class="eyebrow">CLIENT EXPERIENCES</div>
-        <h2 class="section-title" data-fr="Ils parlent de CHRONEX" data-en="The CHRONEX experience">Ils parlent de CHRONEX</h2>
-        <p class="section-subtitle">Des retours clients seront affichés ici lorsqu'ils seront disponibles.</p>
-      </div>
-    </div>
-    <div class="review-grid">
-      <div class="review">
-        <div class="stars">★★★★★</div>
-        <p>« Votre avis sur la qualité du produit et votre expérience de commande apparaîtra ici. »</p>
-        <strong>Emplacement réservé aux avis vérifiés</strong>
-      </div>
-      <div class="review">
-        <div class="stars">★★★★★</div>
-        <p>« Nous souhaitons présenter ici les expériences authentiques de nos clients. »</p>
-        <strong>Emplacement réservé aux avis vérifiés</strong>
-      </div>
-      <div class="review">
-        <div class="stars">★★★★★</div>
-        <p>« Les avis seront publiés après validation et avec l'accord des clients. »</p>
-        <strong>Emplacement réservé aux avis vérifiés</strong>
-      </div>
-    </div>
-  </section>
+<section class="section container">
+<div class="section-head">
+<div>
+<div class="eyebrow">THE SELECTION</div>
+<h2 class="section-title" data-fr="Nos pièces signature" data-en="Our signature pieces">Nos pièces signature</h2>
+<p class="section-subtitle" data-fr="Une sélection pensée autour du design, de l'allure et du caractère."
+data-en="A selection built around design, style and character.">
+Une sélection pensée autour du design, de l'allure et du caractère.
+</p>
+</div>
+<a href="#" class="text-link" onclick="showPage('shop');return false;" data-fr="Toute la collection →" data-en="View all →">Toute la collection →</a>
+</div>
+<div class="product-grid" id="featuredProducts"></div>
 </section>
 
-<!-- BOUTIQUE -->
+<section class="story">
+<div class="story-image">
+<img src="https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=1100&q=90" alt="Montre élégante">
+</div>
+<div class="story-content">
+<div class="eyebrow">THE CHRONEX SPIRIT</div>
+<h2 data-fr="Plus qu'une montre. Une présence." data-en="More than a watch. A presence.">Plus qu'une montre. Une présence.</h2>
+<p data-fr="CHRONEX célèbre l'élégance dans sa forme la plus simple. Notre univers repose sur une conviction : le style se reconnaît dans les détails."
+data-en="CHRONEX celebrates elegance in its simplest form. Our world is built on one belief: style is found in the details.">
+CHRONEX célèbre l'élégance dans sa forme la plus simple. Notre univers repose sur une conviction : le style se reconnaît dans les détails.
+</p>
+<button class="btn btn-outline" onclick="showPage('about')" data-fr="Découvrir notre univers" data-en="Discover our world">Découvrir notre univers</button>
+</div>
+</section>
+
+<section class="section container">
+<div class="section-head">
+<div>
+<div class="eyebrow">THE CHRONEX STANDARD</div>
+<h2 class="section-title" data-fr="Notre engagement" data-en="Our commitment">Notre engagement</h2>
+</div>
+</div>
+<div class="values">
+<div class="value-card">
+<div class="value-icon">✧</div>
+<h3 data-fr="Style intemporel" data-en="Timeless style">Style intemporel</h3>
+<p data-fr="Des lignes pensées pour traverser les tendances." data-en="Design made to outlast trends.">Des lignes pensées pour traverser les tendances.</p>
+</div>
+<div class="value-card">
+<div class="value-icon">◇</div>
+<h3 data-fr="Sélection soignée" data-en="Careful selection">Sélection soignée</h3>
+<p data-fr="Chaque pièce est présentée avec attention." data-en="Every piece is presented with care.">Chaque pièce est présentée avec attention.</p>
+</div>
+<div class="value-card">
+<div class="value-icon">⌖</div>
+<h3 data-fr="Service client" data-en="Customer service">Service client</h3>
+<p data-fr="Une équipe disponible pour accompagner votre commande." data-en="A team available to assist with your order.">Une équipe disponible pour accompagner votre commande.</p>
+</div>
+</div>
+</section>
+
+<section class="banner">
+<div class="eyebrow">CHRONEX — BEYOND TIME</div>
+<h2 data-fr="Votre temps. Votre signature." data-en="Your time. Your signature.">Votre temps. Votre signature.</h2>
+<p data-fr="Découvrez la pièce qui correspond à votre style." data-en="Discover the piece that matches your style.">Découvrez la pièce qui correspond à votre style.</p>
+<button class="btn" onclick="showPage('shop')" data-fr="Voir la collection" data-en="Shop the collection">Voir la collection</button>
+</section>
+
+<section class="section container">
+<div class="section-head">
+<div>
+<div class="eyebrow">CLIENT EXPERIENCES</div>
+<h2 class="section-title" data-fr="Ils parlent de CHRONEX" data-en="The CHRONEX experience">Ils parlent de CHRONEX</h2>
+<p class="section-subtitle">Les avis authentiques de nos clients seront affichés ici.</p>
+</div>
+</div>
+<div class="review-grid">
+<div class="review">
+<div class="stars">★★★★★</div>
+<p>« Votre avis sur la qualité du produit et votre expérience de commande apparaîtra ici. »</p>
+<strong>Emplacement réservé aux avis vérifiés</strong>
+</div>
+<div class="review">
+<div class="stars">★★★★★</div>
+<p>« Nous souhaitons présenter ici les expériences authentiques de nos clients. »</p>
+<strong>Emplacement réservé aux avis vérifiés</strong>
+</div>
+<div class="review">
+<div class="stars">★★★★★</div>
+<p>« Les avis seront publiés après validation et avec l'accord des clients. »</p>
+<strong>Emplacement réservé aux avis vérifiés</strong>
+</div>
+</div>
+</section>
+</section>
+
 <section class="page" id="shop">
-  <div class="container">
-    <div class="page-intro">
-      <div class="eyebrow">CHRONEX COLLECTION</div>
-      <h1 data-fr="La collection" data-en="The collection">La collection</h1>
-      <p data-fr="Explorez notre sélection de montres." data-en="Explore our watch selection.">Explorez notre sélection de montres.</p>
-    </div>
-
-    <div class="shop-tools">
-      <input class="field" id="searchInput" placeholder="Rechercher une montre..." oninput="renderShop()">
-      <select id="sortSelect" onchange="renderShop()">
-        <option value="default">Trier par défaut</option>
-        <option value="low">Prix croissant</option>
-        <option value="high">Prix décroissant</option>
-        <option value="name">Nom A-Z</option>
-      </select>
-      <select id="categorySelect" onchange="renderShop()">
-        <option value="all">Toutes les catégories</option>
-        <option value="Classic">Classic</option>
-        <option value="Modern">Modern</option>
-        <option value="Premium">Premium</option>
-      </select>
-    </div>
-
-    <div class="product-grid" id="shopProducts"></div>
-  </div>
+<div class="container">
+<div class="page-intro">
+<div class="eyebrow">CHRONEX COLLECTION</div>
+<h1 data-fr="La collection" data-en="The collection">La collection</h1>
+<p data-fr="Explorez notre sélection de montres." data-en="Explore our watch selection.">Explorez notre sélection de montres.</p>
+</div>
+<div class="shop-tools">
+<input class="field" id="searchInput" placeholder="Rechercher une montre..." oninput="renderShop()">
+<select id="sortSelect" onchange="renderShop()">
+<option value="default">Trier par défaut</option>
+<option value="low">Prix croissant</option>
+<option value="high">Prix décroissant</option>
+<option value="name">Nom A-Z</option>
+</select>
+<select id="categorySelect" onchange="renderShop()">
+<option value="all">Toutes les catégories</option>
+<option value="Classic">Classic</option>
+<option value="Modern">Modern</option>
+<option value="Premium">Premium</option>
+</select>
+</div>
+<div class="product-grid" id="shopProducts"></div>
+</div>
 </section>
 
-<!-- PRODUIT -->
 <section class="page" id="product">
-  <div class="container">
-    <div class="detail-layout">
-      <div class="detail-image"><img id="detailImage" src="" alt="Montre CHRONEX"></div>
-      <div class="detail-info">
-        <div class="eyebrow">CHRONEX SELECTION</div>
-        <h1 id="detailName"></h1>
-        <div class="detail-price" id="detailPrice"></div>
-        <p id="detailDescription"></p>
-        <ul id="detailSpecs"></ul>
-        <div class="qty">
-          <button onclick="changeDetailQty(-1)">−</button>
-          <span id="detailQty">1</span>
-          <button onclick="changeDetailQty(1)">+</button>
-        </div>
-        <button class="btn" onclick="addDetailToCart()" data-fr="Ajouter au panier" data-en="Add to cart">Ajouter au panier</button>
-        <p class="small muted" style="margin-top:20px">Les caractéristiques et la disponibilité sont à confirmer auprès de CHRONEX.</p>
-      </div>
-    </div>
-  </div>
+<div class="container">
+<div class="detail-layout">
+<div class="detail-image"><img id="detailImage" src="" alt="Montre CHRONEX"></div>
+<div class="detail-info">
+<div class="eyebrow">CHRONEX SELECTION</div>
+<h1 id="detailName"></h1>
+<div class="detail-price" id="detailPrice"></div>
+<p id="detailDescription"></p>
+<ul id="detailSpecs"></ul>
+<div class="qty">
+<button onclick="changeDetailQty(-1)">−</button>
+<span id="detailQty">1</span>
+<button onclick="changeDetailQty(1)">+</button>
+</div>
+<button class="btn" onclick="addDetailToCart()" data-fr="Ajouter au panier" data-en="Add to cart">Ajouter au panier</button>
+<p class="small muted" style="margin-top:20px">Les caractéristiques et la disponibilité sont à confirmer auprès de CHRONEX.</p>
+</div>
+</div>
+</div>
 </section>
 
-<!-- PANIER -->
 <section class="page" id="cart">
-  <div class="container">
-    <div class="page-intro">
-      <div class="eyebrow">YOUR SELECTION</div>
-      <h1 data-fr="Votre panier" data-en="Your cart">Votre panier</h1>
-      <p data-fr="Retrouvez les pièces que vous avez sélectionnées." data-en="Review the pieces you selected.">Retrouvez les pièces que vous avez sélectionnées.</p>
-    </div>
-    <div id="cartContent"></div>
-  </div>
+<div class="container">
+<div class="page-intro">
+<div class="eyebrow">YOUR SELECTION</div>
+<h1 data-fr="Votre panier" data-en="Your cart">Votre panier</h1>
+<p data-fr="Retrouvez les pièces que vous avez sélectionnées." data-en="Review the pieces you selected.">Retrouvez les pièces que vous avez sélectionnées.</p>
+</div>
+<div id="cartContent"></div>
+</div>
 </section>
 
-<!-- COMMANDE -->
 <section class="page" id="checkout">
-  <div class="container">
-    <div class="page-intro">
-      <div class="eyebrow">ORDER DETAILS</div>
-      <h1 data-fr="Finaliser votre commande" data-en="Complete your order">Finaliser votre commande</h1>
-      <p data-fr="Renseignez vos informations pour préparer votre commande." data-en="Enter your details to prepare your order.">Renseignez vos informations pour préparer votre commande.</p>
-    </div>
+<div class="container">
+<div class="page-intro">
+<div class="eyebrow">ORDER DETAILS</div>
+<h1 data-fr="Finaliser votre commande" data-en="Complete your order">Finaliser votre commande</h1>
+<p data-fr="Renseignez vos informations pour préparer votre commande." data-en="Enter your details to prepare your order.">Renseignez vos informations pour préparer votre commande.</p>
+</div>
 
-    <div class="checkout-grid">
-      <form id="checkoutForm">
-        <div class="form-section">
-          <h3 data-fr="Vos informations" data-en="Your details">Vos informations</h3>
-          <div class="form-grid">
-            <div class="form-group">
-              <label for="customerName">Nom complet *</label>
-              <input class="field" id="customerName" required autocomplete="name">
-            </div>
-            <div class="form-group">
-              <label for="customerPhone">Téléphone / WhatsApp *</label>
-              <input class="field" id="customerPhone" required type="tel" autocomplete="tel">
-            </div>
-            <div class="form-group full">
-              <label for="customerEmail">Adresse e-mail</label>
-              <input class="field" id="customerEmail" type="email" autocomplete="email">
-            </div>
-          </div>
-        </div>
+<div class="checkout-grid">
+<form id="checkoutForm">
+<div class="form-section">
+<h3 data-fr="Vos informations" data-en="Your details">Vos informations</h3>
+<div class="form-grid">
+<div class="form-group">
+<label for="customerName">Nom complet *</label>
+<input class="field" id="customerName" required autocomplete="name">
+</div>
+<div class="form-group">
+<label for="customerPhone">Téléphone / WhatsApp *</label>
+<input class="field" id="customerPhone" required type="tel" autocomplete="tel">
+</div>
+<div class="form-group full">
+<label for="customerEmail">Adresse e-mail</label>
+<input class="field" id="customerEmail" type="email" autocomplete="email">
+</div>
+</div>
+</div>
 
-        <div class="form-section">
-          <h3 data-fr="Livraison" data-en="Delivery">Livraison</h3>
-          <div class="form-grid">
-            <div class="form-group">
-              <label for="customerCountry">Pays *</label>
-              <input class="field" id="customerCountry" required value="Cameroun">
-            </div>
-            <div class="form-group">
-              <label for="customerCity">Ville *</label>
-              <input class="field" id="customerCity" required>
-            </div>
-            <div class="form-group full">
-              <label for="customerAddress">Adresse complète *</label>
-              <input class="field" id="customerAddress" required placeholder="Quartier, rue, repère...">
-            </div>
-            <div class="form-group full">
-              <label for="deliveryMethod">Mode de réception *</label>
-              <select id="deliveryMethod" required>
-                <option value="Livraison à domicile">Livraison à domicile</option>
-                <option value="Retrait à convenir">Retrait à convenir</option>
-              </select>
-            </div>
-          </div>
-        </div>
+<div class="form-section">
+<h3 data-fr="Livraison" data-en="Delivery">Livraison</h3>
+<div class="form-grid">
+<div class="form-group">
+<label for="customerCountry">Pays *</label>
+<input class="field" id="customerCountry" required value="Cameroun">
+</div>
+<div class="form-group">
+<label for="customerCity">Ville *</label>
+<input class="field" id="customerCity" required>
+</div>
+<div class="form-group full">
+<label for="customerAddress">Adresse complète *</label>
+<input class="field" id="customerAddress" required placeholder="Quartier, rue, repère...">
+</div>
+<div class="form-group full">
+<label for="deliveryMethod">Mode de réception *</label>
+<select id="deliveryMethod" required>
+<option value="Livraison à domicile">Livraison à domicile</option>
+<option value="Retrait à convenir">Retrait à convenir</option>
+</select>
+</div>
+</div>
+</div>
 
-        <div class="form-section">
-          <h3 data-fr="Paiement" data-en="Payment">Paiement</h3>
-          <div class="form-group">
-            <label for="paymentMethod">Mode de paiement souhaité *</label>
-            <select id="paymentMethod" required>
-              <option value="Mobile Money — à confirmer">Mobile Money — à confirmer</option>
-              <option value="Orange Money — à confirmer">Orange Money — à confirmer</option>
-              <option value="Virement — à confirmer">Virement — à confirmer</option>
-              <option value="À convenir avec CHRONEX">À convenir avec CHRONEX</option>
-            </select>
-          </div>
-          <p class="form-note">Les modalités et coordonnées de paiement seront confirmées directement par CHRONEX. Ne verse aucun paiement avant d'avoir vérifié les informations officielles.</p>
-        </div>
+<div class="form-section">
+<h3 data-fr="Paiement" data-en="Payment">Paiement</h3>
+<div class="form-group">
+<label for="paymentMethod">Mode de paiement souhaité *</label>
+<select id="paymentMethod" required>
+<option value="Mobile Money — à confirmer">Mobile Money — à confirmer</option>
+<option value="Orange Money — à confirmer">Orange Money — à confirmer</option>
+<option value="Virement — à confirmer">Virement — à confirmer</option>
+<option value="À convenir avec CHRONEX">À convenir avec CHRONEX</option>
+</select>
+</div>
+<p class="form-note">Les modalités et coordonnées de paiement seront confirmées directement par CHRONEX. Ne verse aucun paiement avant d'avoir vérifié les informations officielles.</p>
+</div>
 
-        <div class="form-section">
-          <h3 data-fr="Informations complémentaires" data-en="Additional information">Informations complémentaires</h3>
-          <div class="form-group">
-            <label for="customerNote">Instructions particulières</label>
-            <textarea id="customerNote" placeholder="Précisions pour la livraison ou la commande..."></textarea>
-          </div>
-          <label class="checkbox-line">
-            <input type="checkbox" id="acceptTerms" required>
-            <span>J'accepte que mes informations soient utilisées pour traiter ma demande de commande. *</span>
-          </label>
-        </div>
+<div class="form-section">
+<h3 data-fr="Informations complémentaires" data-en="Additional information">Informations complémentaires</h3>
+<div class="form-group">
+<label for="customerNote">Instructions particulières</label>
+<textarea id="customerNote" placeholder="Précisions pour la livraison ou la commande..."></textarea>
+</div>
+<label class="checkbox-line">
+<input type="checkbox" id="acceptTerms" required>
+<span>J'accepte que mes informations soient utilisées pour traiter ma demande de commande. *</span>
+</label>
+</div>
 
-        <button type="submit" class="btn" id="submitOrder">Préparer ma commande sur WhatsApp →</button>
-        <p class="form-note">La validation ouvre WhatsApp avec le récapitulatif. Tu devras appuyer sur « Envoyer » pour transmettre ta commande.</p>
-      </form>
+<button type="submit" class="btn" id="submitOrder">Préparer ma commande sur WhatsApp →</button>
+<p class="form-note">WhatsApp s'ouvrira avec le récapitulatif. Tu devras appuyer sur « Envoyer » pour transmettre ta commande.</p>
+</form>
 
-      <aside class="cart-summary">
-        <h3 data-fr="Récapitulatif" data-en="Order summary">Récapitulatif</h3>
-        <div id="checkoutSummary"></div>
-      </aside>
-    </div>
-  </div>
+<aside class="cart-summary">
+<h3 data-fr="Récapitulatif" data-en="Order summary">Récapitulatif</h3>
+<div id="checkoutSummary"></div>
+</aside>
+</div>
+</div>
 </section>
 
-<!-- A PROPOS -->
 <section class="page" id="about">
-  <div class="container">
-    <div class="page-intro">
-      <div class="eyebrow">OUR IDENTITY</div>
-      <h1 data-fr="L'univers CHRONEX" data-en="The CHRONEX world">L'univers CHRONEX</h1>
-      <p data-fr="Une vision du style, du temps et de l'élégance." data-en="A vision of style, time and elegance.">Une vision du style, du temps et de l'élégance.</p>
-    </div>
-    <div class="story">
-      <div class="story-image">
-        <img src="https://images.unsplash.com/photo-1434056886845-dac89ffe9b56?auto=format&fit=crop&w=1100&q=85" alt="Détail horloger">
-      </div>
-      <div class="story-content">
-        <div class="eyebrow">BEYOND TIME</div>
-        <h2 data-fr="L'élégance dans chaque détail." data-en="Elegance in every detail.">L'élégance dans chaque détail.</h2>
-        <p data-fr="CHRONEX est un univers dédié aux amateurs de style et de belles pièces. Notre ambition est de proposer une sélection qui associe esthétique, personnalité et simplicité."
-           data-en="CHRONEX is a world dedicated to style enthusiasts and distinctive pieces. Our ambition is to offer a selection that combines aesthetics, personality and simplicity.">
-          CHRONEX est un univers dédié aux amateurs de style et de belles pièces. Notre ambition est de proposer une sélection qui associe esthétique, personnalité et simplicité.
-        </p>
-        <p>Notre identité évolue autour d'une idée : une montre n'est pas seulement un accessoire, elle accompagne votre histoire.</p>
-      </div>
-    </div>
-  </div>
+<div class="container">
+<div class="page-intro">
+<div class="eyebrow">OUR IDENTITY</div>
+<h1 data-fr="L'univers CHRONEX" data-en="The CHRONEX world">L'univers CHRONEX</h1>
+<p data-fr="Une vision du style, du temps et de l'élégance." data-en="A vision of style, time and elegance.">Une vision du style, du temps et de l'élégance.</p>
+</div>
+<div class="story">
+<div class="story-image">
+<img src="https://images.unsplash.com/photo-1434056886845-dac89ffe9b56?auto=format&fit=crop&w=1100&q=90" alt="Détail horloger">
+</div>
+<div class="story-content">
+<div class="eyebrow">BEYOND TIME</div>
+<h2 data-fr="L'élégance dans chaque détail." data-en="Elegance in every detail.">L'élégance dans chaque détail.</h2>
+<p data-fr="CHRONEX est un univers dédié aux amateurs de style et de belles pièces. Notre ambition est de proposer une sélection qui associe esthétique, personnalité et simplicité."
+data-en="CHRONEX is a world dedicated to style enthusiasts and distinctive pieces. Our ambition is to offer a selection that combines aesthetics, personality and simplicity.">
+CHRONEX est un univers dédié aux amateurs de style et de belles pièces. Notre ambition est de proposer une sélection qui associe esthétique, personnalité et simplicité.
+</p>
+<p>Notre identité évolue autour d'une idée : une montre n'est pas seulement un accessoire, elle accompagne votre histoire.</p>
+</div>
+</div>
+</div>
 </section>
 
-<!-- JOURNAL -->
 <section class="page" id="journal">
-  <div class="container">
-    <div class="page-intro">
-      <div class="eyebrow">THE CHRONEX JOURNAL</div>
-      <h1>Journal</h1>
-      <p>Réflexions autour du style, de l'élégance et de l'univers horloger.</p>
-    </div>
-    <div class="product-grid">
-      <article class="product-card">
-        <div class="product-image"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=85" alt="Montre et style"></div>
-        <div class="product-info"><div class="eyebrow">STYLE</div><h3>L'art du détail</h3><p class="muted small">Une allure se construit souvent autour des détails les plus simples.</p></div>
-      </article>
-      <article class="product-card">
-        <div class="product-image"><img src="https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=900&q=85" alt="Montre classique"></div>
-        <div class="product-info"><div class="eyebrow">INSPIRATION</div><h3>L'élégance intemporelle</h3><p class="muted small">Pourquoi les lignes épurées traversent-elles les tendances ?</p></div>
-      </article>
-      <article class="product-card">
-        <div class="product-image"><img src="https://images.unsplash.com/photo-1542496658-e33a6d0d50f6?auto=format&fit=crop&w=900&q=85" alt="Montre moderne"></div>
-        <div class="product-info"><div class="eyebrow">UNIVERS</div><h3>Le temps et le style</h3><p class="muted small">Une montre peut devenir une véritable signature personnelle.</p></div>
-      </article>
-    </div>
-  </div>
+<div class="container">
+<div class="page-intro">
+<div class="eyebrow">THE CHRONEX JOURNAL</div>
+<h1>Journal</h1>
+<p>Réflexions autour du style, de l'élégance et de l'univers horloger.</p>
+</div>
+<div class="product-grid">
+<article class="product-card">
+<div class="product-image"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=90" alt="Montre et style"></div>
+<div class="product-info"><div class="eyebrow">STYLE</div><h3>L'art du détail</h3><p class="muted small">Une allure se construit souvent autour des détails les plus simples.</p></div>
+</article>
+<article class="product-card">
+<div class="product-image"><img src="https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=900&q=90" alt="Montre classique"></div>
+<div class="product-info"><div class="eyebrow">INSPIRATION</div><h3>L'élégance intemporelle</h3><p class="muted small">Pourquoi les lignes épurées traversent-elles les tendances ?</p></div>
+</article>
+<article class="product-card">
+<div class="product-image"><img src="https://images.unsplash.com/photo-1542496658-e33a6d0d50f6?auto=format&fit=crop&w=900&q=90" alt="Montre moderne"></div>
+<div class="product-info"><div class="eyebrow">UNIVERS</div><h3>Le temps et le style</h3><p class="muted small">Une montre peut devenir une véritable signature personnelle.</p></div>
+</article>
+</div>
+</div>
 </section>
 
-<!-- CONTACT -->
 <section class="page" id="contact">
-  <div class="container">
-    <div class="page-intro">
-      <div class="eyebrow">WE ARE HERE FOR YOU</div>
-      <h1 data-fr="Contactez-nous" data-en="Contact us">Contactez-nous</h1>
-      <p data-fr="Une question sur une montre ou une commande ? Échangeons." data-en="Have a question about a watch or an order? Let's talk.">Une question sur une montre ou une commande ? Échangeons.</p>
-    </div>
-    <div class="contact-grid">
-      <div class="contact-card">
-        <div class="eyebrow">CHRONEX CUSTOMER CARE</div>
-        <h2>Parlons de votre prochaine pièce.</h2>
-        <p class="muted small">Notre équipe peut vous renseigner sur les produits, la disponibilité et les modalités de commande.</p>
-        <br>
-        <a class="btn" href="https://wa.me/237640567293" target="_blank" rel="noopener">Écrire sur WhatsApp →</a>
-        <p class="small muted" style="margin-top:25px">WhatsApp : +237 640 567 293</p>
-      </div>
-      <form class="contact-card" id="contactForm">
-        <h2>Envoyer un message</h2>
-        <div class="form-group"><label>Nom</label><input class="field" id="contactName" required></div>
-        <div class="form-group"><label>E-mail</label><input class="field" id="contactEmail" type="email"></div>
-        <div class="form-group"><label>Votre message</label><textarea id="contactMessage" required></textarea></div>
-        <button class="btn" type="submit">Envoyer sur WhatsApp →</button>
-      </form>
-    </div>
-  </div>
+<div class="container">
+<div class="page-intro">
+<div class="eyebrow">WE ARE HERE FOR YOU</div>
+<h1 data-fr="Contactez-nous" data-en="Contact us">Contactez-nous</h1>
+<p data-fr="Une question sur une montre ou une commande ? Échangeons." data-en="Have a question about a watch or an order? Let's talk.">Une question sur une montre ou une commande ? Échangeons.</p>
+</div>
+<div class="contact-grid">
+<div class="contact-card">
+<div class="eyebrow">CHRONEX CUSTOMER CARE</div>
+<h2>Parlons de votre prochaine pièce.</h2>
+<p class="muted small">Notre équipe peut vous renseigner sur les produits, la disponibilité et les modalités de commande.</p>
+<br>
+<a class="btn" href="https://wa.me/237640567293" target="_blank" rel="noopener">Écrire sur WhatsApp →</a>
+<p class="small muted" style="margin-top:25px">WhatsApp : +237 640 567 293</p>
+</div>
+<form class="contact-card" id="contactForm">
+<h2>Envoyer un message</h2>
+<div class="form-group"><label>Nom</label><input class="field" id="contactName" required></div>
+<div class="form-group"><label>E-mail</label><input class="field" id="contactEmail" type="email"></div>
+<div class="form-group"><label>Votre message</label><textarea id="contactMessage" required></textarea></div>
+<button class="btn" type="submit">Envoyer sur WhatsApp →</button>
+</form>
+</div>
+</div>
 </section>
 
-<!-- FAQ -->
 <section class="page" id="faq">
-  <div class="container">
-    <div class="page-intro">
-      <div class="eyebrow">HELP CENTER</div>
-      <h1>Questions fréquentes</h1>
-      <p>Les informations essentielles avant votre commande.</p>
-    </div>
-    <div class="faq-list">
-      <div class="faq-item">
-        <button class="faq-question" onclick="toggleFaq(this)">Comment passer une commande ? <span>＋</span></button>
-        <div class="faq-answer">Ajoutez les produits à votre panier, renseignez vos coordonnées et préparez votre commande sur WhatsApp. Votre demande sera transmise après avoir appuyé sur « Envoyer ».</div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-question" onclick="toggleFaq(this)">Quels sont les moyens de paiement ? <span>＋</span></button>
-        <div class="faq-answer">Les moyens de paiement disponibles doivent être confirmés directement par CHRONEX avant tout règlement.</div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-question" onclick="toggleFaq(this)">Quels sont les délais de livraison ? <span>＋</span></button>
-        <div class="faq-answer">Les délais dépendent de la destination et de la disponibilité. Ils seront confirmés avant validation définitive de la commande.</div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-question" onclick="toggleFaq(this)">Puis-je retourner un article ? <span>＋</span></button>
-        <div class="faq-answer">Les conditions de retour doivent être confirmées avant l'achat. Consultez la page Livraison et retours ou contactez notre service client.</div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-question" onclick="toggleFaq(this)">Comment connaître le statut de ma commande ? <span>＋</span></button>
-        <div class="faq-answer">Contactez CHRONEX sur WhatsApp avec votre référence de commande. Le suivi automatique sera disponible lorsqu'un système de gestion des commandes sera connecté.</div>
-      </div>
-    </div>
-  </div>
+<div class="container">
+<div class="page-intro">
+<div class="eyebrow">HELP CENTER</div>
+<h1>Questions fréquentes</h1>
+<p>Les informations essentielles avant votre commande.</p>
+</div>
+<div class="faq-list">
+<div class="faq-item">
+<button class="faq-question" onclick="toggleFaq(this)">Comment passer une commande ? <span>＋</span></button>
+<div class="faq-answer">Ajoutez les produits à votre panier, renseignez vos coordonnées et préparez votre commande sur WhatsApp. Votre demande sera transmise après avoir appuyé sur « Envoyer ».</div>
+</div>
+<div class="faq-item">
+<button class="faq-question" onclick="toggleFaq(this)">Quels sont les moyens de paiement ? <span>＋</span></button>
+<div class="faq-answer">Les moyens de paiement disponibles doivent être confirmés directement par CHRONEX avant tout règlement.</div>
+</div>
+<div class="faq-item">
+<button class="faq-question" onclick="toggleFaq(this)">Quels sont les délais de livraison ? <span>＋</span></button>
+<div class="faq-answer">Les délais dépendent de la destination et de la disponibilité. Ils seront confirmés avant validation définitive de la commande.</div>
+</div>
+<div class="faq-item">
+<button class="faq-question" onclick="toggleFaq(this)">Puis-je retourner un article ? <span>＋</span></button>
+<div class="faq-answer">Les conditions de retour doivent être confirmées avant l'achat. Consultez la page Livraison et retours ou contactez notre service client.</div>
+</div>
+<div class="faq-item">
+<button class="faq-question" onclick="toggleFaq(this)">Comment connaître le statut de ma commande ? <span>＋</span></button>
+<div class="faq-answer">Contactez CHRONEX sur WhatsApp avec votre référence de commande. Le suivi automatique sera disponible lorsqu'un système de gestion des commandes sera connecté.</div>
+</div>
+</div>
+</div>
 </section>
 
-<!-- LIVRAISON -->
 <section class="page" id="delivery">
-  <div class="container">
-    <div class="page-intro">
-      <div class="eyebrow">DELIVERY & RETURNS</div>
-      <h1>Livraison et retours</h1>
-      <p>Les informations à connaître avant de commander.</p>
-    </div>
-    <div class="content-box">
-      <h2>Livraison</h2>
-      <p>Les modalités, frais et délais de livraison sont communiqués au client avant confirmation de la commande. Ils peuvent varier selon la destination.</p>
-      <h2>Disponibilité</h2>
-      <p>La disponibilité d'un produit doit être confirmée par CHRONEX avant le règlement.</p>
-      <h2>Retours et échanges</h2>
-      <p>Les conditions de retour, d'échange et de remboursement doivent être communiquées au client avant son achat et respecter les règles applicables dans le pays concerné.</p>
-      <h2>Besoin d'aide ?</h2>
-      <p>Notre équipe est disponible pour répondre à vos questions avant et après votre commande.</p>
-      <a class="btn" href="https://wa.me/237640567293" target="_blank" rel="noopener">Contacter CHRONEX</a>
-    </div>
-  </div>
+<div class="container">
+<div class="page-intro">
+<div class="eyebrow">DELIVERY & RETURNS</div>
+<h1>Livraison et retours</h1>
+<p>Les informations à connaître avant de commander.</p>
+</div>
+<div class="content-box">
+<h2>Livraison</h2>
+<p>Les modalités, frais et délais de livraison sont communiqués au client avant confirmation de la commande. Ils peuvent varier selon la destination.</p>
+<h2>Disponibilité</h2>
+<p>La disponibilité d'un produit doit être confirmée par CHRONEX avant le règlement.</p>
+<h2>Retours et échanges</h2>
+<p>Les conditions de retour, d'échange et de remboursement doivent être communiquées au client avant son achat et respecter les règles applicables dans le pays concerné.</p>
+<h2>Besoin d'aide ?</h2>
+<p>Notre équipe est disponible pour répondre à vos questions avant et après votre commande.</p>
+<a class="btn" href="https://wa.me/237640567293" target="_blank" rel="noopener">Contacter CHRONEX</a>
+</div>
+</div>
 </section>
 
-<!-- SUIVI -->
 <section class="page" id="tracking">
-  <div class="container">
-    <div class="page-intro">
-      <div class="eyebrow">ORDER INFORMATION</div>
-      <h1>Suivre ma commande</h1>
-      <p>Retrouvez les informations de suivi auprès de notre service client.</p>
-    </div>
-    <div class="contact-card" style="max-width:650px">
-      <div class="form-group">
-        <label>Référence de commande</label>
-        <input class="field" id="trackingRef" placeholder="Ex : CHX-20261204-1234">
-      </div>
-      <div class="form-group">
-        <label>Numéro de téléphone</label>
-        <input class="field" id="trackingPhone" type="tel" placeholder="+237...">
-      </div>
-      <button class="btn" onclick="trackOrder()">Demander le suivi →</button>
-      <p id="trackingResult" class="form-note"></p>
-      <p class="form-note">Cette version ne consulte pas encore une base de données de commandes. Elle permet de contacter CHRONEX avec vos informations.</p>
-    </div>
-  </div>
+<div class="container">
+<div class="page-intro">
+<div class="eyebrow">ORDER INFORMATION</div>
+<h1>Suivre ma commande</h1>
+<p>Retrouvez les informations de suivi auprès de notre service client.</p>
+</div>
+<div class="contact-card" style="max-width:650px">
+<div class="form-group">
+<label>Référence de commande</label>
+<input class="field" id="trackingRef" placeholder="Ex : CHX-20261204-1234">
+</div>
+<div class="form-group">
+<label>Numéro de téléphone</label>
+<input class="field" id="trackingPhone" type="tel" placeholder="+237...">
+</div>
+<button class="btn" onclick="trackOrder()">Demander le suivi →</button>
+<p id="trackingResult" class="form-note"></p>
+<p class="form-note">Cette version ne consulte pas encore une base de données de commandes. Elle permet de contacter CHRONEX avec vos informations.</p>
+</div>
+</div>
 </section>
 
-<!-- MENTIONS -->
 <section class="page" id="legal">
-  <div class="container">
-    <div class="page-intro">
-      <div class="eyebrow">LEGAL INFORMATION</div>
-      <h1>Mentions légales</h1>
-    </div>
-    <div class="content-box">
-      <h2>Éditeur du site</h2>
-      <p>CHRONEX — Informations relatives à l'entreprise, au responsable de publication et à l'adresse à compléter avant la mise en ligne.</p>
-      <h2>Contact</h2>
-      <p>WhatsApp : +237 640 567 293. Les coordonnées officielles de l'entreprise doivent être ajoutées ici.</p>
-      <h2>Produits et prix</h2>
-      <p>Les prix, descriptions, caractéristiques et disponibilités doivent être vérifiés avant toute commande. Une commande n'est confirmée qu'après validation par CHRONEX.</p>
-      <h2>Propriété intellectuelle</h2>
-      <p>Les éléments graphiques, textes, photographies et contenus du site doivent être utilisés conformément aux droits de leurs propriétaires.</p>
-    </div>
-  </div>
+<div class="container">
+<div class="page-intro">
+<div class="eyebrow">LEGAL INFORMATION</div>
+<h1>Mentions légales</h1>
+</div>
+<div class="content-box">
+<h2>Éditeur du site</h2>
+<p>CHRONEX — Informations relatives à l'entreprise, au responsable de publication et à l'adresse à compléter avant la mise en ligne.</p>
+<h2>Contact</h2>
+<p>WhatsApp : +237 640 567 293. Les coordonnées officielles de l'entreprise doivent être ajoutées ici.</p>
+<h2>Produits et prix</h2>
+<p>Les prix, descriptions, caractéristiques et disponibilités doivent être vérifiés avant toute commande. Une commande n'est confirmée qu'après validation par CHRONEX.</p>
+<h2>Propriété intellectuelle</h2>
+<p>Les éléments graphiques, textes, photographies et contenus du site doivent être utilisés conformément aux droits de leurs propriétaires.</p>
+</div>
+</div>
 </section>
 
-<!-- CONFIDENTIALITE -->
 <section class="page" id="privacy">
-  <div class="container">
-    <div class="page-intro">
-      <div class="eyebrow">PRIVACY</div>
-      <h1>Confidentialité</h1>
-    </div>
-    <div class="content-box">
-      <h2>Informations collectées</h2>
-      <p>Le formulaire de commande demande des informations telles que le nom, le téléphone, l'adresse et les détails nécessaires au traitement de la demande.</p>
-      <h2>Utilisation</h2>
-      <p>Ces informations sont utilisées pour préparer la commande et communiquer avec le client. Dans cette version, les données du formulaire sont transmises par WhatsApp uniquement après action du client.</p>
-      <h2>Conservation</h2>
-      <p>Les règles de conservation, de sécurité et de suppression des données doivent être définies par l'exploitant de CHRONEX avant la mise en ligne.</p>
-      <h2>Contact</h2>
-      <p>Pour toute question relative aux données personnelles, contactez CHRONEX.</p>
-    </div>
-  </div>
+<div class="container">
+<div class="page-intro">
+<div class="eyebrow">PRIVACY</div>
+<h1>Confidentialité</h1>
+</div>
+<div class="content-box">
+<h2>Informations collectées</h2>
+<p>Le formulaire de commande demande des informations telles que le nom, le téléphone, l'adresse et les détails nécessaires au traitement de la demande.</p>
+<h2>Utilisation</h2>
+<p>Ces informations sont utilisées pour préparer la commande et communiquer avec le client. Dans cette version, les données du formulaire sont transmises par WhatsApp uniquement après action du client.</p>
+<h2>Conservation</h2>
+<p>Les règles de conservation, de sécurité et de suppression des données doivent être définies par l'exploitant de CHRONEX avant la mise en ligne.</p>
+<h2>Contact</h2>
+<p>Pour toute question relative aux données personnelles, contactez CHRONEX.</p>
+</div>
+</div>
 </section>
 
 </main>
 
 <footer>
-  <div class="container">
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <a href="#" class="logo" onclick="showPage('home');return false;">CHRON<span>EX</span></a>
-        <p>Beyond Time. Une vision du style, de l'élégance et du temps.</p>
-      </div>
-      <div class="footer-col">
-        <h4>Explorer</h4>
-        <a href="#" onclick="showPage('shop');return false;">Collection</a>
-        <a href="#" onclick="showPage('about');return false;">Notre univers</a>
-        <a href="#" onclick="showPage('journal');return false;">Journal</a>
-      </div>
-      <div class="footer-col">
-        <h4>Assistance</h4>
-        <a href="#" onclick="showPage('contact');return false;">Contact</a>
-        <a href="#" onclick="showPage('faq');return false;">FAQ</a>
-        <a href="#" onclick="showPage('delivery');return false;">Livraison et retours</a>
-        <a href="#" onclick="showPage('tracking');return false;">Suivi de commande</a>
-      </div>
-      <div class="footer-col">
-        <h4>Informations</h4>
-        <a href="#" onclick="showPage('legal');return false;">Mentions légales</a>
-        <a href="#" onclick="showPage('privacy');return false;">Confidentialité</a>
-        <a href="https://wa.me/237640567293" target="_blank" rel="noopener">WhatsApp</a>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <span>© <span id="year"></span> CHRONEX. Tous droits réservés.</span>
-      <span>BEYOND TIME — DESIGNED WITH PURPOSE</span>
-    </div>
-  </div>
+<div class="container">
+<div class="footer-grid">
+<div class="footer-brand">
+<a href="#" class="logo" onclick="showPage('home');return false;">CHRON<span>EX</span></a>
+<p>Beyond Time. Une vision du style, de l'élégance et du temps.</p>
+</div>
+<div class="footer-col">
+<h4>Explorer</h4>
+<a href="#" onclick="showPage('shop');return false;">Collection</a>
+<a href="#" onclick="showPage('about');return false;">Notre univers</a>
+<a href="#" onclick="showPage('journal');return false;">Journal</a>
+</div>
+<div class="footer-col">
+<h4>Assistance</h4>
+<a href="#" onclick="showPage('contact');return false;">Contact</a>
+<a href="#" onclick="showPage('faq');return false;">FAQ</a>
+<a href="#" onclick="showPage('delivery');return false;">Livraison et retours</a>
+<a href="#" onclick="showPage('tracking');return false;">Suivi de commande</a>
+</div>
+<div class="footer-col">
+<h4>Informations</h4>
+<a href="#" onclick="showPage('legal');return false;">Mentions légales</a>
+<a href="#" onclick="showPage('privacy');return false;">Confidentialité</a>
+<a href="https://wa.me/237640567293" target="_blank" rel="noopener">WhatsApp</a>
+</div>
+</div>
+<div class="footer-bottom">
+<span>© <span id="year"></span> CHRONEX. Tous droits réservés.</span>
+<span>BEYOND TIME — DESIGNED WITH PURPOSE</span>
+</div>
+</div>
 </footer>
 
 <div class="toast" id="toast"></div>
@@ -1113,389 +1210,243 @@ L'élégance n'est pas une tendance. C'est une signature.
 <a class="whatsapp-float" href="https://wa.me/237640567293" target="_blank" rel="noopener" aria-label="WhatsApp">✆</a>
 
 <script>
-/* =========================================
-   CHRONEX — CONFIGURATION
-========================================= */
+const WHATSAPP_NUMBER="237640567293";
+const CURRENCY="EUR";
 
-const WHATSAPP_NUMBER = "237640567293";
-const CURRENCY = "EUR";
-
-/* Remplace les exemples par tes vrais produits.
-   Vérifie aussi les prix et les caractéristiques. */
-
-const products = [
-  {
-    id:1,
-    name:"CLASSIC 01",
-    category:"Classic",
-    price:85,
-    tag:"Signature",
-    image:"https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=900&q=85",
-    description:"Une silhouette classique, des lignes équilibrées et une présence discrète. Une pièce pensée pour accompagner différents styles.",
-    specs:["Design classique","Bracelet à confirmer","Mouvement à confirmer","Garantie à confirmer"]
-  },
-  {
-    id:2,
-    name:"URBAN 02",
-    category:"Modern",
-    price:110,
-    tag:"Modern",
-    image:"https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=900&q=85",
-    description:"Une montre au caractère contemporain, imaginée pour les amateurs de lignes modernes et affirmées.",
-    specs:["Design contemporain","Matériaux à confirmer","Mouvement à confirmer","Garantie à confirmer"]
-  },
-  {
-    id:3,
-    name:"MINIMAL 03",
-    category:"Classic",
-    price:95,
-    tag:"",
-    image:"https://images.unsplash.com/photo-1509592149237-bc44977d96e8?auto=format&fit=crop&w=900&q=85",
-    description:"La simplicité comme signature. Une esthétique épurée qui privilégie l'équilibre et la sobriété.",
-    specs:["Design minimaliste","Bracelet à confirmer","Mouvement à confirmer","Garantie à confirmer"]
-  },
-  {
-    id:4,
-    name:"PREMIUM 04",
-    category:"Premium",
-    price:125,
-    tag:"Premium",
-    image:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=85",
-    description:"Une pièce au style distinctif, avec une présence élégante et une esthétique travaillée.",
-    specs:["Design premium","Matériaux à confirmer","Mouvement à confirmer","Garantie à confirmer"]
-  },
-  {
-    id:5,
-    name:"HERITAGE 05",
-    category:"Classic",
-    price:145,
-    tag:"",
-    image:"https://images.unsplash.com/photo-1547996160-81dfa63595aa?auto=format&fit=crop&w=900&q=85",
-    description:"Une inspiration intemporelle associée à une allure élégante et affirmée.",
-    specs:["Style heritage","Bracelet à confirmer","Mouvement à confirmer","Garantie à confirmer"]
-  },
-  {
-    id:6,
-    name:"SIGNATURE 06",
-    category:"Premium",
-    price:160,
-    tag:"Édition sélectionnée",
-    image:"https://images.unsplash.com/photo-1614164185128-e4ec99c436d7?auto=format&fit=crop&w=900&q=85",
-    description:"Une montre qui affirme son caractère. Une sélection pour celles et ceux qui aiment les pièces remarquables.",
-    specs:["Design distinctif","Matériaux à confirmer","Mouvement à confirmer","Garantie à confirmer"]
-  }
+const products=[
+{id:1,name:"CLASSIC 01",category:"Classic",price:85,tag:"Signature",image:"https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=900&q=90",description:"Une silhouette classique, des lignes équilibrées et une présence discrète. Une pièce pensée pour accompagner différents styles.",specs:["Design classique","Bracelet à confirmer","Mouvement à confirmer","Garantie à confirmer"]},
+{id:2,name:"URBAN 02",category:"Modern",price:110,tag:"Modern",image:"https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=900&q=90",description:"Une montre au caractère contemporain, imaginée pour les amateurs de lignes modernes et affirmées.",specs:["Design contemporain","Matériaux à confirmer","Mouvement à confirmer","Garantie à confirmer"]},
+{id:3,name:"MINIMAL 03",category:"Classic",price:95,tag:"",image:"https://images.unsplash.com/photo-1509592149237-bc44977d96e8?auto=format&fit=crop&w=900&q=90",description:"La simplicité comme signature. Une esthétique épurée qui privilégie l'équilibre et la sobriété.",specs:["Design minimaliste","Bracelet à confirmer","Mouvement à confirmer","Garantie à confirmer"]},
+{id:4,name:"PREMIUM 04",category:"Premium",price:125,tag:"Premium",image:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=90",description:"Une pièce au style distinctif, avec une présence élégante et une esthétique travaillée.",specs:["Design premium","Matériaux à confirmer","Mouvement à confirmer","Garantie à confirmer"]},
+{id:5,name:"HERITAGE 05",category:"Classic",price:145,tag:"",image:"https://images.unsplash.com/photo-1547996160-81dfa63595aa?auto=format&fit=crop&w=900&q=90",description:"Une inspiration intemporelle associée à une allure élégante et affirmée.",specs:["Style heritage","Bracelet à confirmer","Mouvement à confirmer","Garantie à confirmer"]},
+{id:6,name:"SIGNATURE 06",category:"Premium",price:160,tag:"Édition sélectionnée",image:"https://images.unsplash.com/photo-1614164185128-e4ec99c436d7?auto=format&fit=crop&w=900&q=90",description:"Une montre qui affirme son caractère. Une sélection pour celles et ceux qui aiment les pièces remarquables.",specs:["Design distinctif","Matériaux à confirmer","Mouvement à confirmer","Garantie à confirmer"]}
 ];
 
-let cart = JSON.parse(localStorage.getItem("chronex_cart") || "[]");
-let selectedProduct = null;
-let detailQty = 1;
-let currentLanguage = localStorage.getItem("chronex_lang") || "fr";
-
-/* =========================================
-   OUTILS
-========================================= */
+let cart=JSON.parse(localStorage.getItem("chronex_cart")||"[]");
+let selectedProduct=null;
+let detailQty=1;
+let currentLanguage=localStorage.getItem("chronex_lang")||"fr";
 
 function money(value){
-  return new Intl.NumberFormat(currentLanguage === "fr" ? "fr-FR" : "en-GB",{
-    style:"currency",
-    currency:CURRENCY,
-    maximumFractionDigits:0
-  }).format(value);
+return new Intl.NumberFormat(currentLanguage==="fr"?"fr-FR":"en-GB",{style:"currency",currency:CURRENCY,maximumFractionDigits:0}).format(value);
 }
 
 function saveCart(){
-  localStorage.setItem("chronex_cart",JSON.stringify(cart));
-  updateCartCount();
+localStorage.setItem("chronex_cart",JSON.stringify(cart));
+updateCartCount();
 }
 
 function updateCartCount(){
-  const count = cart.reduce((sum,item)=>sum+item.qty,0);
-  document.getElementById("cartCount").textContent = count;
+document.getElementById("cartCount").textContent=cart.reduce((sum,item)=>sum+item.qty,0);
 }
 
 function toast(message){
-  const box = document.getElementById("toast");
-  box.textContent = message;
-  box.classList.add("show");
-  clearTimeout(window.toastTimer);
-  window.toastTimer = setTimeout(()=>box.classList.remove("show"),2600);
+const box=document.getElementById("toast");
+box.textContent=message;
+box.classList.add("show");
+clearTimeout(window.toastTimer);
+window.toastTimer=setTimeout(()=>box.classList.remove("show"),2600);
 }
 
 function showPage(id){
-  document.querySelectorAll(".page").forEach(page=>page.classList.remove("active"));
-  const target = document.getElementById(id);
-  if(!target)return;
-  target.classList.add("active");
-  document.getElementById("navlinks").classList.remove("open");
-  window.scrollTo({top:0,behavior:"smooth"});
-
-  if(id==="shop")renderShop();
-  if(id==="cart")renderCart();
-  if(id==="checkout")renderCheckoutSummary();
+document.querySelectorAll(".page").forEach(page=>page.classList.remove("active"));
+const target=document.getElementById(id);
+if(!target)return;
+target.classList.add("active");
+document.getElementById("navlinks").classList.remove("open");
+window.scrollTo({top:0,behavior:"smooth"});
+if(id==="shop")renderShop();
+if(id==="cart")renderCart();
+if(id==="checkout")renderCheckoutSummary();
 }
 
-function toggleMenu(){
-  document.getElementById("navlinks").classList.toggle("open");
-}
+function toggleMenu(){document.getElementById("navlinks").classList.toggle("open")}
 
 function toggleTheme(){
-  document.body.classList.toggle("light");
-  localStorage.setItem("chronex_theme",document.body.classList.contains("light")?"light":"dark");
+document.body.classList.toggle("dark");
+localStorage.setItem("chronex_theme",document.body.classList.contains("dark")?"dark":"light");
 }
 
 function toggleLanguage(){
-  currentLanguage = currentLanguage==="fr"?"en":"fr";
-  localStorage.setItem("chronex_lang",currentLanguage);
-  document.getElementById("langButton").textContent=currentLanguage==="fr"?"EN":"FR";
-  document.querySelectorAll("[data-fr]").forEach(el=>{
-    el.textContent=el.dataset[currentLanguage];
-  });
-  renderFeatured();
-  renderShop();
-  if(document.getElementById("cart").classList.contains("active"))renderCart();
-  if(document.getElementById("checkout").classList.contains("active"))renderCheckoutSummary();
+currentLanguage=currentLanguage==="fr"?"en":"fr";
+localStorage.setItem("chronex_lang",currentLanguage);
+document.getElementById("langButton").textContent=currentLanguage==="fr"?"EN":"FR";
+document.querySelectorAll("[data-fr]").forEach(el=>{el.textContent=el.dataset[currentLanguage]});
+renderFeatured();
+renderShop();
+if(document.getElementById("cart").classList.contains("active"))renderCart();
+if(document.getElementById("checkout").classList.contains("active"))renderCheckoutSummary();
 }
 
 function openProduct(id){
-  selectedProduct = products.find(p=>p.id===id);
-  if(!selectedProduct)return;
-  detailQty=1;
-  document.getElementById("detailImage").src=selectedProduct.image;
-  document.getElementById("detailName").textContent=selectedProduct.name;
-  document.getElementById("detailPrice").textContent=money(selectedProduct.price);
-  document.getElementById("detailDescription").textContent=selectedProduct.description;
-  document.getElementById("detailSpecs").innerHTML=selectedProduct.specs.map(s=>`<li>${escapeHTML(s)}</li>`).join("");
-  document.getElementById("detailQty").textContent=detailQty;
-  showPage("product");
+selectedProduct=products.find(p=>p.id===id);
+if(!selectedProduct)return;
+detailQty=1;
+document.getElementById("detailImage").src=selectedProduct.image;
+document.getElementById("detailName").textContent=selectedProduct.name;
+document.getElementById("detailPrice").textContent=money(selectedProduct.price);
+document.getElementById("detailDescription").textContent=selectedProduct.description;
+document.getElementById("detailSpecs").innerHTML=selectedProduct.specs.map(s=>`<li>${escapeHTML(s)}</li>`).join("");
+document.getElementById("detailQty").textContent=detailQty;
+showPage("product");
 }
 
 function changeDetailQty(change){
-  detailQty=Math.max(1,Math.min(20,detailQty+change));
-  document.getElementById("detailQty").textContent=detailQty;
+detailQty=Math.max(1,Math.min(20,detailQty+change));
+document.getElementById("detailQty").textContent=detailQty;
 }
 
-function addDetailToCart(){
-  if(!selectedProduct)return;
-  addToCart(selectedProduct.id,detailQty);
-}
+function addDetailToCart(){if(selectedProduct)addToCart(selectedProduct.id,detailQty)}
 
 function addToCart(id,qty=1){
-  const product=products.find(p=>p.id===id);
-  if(!product)return;
-  const existing=cart.find(item=>item.id===id);
-  if(existing)existing.qty=Math.min(20,existing.qty+qty);
-  else cart.push({id,qty});
-  saveCart();
-  toast("Produit ajouté au panier");
+const product=products.find(p=>p.id===id);
+if(!product)return;
+const existing=cart.find(item=>item.id===id);
+if(existing)existing.qty=Math.min(20,existing.qty+qty);
+else cart.push({id,qty});
+saveCart();
+toast("Produit ajouté au panier");
 }
 
 function removeFromCart(id){
-  cart=cart.filter(item=>item.id!==id);
-  saveCart();
-  renderCart();
+cart=cart.filter(item=>item.id!==id);
+saveCart();
+renderCart();
 }
 
 function changeCartQty(id,change){
-  const item=cart.find(i=>i.id===id);
-  if(!item)return;
-  item.qty=Math.max(1,Math.min(20,item.qty+change));
-  saveCart();
-  renderCart();
+const item=cart.find(i=>i.id===id);
+if(!item)return;
+item.qty=Math.max(1,Math.min(20,item.qty+change));
+saveCart();
+renderCart();
 }
 
 function cartTotal(){
-  return cart.reduce((sum,item)=>{
-    const p=products.find(product=>product.id===item.id);
-    return sum+(p?p.price*item.qty:0);
-  },0);
+return cart.reduce((sum,item)=>{
+const p=products.find(product=>product.id===item.id);
+return sum+(p?p.price*item.qty:0);
+},0);
 }
 
 function escapeHTML(value){
-  return String(value).replace(/[&<>"']/g,char=>({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
-  }[char]));
+return String(value).replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[char]));
 }
 
-/* =========================================
-   AFFICHAGE DES PRODUITS
-========================================= */
-
 function productCard(p){
-  return `
-    <article class="product-card">
-      <div class="product-image">
-        <img src="${p.image}" alt="${escapeHTML(p.name)}" loading="lazy">
-        ${p.tag?`<span class="product-tag">${escapeHTML(p.tag)}</span>`:""}
-        <button class="quick-add" onclick="addToCart(${p.id})">Ajouter au panier +</button>
-      </div>
-      <div class="product-info">
-        <h3><a href="#" onclick="openProduct(${p.id});return false;">${escapeHTML(p.name)}</a></h3>
-        <div class="product-meta">
-          <span>${escapeHTML(p.category)}</span>
-          <span class="product-price">${money(p.price)}</span>
-        </div>
-        <p class="small muted" style="margin-top:8px">
-          <a href="#" onclick="openProduct(${p.id});return false;">Découvrir le produit →</a>
-        </p>
-      </div>
-    </article>
-  `;
+return `
+<article class="product-card">
+<div class="product-image">
+<img src="${p.image}" alt="${escapeHTML(p.name)}" loading="lazy">
+${p.tag?`<span class="product-tag">${escapeHTML(p.tag)}</span>`:""}
+<button class="quick-add" onclick="addToCart(${p.id})">Ajouter au panier +</button>
+</div>
+<div class="product-info">
+<h3><a href="#" onclick="openProduct(${p.id});return false;">${escapeHTML(p.name)}</a></h3>
+<div class="product-meta"><span>${escapeHTML(p.category)}</span><span class="product-price">${money(p.price)}</span></div>
+<p class="small muted" style="margin-top:8px"><a href="#" onclick="openProduct(${p.id});return false;">Découvrir le produit →</a></p>
+</div>
+</article>`;
 }
 
 function renderFeatured(){
-  document.getElementById("featuredProducts").innerHTML=products.slice(0,3).map(productCard).join("");
+document.getElementById("featuredProducts").innerHTML=products.slice(0,3).map(productCard).join("");
 }
 
 function renderShop(){
-  const search=(document.getElementById("searchInput")?.value||"").toLowerCase();
-  const category=document.getElementById("categorySelect")?.value||"all";
-  const sort=document.getElementById("sortSelect")?.value||"default";
-
-  let filtered=products.filter(p=>
-    p.name.toLowerCase().includes(search) &&
-    (category==="all"||p.category===category)
-  );
-
-  if(sort==="low")filtered.sort((a,b)=>a.price-b.price);
-  if(sort==="high")filtered.sort((a,b)=>b.price-a.price);
-  if(sort==="name")filtered.sort((a,b)=>a.name.localeCompare(b.name));
-
-  document.getElementById("shopProducts").innerHTML=filtered.length
-    ?filtered.map(productCard).join("")
-    :'<div class="empty-state"><h2>Aucun résultat</h2><p>Essaie une autre recherche.</p></div>';
+const search=(document.getElementById("searchInput")?.value||"").toLowerCase();
+const category=document.getElementById("categorySelect")?.value||"all";
+const sort=document.getElementById("sortSelect")?.value||"default";
+let filtered=products.filter(p=>p.name.toLowerCase().includes(search)&&(category==="all"||p.category===category));
+if(sort==="low")filtered.sort((a,b)=>a.price-b.price);
+if(sort==="high")filtered.sort((a,b)=>b.price-a.price);
+if(sort==="name")filtered.sort((a,b)=>a.name.localeCompare(b.name));
+document.getElementById("shopProducts").innerHTML=filtered.length?filtered.map(productCard).join():'<div class="empty-state"><h2>Aucun résultat</h2><p>Essaie une autre recherche.</p></div>';
 }
-
-/* =========================================
-   PANIER
-========================================= */
 
 function renderCart(){
-  const box=document.getElementById("cartContent");
-
-  if(!cart.length){
-    box.innerHTML=`
-      <div class="empty-state">
-        <h2>Votre panier est vide.</h2>
-        <p>Découvrez notre collection et trouvez votre prochaine pièce.</p>
-        <br>
-        <button class="btn" onclick="showPage('shop')">Explorer la collection</button>
-      </div>`;
-    return;
-  }
-
-  const items=cart.map(item=>{
-    const p=products.find(product=>product.id===item.id);
-    if(!p)return "";
-    return `
-      <div class="cart-item">
-        <img src="${p.image}" alt="${escapeHTML(p.name)}">
-        <div>
-          <h3>${escapeHTML(p.name)}</h3>
-          <p>${money(p.price)} / unité</p>
-          <div class="qty">
-            <button onclick="changeCartQty(${p.id},-1)">−</button>
-            <span>${item.qty}</span>
-            <button onclick="changeCartQty(${p.id},1)">+</button>
-          </div>
-          <button class="small muted" style="background:none;border:0;text-decoration:underline" onclick="removeFromCart(${p.id})">Supprimer</button>
-        </div>
-        <strong class="product-price">${money(p.price*item.qty)}</strong>
-      </div>`;
-  }).join("");
-
-  box.innerHTML=`
-    <div class="cart-layout">
-      <div>${items}</div>
-      <aside class="cart-summary">
-        <h3>Résumé</h3>
-        <div class="summary-row"><span>Articles</span><span>${cart.reduce((s,i)=>s+i.qty,0)}</span></div>
-        <div class="summary-row"><span>Sous-total</span><span>${money(cartTotal())}</span></div>
-        <div class="summary-row"><span>Livraison</span><span>À confirmer</span></div>
-        <div class="summary-row summary-total"><strong>Total produits</strong><strong>${money(cartTotal())}</strong></div>
-        <p class="form-note">Les frais de livraison seront confirmés avant validation.</p>
-        <br>
-        <button class="btn" style="width:100%" onclick="showPage('checkout')">Finaliser ma commande →</button>
-        <br><br>
-        <button class="btn btn-outline" style="width:100%" onclick="showPage('shop')">Continuer mes achats</button>
-      </aside>
-    </div>`;
+const box=document.getElementById("cartContent");
+if(!cart.length){
+box.innerHTML=`<div class="empty-state"><h2>Votre panier est vide.</h2><p>Découvrez notre collection et trouvez votre prochaine pièce.</p><br><button class="btn" onclick="showPage('shop')">Explorer la collection</button></div>`;
+return;
+}
+const items=cart.map(item=>{
+const p=products.find(product=>product.id===item.id);
+if(!p)return "";
+return `<div class="cart-item">
+<img src="${p.image}" alt="${escapeHTML(p.name)}">
+<div>
+<h3>${escapeHTML(p.name)}</h3>
+<p>${money(p.price)} / unité</p>
+<div class="qty">
+<button onclick="changeCartQty(${p.id},-1)">−</button>
+<span>${item.qty}</span>
+<button onclick="changeCartQty(${p.id},1)">+</button>
+</div>
+<button class="small muted" style="background:none;border:0;text-decoration:underline" onclick="removeFromCart(${p.id})">Supprimer</button>
+</div>
+<strong class="product-price">${money(p.price*item.qty)}</strong>
+</div>`;
+}).join();
+box.innerHTML=`<div class="cart-layout"><div>${items}</div><aside class="cart-summary">
+<h3>Résumé</h3>
+<div class="summary-row"><span>Articles</span><span>${cart.reduce((s,i)=>s+i.qty,0)}</span></div>
+<div class="summary-row"><span>Sous-total</span><span>${money(cartTotal())}</span></div>
+<div class="summary-row"><span>Livraison</span><span>À confirmer</span></div>
+<div class="summary-row summary-total"><strong>Total produits</strong><strong>${money(cartTotal())}</strong></div>
+<p class="form-note">Les frais de livraison seront confirmés avant validation.</p><br>
+<button class="btn" style="width:100%" onclick="showPage('checkout')">Finaliser ma commande →</button><br><br>
+<button class="btn btn-outline" style="width:100%" onclick="showPage('shop')">Continuer mes achats</button>
+</aside></div>`;
 }
 
-/* =========================================
-   COMMANDE
-========================================= */
-
 function renderCheckoutSummary(){
-  const box=document.getElementById("checkoutSummary");
-  if(!cart.length){
-    box.innerHTML='<p class="muted small">Votre panier est vide.</p>';
-    return;
-  }
-
-  const lines=cart.map(item=>{
-    const p=products.find(product=>product.id===item.id);
-    if(!p)return "";
-    return `<div class="summary-row"><span>${escapeHTML(p.name)} × ${item.qty}</span><strong>${money(p.price*item.qty)}</strong></div>`;
-  }).join("");
-
-  box.innerHTML=`
-    ${lines}
-    <div class="summary-row summary-total">
-      <strong>Total produits</strong>
-      <strong>${money(cartTotal())}</strong>
-    </div>
-    <p class="form-note">Livraison à confirmer avec CHRONEX.</p>`;
+const box=document.getElementById("checkoutSummary");
+if(!cart.length){box.innerHTML='<p class="muted small">Votre panier est vide.</p>';return}
+const lines=cart.map(item=>{
+const p=products.find(product=>product.id===item.id);
+if(!p)return "";
+return `<div class="summary-row"><span>${escapeHTML(p.name)} × ${item.qty}</span><strong>${money(p.price*item.qty)}</strong></div>`;
+}).join("");
+box.innerHTML=`${lines}<div class="summary-row summary-total"><strong>Total produits</strong><strong>${money(cartTotal())}</strong></div><p class="form-note">Livraison à confirmer avec CHRONEX.</p>`;
 }
 
 function generateOrderReference(){
-  const date=new Date();
-  const datePart=date.getFullYear().toString()+
-    String(date.getMonth()+1).padStart(2,"0")+
-    String(date.getDate()).padStart(2,"0");
-  const random=Math.floor(1000+Math.random()*9000);
-  return `CHX-${datePart}-${random}`;
+const date=new Date();
+const datePart=date.getFullYear().toString()+String(date.getMonth()+1).padStart(2,"0")+String(date.getDate()).padStart(2,"0");
+const random=Math.floor(1000+Math.random()*9000);
+return `CHX-${datePart}-${random}`;
 }
 
 document.getElementById("checkoutForm").addEventListener("submit",function(event){
-  event.preventDefault();
+event.preventDefault();
+if(!cart.length){toast("Votre panier est vide.");showPage("shop");return}
+const submitButton=document.getElementById("submitOrder");
+if(submitButton.disabled)return;
+if(!this.reportValidity())return;
 
-  if(!cart.length){
-    toast("Votre panier est vide.");
-    showPage("shop");
-    return;
-  }
+const name=document.getElementById("customerName").value.trim();
+const phone=document.getElementById("customerPhone").value.trim();
+const email=document.getElementById("customerEmail").value.trim();
+const country=document.getElementById("customerCountry").value.trim();
+const city=document.getElementById("customerCity").value.trim();
+const address=document.getElementById("customerAddress").value.trim();
+const delivery=document.getElementById("deliveryMethod").value;
+const payment=document.getElementById("paymentMethod").value;
+const note=document.getElementById("customerNote").value.trim();
 
-  const submitButton=document.getElementById("submitOrder");
-  if(submitButton.disabled)return;
+if(!name||!phone||!country||!city||!address){toast("Vérifie les informations obligatoires.");return}
 
-  if(!this.reportValidity())return;
+submitButton.disabled=true;
+submitButton.textContent="Préparation...";
 
-  const name=document.getElementById("customerName").value.trim();
-  const phone=document.getElementById("customerPhone").value.trim();
-  const email=document.getElementById("customerEmail").value.trim();
-  const country=document.getElementById("customerCountry").value.trim();
-  const city=document.getElementById("customerCity").value.trim();
-  const address=document.getElementById("customerAddress").value.trim();
-  const delivery=document.getElementById("deliveryMethod").value;
-  const payment=document.getElementById("paymentMethod").value;
-  const note=document.getElementById("customerNote").value.trim();
+const reference=generateOrderReference();
+const orderLines=cart.map(item=>{
+const p=products.find(product=>product.id===item.id);
+return p?`• ${p.name} — ${item.qty} × ${money(p.price)} = ${money(p.price*item.qty)}`:"";
+}).filter(Boolean).join("\n");
 
-  if(!name||!phone||!country||!city||!address){
-    toast("Vérifie les informations obligatoires.");
-    return;
-  }
-
-  submitButton.disabled=true;
-  submitButton.textContent="Préparation...";
-
-  const reference=generateOrderReference();
-  const orderLines=cart.map(item=>{
-    const p=products.find(product=>product.id===item.id);
-    return p?`• ${p.name} — ${item.qty} × ${money(p.price)} = ${money(p.price*item.qty)}`:"";
-  }).filter(Boolean).join("\n");
-
-  const message=
-`Bonjour CHRONEX,
+const message=`Bonjour CHRONEX,
 
 Je souhaite passer une commande.
 
@@ -1528,77 +1479,57 @@ Merci de confirmer la disponibilité, les frais de livraison et les modalités d
 
 CHRONEX — BEYOND TIME`;
 
-  const whatsappURL="https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message);
+const whatsappURL="https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message);
+const opened=window.open(whatsappURL,"_blank","noopener,noreferrer");
 
-  const opened=window.open(whatsappURL,"_blank","noopener,noreferrer");
-
-  if(!opened){
-    submitButton.disabled=false;
-    submitButton.textContent="Préparer ma commande sur WhatsApp →";
-    toast("Autorise les fenêtres pop-up pour ouvrir WhatsApp.");
-    return;
-  }
-
-  // On ne vide pas le panier : la commande n'est pas encore confirmée.
-  submitButton.disabled=false;
-  submitButton.textContent="Préparer ma commande sur WhatsApp →";
-
-  toast("Message préparé. Appuie sur Envoyer dans WhatsApp.");
+if(!opened){
+submitButton.disabled=false;
+submitButton.textContent="Préparer ma commande sur WhatsApp →";
+toast("Autorise les fenêtres pop-up pour ouvrir WhatsApp.");
+return;
+}
+submitButton.disabled=false;
+submitButton.textContent="Préparer ma commande sur WhatsApp →";
+toast("Message préparé. Appuie sur Envoyer dans WhatsApp.");
 });
-
-/* =========================================
-   CONTACT / FAQ / SUIVI
-========================================= */
 
 document.getElementById("contactForm").addEventListener("submit",function(e){
-  e.preventDefault();
-  const name=document.getElementById("contactName").value.trim();
-  const email=document.getElementById("contactEmail").value.trim();
-  const message=document.getElementById("contactMessage").value.trim();
-
-  if(!name||!message)return;
-
-  const text=`Bonjour CHRONEX,\n\nNom : ${name}\nE-mail : ${email||"Non renseigné"}\n\nMessage :\n${message}`;
-  window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(text),"_blank","noopener");
+e.preventDefault();
+const name=document.getElementById("contactName").value.trim();
+const email=document.getElementById("contactEmail").value.trim();
+const message=document.getElementById("contactMessage").value.trim();
+if(!name||!message)return;
+const text=`Bonjour CHRONEX,\n\nNom : ${name}\nE-mail : ${email||"Non renseigné"}\n\nMessage :\n${message}`;
+window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(text),"_blank","noopener");
 });
 
-function toggleFaq(button){
-  button.parentElement.classList.toggle("open");
-}
+function toggleFaq(button){button.parentElement.classList.toggle("open")}
 
 function trackOrder(){
-  const ref=document.getElementById("trackingRef").value.trim();
-  const phone=document.getElementById("trackingPhone").value.trim();
-  if(!ref||!phone){
-    toast("Renseigne la référence et le téléphone.");
-    return;
-  }
-  const message=`Bonjour CHRONEX, je souhaite obtenir le suivi de ma commande.\nRéférence : ${ref}\nTéléphone : ${phone}`;
-  window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message),"_blank","noopener");
-  document.getElementById("trackingResult").textContent="WhatsApp va s'ouvrir pour transmettre ta demande de suivi.";
+const ref=document.getElementById("trackingRef").value.trim();
+const phone=document.getElementById("trackingPhone").value.trim();
+if(!ref||!phone){toast("Renseigne la référence et le téléphone.");return}
+const message=`Bonjour CHRONEX, je souhaite obtenir le suivi de ma commande.\nRéférence : ${ref}\nTéléphone : ${phone}`;
+window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message),"_blank","noopener");
+document.getElementById("trackingResult").textContent="WhatsApp va s'ouvrir pour transmettre ta demande de suivi.";
 }
-
-/* =========================================
-   INITIALISATION
-========================================= */
 
 document.getElementById("year").textContent=new Date().getFullYear();
 
-if(localStorage.getItem("chronex_theme")==="light"){
-  document.body.classList.add("light");
+if(localStorage.getItem("chronex_theme")==="dark"){
+document.body.classList.add("dark");
 }
 
 document.getElementById("langButton").textContent=currentLanguage==="fr"?"EN":"FR";
-
 updateCartCount();
 renderFeatured();
 renderShop();
 
-document.getElementById("backTop").classList.remove("show");
 window.addEventListener("scroll",()=>{
-  document.getElementById("backTop").classList.toggle("show",window.scrollY>500);
+document.getElementById("backTop").classList.toggle("show",window.scrollY>500);
 });
 </script>
 
 </body>
 </html>
+```
