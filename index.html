@@ -1,1915 +1,1763 @@
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080808">
 
-<title>CHRONEX — Montres de caractère | TIME IS YOURS</title>
+<title>CHRONEX — Time Is Yours</title>
 
-<meta name="description" content="Découvrez la collection CHRONEX : des montres de caractère sélectionnées pour affirmer votre élégance. TIME IS YOURS.">
-<meta name="robots" content="index, follow">
-<meta property="og:title" content="CHRONEX — TIME IS YOURS">
-<meta property="og:description" content="Plus qu'une montre. Une signature. Découvrez notre collection.">
-<meta property="og:type" content="website">
-<meta property="og:image" content="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1200&q=85">
+<meta name="description" content="CHRONEX, découvrez notre univers horloger et notre sélection de montres.">
 
-<link rel="icon" href="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=64&q=80">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
 
 <style>
+
+/* =========================
+   VARIABLES
+========================= */
+
 :root {
-  --black:#080808;
-  --dark:#111;
-  --gold:#c5a46d;
-  --gold-light:#e3c58f;
-  --white:#f5f3ef;
-  --grey:#999;
-  --green:#1eae5a;
+    --bg: #101010;
+    --surface: #191919;
+    --card: #202020;
+    --text: #f2f0eb;
+    --muted: #a5a29b;
+    --line: #33312d;
+    --gold: #c7a66a;
+    --button-text: #111;
+}
+
+body.light {
+    --bg: #f5f4f0;
+    --surface: #ffffff;
+    --card: #eceae4;
+    --text: #171715;
+    --muted: #77736b;
+    --line: #dedbd3;
+    --gold: #98733d;
+    --button-text: #ffffff;
 }
 
 * {
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
 html {
-  scroll-behavior:smooth;
-  scroll-padding-top:100px;
+    scroll-behavior: smooth;
 }
 
 body {
-  background:var(--black);
-  color:var(--white);
-  font-family:'DM Sans',sans-serif;
-  overflow-x:hidden;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    transition: background .3s, color .3s;
 }
 
-body.locked {
-  overflow:hidden;
-}
-
-button,input,textarea,select {
-  font:inherit;
+button, input, textarea, select {
+    font-family: inherit;
 }
 
 button {
-  cursor:pointer;
+    cursor: pointer;
 }
 
 a {
-  color:inherit;
-  text-decoration:none;
+    text-decoration: none;
+    color: inherit;
 }
 
 img {
-  max-width:100%;
+    display: block;
+    max-width: 100%;
 }
 
-/* LOADER */
-
-.preloader {
-  position:fixed;
-  inset:0;
-  background:#080808;
-  z-index:9999;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  flex-direction:column;
-  transition:.7s;
+.hidden {
+    display: none !important;
 }
 
-.preloader.hide {
-  opacity:0;
-  visibility:hidden;
-}
+/* =========================
+   HEADER
+========================= */
 
-.preloader-logo {
-  color:var(--gold);
-  font-family:'Playfair Display',serif;
-  font-size:35px;
-  letter-spacing:8px;
+.announcement {
+    background: var(--gold);
+    color: #17130d;
+    text-align: center;
+    padding: 10px;
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
 }
-
-.loader-line {
-  width:100px;
-  height:1px;
-  background:#333;
-  margin-top:22px;
-  overflow:hidden;
-}
-
-.loader-line::after {
-  content:"";
-  display:block;
-  width:40%;
-  height:100%;
-  background:var(--gold);
-  animation:loading 1.2s infinite;
-}
-
-@keyframes loading {
-  from {transform:translateX(-100%)}
-  to {transform:translateX(250%)}
-}
-
-/* HEADER */
 
 header {
-  height:82px;
-  padding:0 7%;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  position:sticky;
-  top:0;
-  z-index:100;
-  background:rgba(8,8,8,.95);
-  border-bottom:1px solid #242424;
-  backdrop-filter:blur(15px);
+    height: 88px;
+    padding: 0 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--line);
+    background: var(--bg);
+    position: sticky;
+    top: 0;
+    z-index: 100;
 }
 
 .logo {
-  font-family:'Playfair Display',serif;
-  font-size:29px;
-  letter-spacing:5px;
-  color:var(--gold);
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    letter-spacing: 5px;
+    font-weight: 600;
+}
+
+.logo span {
+    color: var(--gold);
+}
+
+.logo small {
+    display: block;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 8px;
+    letter-spacing: 4px;
+    color: var(--muted);
+    margin-top: 5px;
 }
 
 nav {
-  display:flex;
-  align-items:center;
-  gap:32px;
+    display: flex;
+    gap: 27px;
 }
 
-nav a {
-  font-size:11px;
-  letter-spacing:2px;
-  color:#ccc;
-  transition:.3s;
+nav button {
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    transition: .3s;
 }
 
-nav a:hover {
-  color:var(--gold);
+nav button:hover,
+nav button.active {
+    color: var(--gold);
 }
 
-.header-actions {
-  display:flex;
-  align-items:center;
-  gap:12px;
+.header-tools {
+    display: flex;
+    gap: 10px;
+    align-items: center;
 }
 
-.cart-button {
-  background:transparent;
-  border:1px solid var(--gold);
-  color:var(--gold);
-  padding:12px 17px;
-  font-size:11px;
-  letter-spacing:1px;
-  transition:.3s;
+.tool-btn {
+    background: transparent;
+    border: 1px solid var(--line);
+    color: var(--text);
+    padding: 9px 12px;
+    font-size: 11px;
 }
 
-.cart-button:hover {
-  background:var(--gold);
-  color:#080808;
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--text);
+    font-size: 25px;
 }
 
-/* HERO */
+/* =========================
+   PAGE SYSTEM
+========================= */
+
+.page {
+    display: none;
+    animation: pageAppear .5s ease;
+}
+
+.page.active {
+    display: block;
+}
+
+@keyframes pageAppear {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================
+   GENERAL
+========================= */
+
+.eyebrow {
+    color: var(--gold);
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    gap: 25px;
+    background: var(--gold);
+    color: #17130d;
+    border: 1px solid var(--gold);
+    padding: 16px 22px;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    transition: .3s;
+}
+
+.button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 35px #0003;
+}
+
+.text-link {
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 1px;
+    border-bottom: 1px solid var(--gold);
+    padding-bottom: 7px;
+    cursor: pointer;
+    background: none;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+}
+
+/* =========================
+   HOME HERO
+========================= */
 
 .hero {
-  min-height:650px;
-  display:flex;
-  align-items:center;
-  padding:80px 10%;
-  position:relative;
-  background:
-    linear-gradient(90deg,rgba(0,0,0,.94),rgba(0,0,0,.35)),
-    url("https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1800&q=85") center/cover;
-}
-
-.hero-content {
-  max-width:580px;
-  animation:heroEnter 1s ease both;
-}
-
-@keyframes heroEnter {
-  from {
-    opacity:0;
-    transform:translateY(35px);
-  }
-  to {
-    opacity:1;
-    transform:translateY(0);
-  }
-}
-
-.small-title {
-  color:var(--gold);
-  letter-spacing:5px;
-  font-size:11px;
-  margin-bottom:24px;
+    min-height: 620px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 70px 9%;
+    gap: 7%;
 }
 
 .hero h1 {
-  font-family:'Playfair Display',serif;
-  font-weight:400;
-  font-size:clamp(55px,8vw,100px);
-  line-height:1;
-  margin-bottom:25px;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(50px, 6vw, 85px);
+    font-weight: 400;
+    line-height: 1.05;
+    margin: 28px 0;
 }
 
-.hero h1 span {
-  color:var(--gold);
-  font-style:italic;
+.hero h1 em {
+    color: var(--gold);
 }
 
 .hero p {
-  max-width:420px;
-  color:#ccc;
-  line-height:1.9;
-  font-size:14px;
-  margin-bottom:35px;
+    max-width: 430px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 2;
+    margin-bottom: 35px;
 }
 
-.gold-button {
-  display:inline-block;
-  background:var(--gold);
-  color:#080808;
-  padding:17px 29px;
-  font-size:10px;
-  letter-spacing:2px;
-  border:none;
-  transition:.3s;
+.hero-image {
+    height: 480px;
+    position: relative;
 }
 
-.gold-button:hover {
-  background:var(--gold-light);
-  transform:translateY(-3px);
+.hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: saturate(.75);
 }
 
-/* COLLECTION */
+.hero-image::after {
+    content: "CHRONEX / TIME IS YOURS";
+    position: absolute;
+    bottom: 15px;
+    right: 15px;
+    color: white;
+    font-size: 9px;
+    letter-spacing: 3px;
+}
+
+/* =========================
+   INTRO STRIP
+========================= */
+
+.intro-strip {
+    padding: 30px 8%;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    text-align: center;
+}
+
+.intro-strip p {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-style: italic;
+    margin-top: 15px;
+}
+
+/* =========================
+   SECTIONS
+========================= */
 
 .section {
-  padding:100px 8%;
+    padding: 100px 8%;
 }
 
 .section-heading {
-  text-align:center;
-  margin-bottom:45px;
-}
-
-.section-heading span {
-  color:var(--gold);
-  font-size:10px;
-  letter-spacing:4px;
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    margin-bottom: 40px;
 }
 
 .section-heading h2 {
-  font-family:'Playfair Display',serif;
-  font-weight:400;
-  font-size:43px;
-  margin-top:14px;
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    font-weight: 400;
+    margin-top: 12px;
 }
 
-/* SEARCH AND FILTERS */
+/* =========================
+   PRODUCTS
+========================= */
 
-.catalog-tools {
-  max-width:1050px;
-  margin:0 auto 40px;
-  display:flex;
-  gap:12px;
-  flex-wrap:wrap;
-  justify-content:center;
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
 }
 
-.search-box {
-  flex:1;
-  min-width:220px;
-  max-width:420px;
-}
-
-.search-box input,
-.catalog-tools select {
-  width:100%;
-  background:#141414;
-  color:white;
-  border:1px solid #333;
-  padding:14px 16px;
-  outline:none;
-  font-size:12px;
-}
-
-.search-box input:focus,
-.catalog-tools select:focus {
-  border-color:var(--gold);
-}
-
-.catalog-tools select {
-  width:auto;
-  min-width:165px;
-}
-
-.catalog-tools select option {
-  background:#111;
-}
-
-.products {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:28px;
-}
-
-.product {
-  background:#111;
-  border:1px solid #242424;
-  overflow:hidden;
-  transition:.4s;
-  cursor:pointer;
-}
-
-.product:hover {
-  transform:translateY(-8px);
-  border-color:var(--gold);
-  box-shadow:0 18px 45px rgba(0,0,0,.35);
+.product-card {
+    cursor: pointer;
+    min-width: 0;
 }
 
 .product-image {
-  position:relative;
-  overflow:hidden;
-  background:#171717;
+    height: 350px;
+    background: var(--surface);
+    overflow: hidden;
+    position: relative;
 }
 
 .product-image img {
-  width:100%;
-  height:310px;
-  object-fit:cover;
-  display:block;
-  transition:transform .7s;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .7s;
 }
 
-.product:hover .product-image img {
-  transform:scale(1.06);
+.product-card:hover img {
+    transform: scale(1.06);
+}
+
+.product-tag {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: var(--bg);
+    color: var(--gold);
+    padding: 8px 11px;
+    font-size: 8px;
+    letter-spacing: 1.5px;
 }
 
 .product-info {
-  padding:24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    gap: 10px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--line);
 }
 
 .product-info h3 {
-  font-family:'Playfair Display',serif;
-  font-size:23px;
-  font-weight:400;
-  margin-bottom:9px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 7px;
 }
 
 .product-info p {
-  color:var(--grey);
-  font-size:12px;
-  line-height:1.7;
-  margin-bottom:15px;
+    font-size: 11px;
+    color: var(--muted);
 }
 
-.price {
-  color:var(--gold);
-  font-size:18px;
-  margin-bottom:15px;
+.product-price {
+    color: var(--gold);
+    font-size: 12px;
+    white-space: nowrap;
 }
 
-.stock-message {
-  font-size:11px;
-  color:#999;
-  margin-bottom:13px;
+/* =========================
+   EDITORIAL
+========================= */
+
+.editorial {
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    background: var(--surface);
 }
 
-.add-button {
-  width:100%;
-  padding:14px;
-  border:1px solid var(--gold);
-  background:transparent;
-  color:var(--gold);
-  font-size:10px;
-  letter-spacing:2px;
-  transition:.3s;
+.editorial img {
+    width: 100%;
+    height: 500px;
+    object-fit: cover;
 }
 
-.add-button:hover {
-  background:var(--gold);
-  color:black;
+.editorial-content {
+    padding: 75px 12%;
+    align-self: center;
 }
 
-.add-button:disabled {
-  opacity:.4;
-  cursor:not-allowed;
+.editorial h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 49px;
+    font-weight: 400;
+    margin: 20px 0;
 }
 
-.no-results {
-  grid-column:1/-1;
-  text-align:center;
-  color:#888;
-  padding:50px 10px;
-  font-size:13px;
+.editorial h2 em {
+    color: var(--gold);
 }
 
-/* PRODUCT MODAL */
-
-.modal-overlay {
-  position:fixed;
-  inset:0;
-  background:rgba(0,0,0,.85);
-  z-index:200;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:20px;
-  opacity:0;
-  visibility:hidden;
-  transition:.3s;
-  backdrop-filter:blur(7px);
+.editorial p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 2;
+    margin-bottom: 25px;
 }
 
-.modal-overlay.active {
-  opacity:1;
-  visibility:visible;
+/* =========================
+   PAGE HEADERS
+========================= */
+
+.page-heading {
+    padding: 100px 8% 75px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
 }
 
-.product-modal {
-  width:min(850px,100%);
-  max-height:90vh;
-  overflow-y:auto;
-  background:#111;
-  border:1px solid #333;
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  transform:translateY(25px);
-  transition:.35s;
-  position:relative;
+.page-heading h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(48px, 6vw, 75px);
+    font-weight: 400;
+    margin: 22px 0;
 }
 
-.modal-overlay.active .product-modal {
-  transform:translateY(0);
+.page-heading p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+    max-width: 550px;
 }
 
-.modal-image img {
-  width:100%;
-  height:100%;
-  min-height:420px;
-  object-fit:cover;
+/* =========================
+   SEARCH
+========================= */
+
+.collection-tools {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 35px;
 }
 
-.modal-info {
-  padding:45px 35px;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
+.collection-tools input {
+    flex: 1;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    padding: 15px;
+    color: var(--text);
+    outline: none;
 }
 
-.modal-info h2 {
-  font-family:'Playfair Display',serif;
-  font-size:32px;
-  font-weight:400;
-  margin-bottom:15px;
+.collection-tools input:focus {
+    border-color: var(--gold);
 }
 
-.modal-info p {
-  color:#aaa;
-  font-size:13px;
-  line-height:1.9;
-  margin-bottom:25px;
+/* =========================
+   JOURNAL
+========================= */
+
+.journal-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
 }
 
-.modal-price {
-  color:var(--gold);
-  font-size:23px;
-  margin-bottom:20px;
+.journal-card {
+    background: var(--surface);
 }
 
-.modal-close {
-  position:absolute;
-  right:15px;
-  top:10px;
-  border:0;
-  background:#111;
-  color:white;
-  font-size:30px;
-  z-index:2;
+.journal-card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
 }
 
-.modal-add {
-  padding:16px;
-  background:var(--gold);
-  color:black;
-  border:0;
-  font-size:11px;
-  letter-spacing:2px;
+.journal-content {
+    padding: 25px;
 }
 
-/* TRUST */
-
-.trust-section {
-  padding:65px 8%;
-  background:#101010;
-  border-top:1px solid #222;
-  border-bottom:1px solid #222;
+.journal-content h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    margin: 15px 0;
+    font-weight: 400;
 }
 
-.trust-grid {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:30px;
-  max-width:1050px;
-  margin:auto;
-  text-align:center;
+.journal-content p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.9;
 }
 
-.trust-item {
-  padding:15px;
+/* =========================
+   ABOUT
+========================= */
+
+.about-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8%;
+    padding: 90px 8%;
+    align-items: center;
 }
 
-.trust-icon {
-  color:var(--gold);
-  font-size:28px;
-  margin-bottom:15px;
+.about-layout img {
+    width: 100%;
+    height: 500px;
+    object-fit: cover;
 }
 
-.trust-item h3 {
-  font-family:'Playfair Display',serif;
-  font-size:21px;
-  font-weight:400;
-  margin-bottom:10px;
+.about-content h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 45px;
+    font-weight: 400;
+    margin: 20px 0;
 }
 
-.trust-item p {
-  color:#999;
-  font-size:12px;
-  line-height:1.8;
+.about-content p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 2;
+    margin-bottom: 20px;
 }
 
-/* PHILOSOPHY */
+/* =========================
+   CONTACT
+========================= */
 
-.philosophy {
-  padding:110px 12%;
-  text-align:center;
+.contact-layout {
+    display: grid;
+    grid-template-columns: .8fr 1.2fr;
+    gap: 10%;
+    padding: 90px 8%;
 }
 
-.philosophy h2 {
-  font-family:'Playfair Display',serif;
-  font-size:clamp(36px,5vw,58px);
-  font-weight:400;
-  line-height:1.3;
-  margin-bottom:25px;
+.contact-layout h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    font-weight: 400;
+    margin: 20px 0;
 }
 
-.philosophy h2 span {
-  color:var(--gold);
-  font-style:italic;
+.contact-layout p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 2;
+    margin-bottom: 25px;
 }
 
-.philosophy p {
-  max-width:650px;
-  margin:auto;
-  color:#aaa;
-  font-size:14px;
-  line-height:2;
+.contact-form {
+    display: grid;
+    gap: 18px;
 }
 
-/* FOOTER */
+.contact-form label {
+    display: grid;
+    gap: 9px;
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.contact-form input,
+.contact-form textarea {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    padding: 15px;
+    color: var(--text);
+    outline: none;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: var(--gold);
+}
+
+.contact-form textarea {
+    resize: vertical;
+}
+
+/* =========================
+   PRODUCT DETAIL
+========================= */
+
+.product-detail {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9%;
+    padding: 85px 8%;
+    align-items: center;
+}
+
+.product-detail img {
+    width: 100%;
+    height: 570px;
+    object-fit: cover;
+}
+
+.product-detail h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 55px;
+    font-weight: 400;
+    margin: 20px 0;
+}
+
+.product-detail .price {
+    font-size: 20px;
+    color: var(--gold);
+    margin: 25px 0;
+}
+
+.product-detail p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 2;
+    margin-bottom: 20px;
+}
+
+/* =========================
+   FOOTER
+========================= */
 
 footer {
-  border-top:1px solid #252525;
-  padding:45px 8%;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:20px;
+    padding: 55px 8%;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 25px;
 }
 
 footer p {
-  color:#777;
-  font-size:11px;
+    color: var(--muted);
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
 }
 
-/* CART */
-
-.overlay {
-  position:fixed;
-  inset:0;
-  z-index:300;
-  background:rgba(0,0,0,.75);
-  opacity:0;
-  visibility:hidden;
-  transition:.35s;
-  backdrop-filter:blur(3px);
+footer small {
+    color: var(--muted);
+    font-size: 9px;
 }
 
-.overlay.active {
-  opacity:1;
-  visibility:visible;
-}
-
-.cart-panel {
-  position:fixed;
-  right:0;
-  top:0;
-  width:min(450px,100%);
-  height:100%;
-  background:#111;
-  z-index:301;
-  padding:28px 24px;
-  overflow-y:auto;
-  transform:translateX(105%);
-  transition:transform .4s cubic-bezier(.2,.8,.2,1);
-}
-
-.cart-panel.active {
-  transform:translateX(0);
-}
-
-.cart-header {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding-bottom:22px;
-  border-bottom:1px solid #333;
-}
-
-.cart-header h2 {
-  font-family:'Playfair Display',serif;
-  font-weight:400;
-  font-size:27px;
-}
-
-.close-cart {
-  border:0;
-  background:none;
-  color:white;
-  font-size:28px;
-}
-
-.cart-item {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
-  padding:20px 0;
-  border-bottom:1px solid #292929;
-}
-
-.cart-item h4 {
-  font-size:13px;
-  margin-bottom:7px;
-}
-
-.cart-item p {
-  color:var(--gold);
-  font-size:12px;
-}
-
-.quantity {
-  display:flex;
-  align-items:center;
-  gap:10px;
-}
-
-.quantity button,
-.remove-button {
-  background:none;
-  color:white;
-  border:1px solid #555;
-  padding:5px 9px;
-}
-
-.remove-button {
-  color:#d77;
-  margin-top:8px;
-  font-size:10px;
-}
-
-.total {
-  display:flex;
-  justify-content:space-between;
-  padding:25px 0;
-  font-size:16px;
-}
-
-.total strong {
-  color:var(--gold);
-}
-
-.checkout-form {
-  border-top:1px solid #333;
-  padding-top:25px;
-}
-
-.checkout-form h3 {
-  font-family:'Playfair Display',serif;
-  font-size:23px;
-  font-weight:400;
-  margin-bottom:20px;
-}
-
-.checkout-form label {
-  display:block;
-  color:#bbb;
-  font-size:11px;
-  margin-bottom:8px;
-}
-
-.checkout-form input,
-.checkout-form textarea {
-  width:100%;
-  background:#1c1c1c;
-  border:1px solid #383838;
-  color:white;
-  padding:13px;
-  margin-bottom:17px;
-  outline:none;
-  border-radius:0;
-}
-
-.checkout-form input:focus,
-.checkout-form textarea:focus {
-  border-color:var(--gold);
-}
-
-.checkout-form textarea {
-  min-height:75px;
-  resize:vertical;
-}
-
-.whatsapp-button {
-  width:100%;
-  background:var(--green);
-  color:white;
-  border:0;
-  padding:16px;
-  font-size:11px;
-  font-weight:600;
-  letter-spacing:1px;
-  transition:.3s;
-}
-
-.whatsapp-button:hover {
-  background:#168c48;
-}
-
-.whatsapp-button:disabled {
-  opacity:.5;
-  cursor:wait;
-}
-
-.empty-cart {
-  text-align:center;
-  color:#888;
-  padding:40px 0;
-  font-size:13px;
-}
-
-/* TOAST */
-
-.toast {
-  position:fixed;
-  left:50%;
-  bottom:25px;
-  z-index:1000;
-  transform:translate(-50%,20px);
-  opacity:0;
-  visibility:hidden;
-  background:#171717;
-  border:1px solid var(--gold);
-  color:white;
-  padding:14px 22px;
-  font-size:12px;
-  transition:.3s;
-  text-align:center;
-}
-
-.toast.show {
-  opacity:1;
-  visibility:visible;
-  transform:translate(-50%,0);
-}
-
-/* REVEAL */
-
-.reveal {
-  opacity:0;
-  transform:translateY(30px);
-  transition:.8s;
-}
-
-.reveal.visible {
-  opacity:1;
-  transform:translateY(0);
-}
-
-/* RESPONSIVE */
+/* =========================
+   MOBILE
+========================= */
 
 @media(max-width:850px) {
-  header {
-    padding:0 5%;
-    height:72px;
-  }
 
-  nav {
-    display:none;
-  }
+    header {
+        padding: 0 5%;
+    }
 
-  .logo {
-    font-size:23px;
-  }
+    nav {
+        gap: 12px;
+    }
 
-  .hero {
-    min-height:580px;
-    padding:60px 7%;
-    background-position:60% center;
-  }
+    nav button {
+        font-size: 8px;
+    }
 
-  .products {
-    grid-template-columns:repeat(2,1fr);
-  }
+    .hero {
+        padding: 55px 6%;
+    }
 
-  .product-modal {
-    grid-template-columns:1fr;
-    max-width:480px;
-  }
-
-  .modal-image img {
-    height:260px;
-    min-height:260px;
-  }
-
-  .modal-info {
-    padding:25px;
-  }
-
-  .trust-grid {
-    grid-template-columns:1fr;
-    gap:15px;
-  }
-
-  footer {
-    flex-direction:column;
-    text-align:center;
-  }
+    .product-image {
+        height: 270px;
+    }
 }
 
-@media(max-width:560px) {
-  .hero {
-    min-height:550px;
-  }
+@media(max-width:700px) {
 
-  .hero h1 {
-    font-size:57px;
-  }
+    header {
+        height: 75px;
+    }
 
-  .section {
-    padding:75px 6%;
-  }
+    .menu-toggle {
+        display: block;
+        order: 3;
+    }
 
-  .section-heading h2 {
-    font-size:35px;
-  }
+    nav {
+        display: none;
+        position: absolute;
+        top: 75px;
+        left: 0;
+        right: 0;
+        background: var(--bg);
+        padding: 25px 7%;
+        flex-direction: column;
+        gap: 25px;
+        border-bottom: 1px solid var(--line);
+    }
 
-  .products {
-    grid-template-columns:1fr;
-    max-width:430px;
-    margin:auto;
-  }
+    nav.open {
+        display: flex;
+    }
 
-  .product-image img {
-    height:310px;
-  }
+    nav button {
+        text-align: left;
+        font-size: 11px;
+    }
 
-  .catalog-tools {
-    flex-direction:column;
-  }
+    .header-tools {
+        margin-left: auto;
+        margin-right: 15px;
+    }
 
-  .search-box,
-  .catalog-tools select {
-    width:100%;
-    max-width:none;
-  }
+    .logo {
+        font-size: 22px;
+    }
 
-  .philosophy {
-    padding:80px 8%;
-  }
+    .hero {
+        grid-template-columns: 1fr;
+        padding: 60px 7%;
+        gap: 35px;
+    }
+
+    .hero h1 {
+        font-size: 58px;
+    }
+
+    .hero-image {
+        height: 350px;
+    }
+
+    .section {
+        padding: 65px 7%;
+    }
+
+    .section-heading {
+        flex-direction: column;
+        align-items: start;
+        gap: 20px;
+    }
+
+    .section-heading h2 {
+        font-size: 40px;
+    }
+
+    .product-grid,
+    .journal-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .product-image {
+        height: 370px;
+    }
+
+    .editorial {
+        grid-template-columns: 1fr;
+    }
+
+    .editorial img {
+        height: 330px;
+    }
+
+    .editorial-content {
+        padding: 55px 8%;
+    }
+
+    .about-layout,
+    .contact-layout,
+    .product-detail {
+        grid-template-columns: 1fr;
+        padding: 60px 7%;
+        gap: 35px;
+    }
+
+    .about-layout img {
+        height: 370px;
+    }
+
+    .product-detail img {
+        height: 400px;
+    }
+
+    .page-heading {
+        padding: 70px 7%;
+    }
+
+    .collection-tools {
+        flex-direction: column;
+    }
+
+    footer {
+        flex-direction: column;
+        text-align: center;
+    }
 }
 
-@media(prefers-reduced-motion:reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration:.01ms!important;
-    transition-duration:.01ms!important;
-    scroll-behavior:auto!important;
-  }
-}
 </style>
+
 </head>
 
 <body>
 
-<div class="preloader" id="preloader">
-  <div class="preloader-logo">CHRONEX.</div>
-  <div class="loader-line"></div>
+<div class="announcement" data-fr="L'UNIVERS CHRONEX — TIME IS YOURS" data-en="THE CHRONEX WORLD — TIME IS YOURS">
+L'UNIVERS CHRONEX — TIME IS YOURS
 </div>
 
 <header>
-  <a href="#accueil" class="logo">CHRONEX.</a>
 
-  <nav>
-    <a href="#accueil">ACCUEIL</a>
-    <a href="#collection">COLLECTION</a>
-    <a href="#histoire">NOTRE UNIVERS</a>
-  </nav>
+    <a href="#" class="logo" onclick="showPage('home');return false;">
+        CHRON<span>EX</span>
+        <small>TIME IS YOURS</small>
+    </a>
 
-  <div class="header-actions">
-    <button class="cart-button" onclick="openCart()">
-      PANIER (<span id="cart-count">0</span>)
-    </button>
-  </div>
+    <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+
+    <nav id="navigation">
+
+        <button class="active" data-page="home" onclick="showPage('home')" data-fr="Accueil" data-en="Home">Accueil</button>
+
+        <button data-page="collection" onclick="showPage('collection')" data-fr="Collection" data-en="Collection">Collection</button>
+
+        <button data-page="journal" onclick="showPage('journal')" data-fr="Journal" data-en="Journal">Journal</button>
+
+        <button data-page="about" onclick="showPage('about')" data-fr="Notre univers" data-en="Our world">Notre univers</button>
+
+        <button data-page="contact" onclick="showPage('contact')" data-fr="Contact" data-en="Contact">Contact</button>
+
+    </nav>
+
+    <div class="header-tools">
+
+        <button class="tool-btn" id="languageButton" onclick="toggleLanguage()">EN</button>
+
+        <button class="tool-btn" onclick="toggleTheme()" id="themeButton">☼</button>
+
+    </div>
+
 </header>
 
-<section class="hero" id="accueil">
-  <div class="hero-content">
-    <div class="small-title">L'ÉLÉGANCE DU TEMPS</div>
 
-    <h1>TIME IS <span>YOURS.</span></h1>
+<!-- =========================
+     PAGE ACCUEIL
+========================= -->
 
-    <p>
-      Découvrez une collection de montres pensée pour ceux qui savent
-      que le style ne se mesure pas au temps, mais à l'instant.
-    </p>
+<main>
 
-    <a href="#collection" class="gold-button">
-      DÉCOUVRIR LA COLLECTION
-    </a>
-  </div>
-</section>
+<section class="page active" id="home">
 
-<section class="section" id="collection">
+    <div class="hero">
 
-  <div class="section-heading reveal">
-    <span>LA SÉLECTION CHRONEX</span>
-    <h2>Notre collection</h2>
-  </div>
+        <div>
 
-  <div class="catalog-tools reveal">
+            <div class="eyebrow" data-fr="L'ART DU TEMPS, AU QUOTIDIEN" data-en="THE ART OF TIME, EVERY DAY">
+                L'ART DU TEMPS, AU QUOTIDIEN
+            </div>
 
-    <div class="search-box">
-      <input
-        type="search"
-        id="search-input"
-        placeholder="Rechercher une montre ou une marque..."
-        aria-label="Rechercher un produit"
-      >
+            <h1 data-fr="Le temps<br><em>a du caractère.</em>" data-en="Time<br><em>has character.</em>">
+                Le temps<br><em>a du caractère.</em>
+            </h1>
+
+            <p data-fr="Découvrez une sélection de montres pensées pour accompagner chaque instant, du plus discret au plus remarquable."
+               data-en="Discover a curated selection of watches designed to accompany every moment, from understated to remarkable.">
+
+                Découvrez une sélection de montres pensées pour accompagner chaque instant, du plus discret au plus remarquable.
+
+            </p>
+
+            <button class="button" onclick="showPage('collection')">
+
+                <span data-fr="Découvrir la collection" data-en="Discover the collection">
+                    Découvrir la collection
+                </span>
+
+                ↗
+
+            </button>
+
+        </div>
+
+        <div class="hero-image">
+
+            <img src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=1200&q=90" alt="Montre élégante">
+
+        </div>
+
     </div>
 
-    <select id="sort-select" aria-label="Trier les produits">
-      <option value="default">Trier par défaut</option>
-      <option value="price-asc">Prix croissant</option>
-      <option value="price-desc">Prix décroissant</option>
-      <option value="name">Nom A à Z</option>
-    </select>
 
-    <select id="availability-select" aria-label="Disponibilité">
-      <option value="all">Toutes les montres</option>
-      <option value="available">Disponibles</option>
-      <option value="unavailable">Rupture de stock</option>
-    </select>
+    <div class="intro-strip">
 
-  </div>
+        <div class="eyebrow">CHRONEX / PHILOSOPHY</div>
 
-  <div class="products" id="products-list">
-    <div class="no-results">Chargement de la collection...</div>
-  </div>
+        <p data-fr="Une montre ne donne pas seulement l'heure. Elle raconte quelque chose de vous."
+           data-en="A watch does more than tell time. It tells something about you.">
+
+            Une montre ne donne pas seulement l'heure. Elle raconte quelque chose de vous.
+
+        </p>
+
+    </div>
+
+
+    <section class="section">
+
+        <div class="section-heading">
+
+            <div>
+
+                <div class="eyebrow">CHRONEX SELECTION</div>
+
+                <h2 data-fr="À découvrir" data-en="Featured pieces">À découvrir</h2>
+
+            </div>
+
+            <button class="text-link" onclick="showPage('collection')" data-fr="Voir toute la collection ↗" data-en="View collection ↗">
+                Voir toute la collection ↗
+            </button>
+
+        </div>
+
+        <div class="product-grid" id="homeProducts"></div>
+
+    </section>
+
+
+    <section class="editorial">
+
+        <img src="https://images.unsplash.com/photo-1508057198894-247b23fe5ade?auto=format&fit=crop&w=1200&q=85" alt="Univers horloger">
+
+        <div class="editorial-content">
+
+            <div class="eyebrow">THE CHRONEX WORLD</div>
+
+            <h2 data-fr="Le style est<br><em>dans le détail.</em>" data-en="Style lives<br><em>in the details.</em>">
+                Le style est<br><em>dans le détail.</em>
+            </h2>
+
+            <p data-fr="Des lignes affirmées, des détails soignés et une approche contemporaine de l'accessoire horloger."
+               data-en="Confident lines, thoughtful details and a contemporary approach to watch accessories.">
+
+                Des lignes affirmées, des détails soignés et une approche contemporaine de l'accessoire horloger.
+
+            </p>
+
+            <button class="text-link" onclick="showPage('about')" data-fr="Découvrir notre univers ↗" data-en="Discover our world ↗">
+                Découvrir notre univers ↗
+            </button>
+
+        </div>
+
+    </section>
 
 </section>
 
-<section class="trust-section reveal">
 
-  <div class="trust-grid">
+<!-- =========================
+     PAGE COLLECTION
+========================= -->
 
-    <div class="trust-item">
-      <div class="trust-icon">✧</div>
-      <h3>Une sélection soignée</h3>
-      <p>Découvrez les pièces proposées dans notre collection.</p>
+<section class="page" id="collection">
+
+    <div class="page-heading">
+
+        <div class="eyebrow">CHRONEX / COLLECTION</div>
+
+        <h1 data-fr="La collection" data-en="The collection">La collection</h1>
+
+        <p data-fr="Des pièces choisies pour leur allure, leur présence et leur personnalité."
+           data-en="Pieces selected for their look, presence and personality.">
+
+            Des pièces choisies pour leur allure, leur présence et leur personnalité.
+
+        </p>
+
     </div>
 
-    <div class="trust-item">
-      <div class="trust-icon">⌖</div>
-      <h3>Service client</h3>
-      <p>Notre équipe est disponible pour répondre à vos questions.</p>
-    </div>
+    <section class="section">
 
-    <div class="trust-item">
-      <div class="trust-icon">◷</div>
-      <h3>Suivi personnalisé</h3>
-      <p>Contactez-nous pour obtenir des informations sur votre commande.</p>
-    </div>
+        <div class="collection-tools">
 
-  </div>
+            <input type="search" id="searchInput" placeholder="Rechercher une montre..." oninput="renderProducts()">
+
+        </div>
+
+        <div class="product-grid" id="collectionProducts"></div>
+
+    </section>
 
 </section>
 
-<section class="philosophy reveal" id="histoire">
-  <div class="small-title">L'ESPRIT CHRONEX</div>
 
-  <h2>
-    Plus qu'une montre.<br>
-    <span>Une signature.</span>
-  </h2>
+<!-- =========================
+     PAGE PRODUIT
+========================= -->
 
-  <p>
-    Le temps est la seule richesse que nous possédons tous.
-    Chez CHRONEX, nous croyons que chaque instant mérite d'être
-    vécu avec élégance. Affirmez votre style, imposez votre présence
-    et faites de chaque seconde une signature.
-  </p>
+<section class="page" id="product">
+
+    <div class="product-detail">
+
+        <img id="detailImage" src="" alt="Montre">
+
+        <div>
+
+            <div class="eyebrow">CHRONEX / PRODUCT DETAILS</div>
+
+            <h1 id="detailName">CLASSIC 01</h1>
+
+            <p id="detailDescription"></p>
+
+            <div class="price" id="detailPrice"></div>
+
+            <p data-fr="Contactez notre équipe pour confirmer la disponibilité et les caractéristiques du modèle."
+               data-en="Contact our team to confirm availability and model specifications.">
+
+                Contactez notre équipe pour confirmer la disponibilité et les caractéristiques du modèle.
+
+            </p>
+
+            <button class="button" onclick="orderProduct()" data-fr="Commander sur WhatsApp ↗" data-en="Order on WhatsApp ↗">
+                Commander sur WhatsApp ↗
+            </button>
+
+            <br><br>
+
+            <button class="text-link" onclick="showPage('collection')" data-fr="← Retour à la collection" data-en="← Back to collection">
+                ← Retour à la collection
+            </button>
+
+        </div>
+
+    </div>
+
 </section>
+
+
+<!-- =========================
+     PAGE JOURNAL
+========================= -->
+
+<section class="page" id="journal">
+
+    <div class="page-heading">
+
+        <div class="eyebrow">CHRONEX / STORIES</div>
+
+        <h1 data-fr="Le journal" data-en="The journal">Le journal</h1>
+
+        <p data-fr="Culture horlogère, inspirations et détails qui font la différence."
+           data-en="Watch culture, inspiration and details that make a difference.">
+
+            Culture horlogère, inspirations et détails qui font la différence.
+
+        </p>
+
+    </div>
+
+    <section class="section">
+
+        <div class="journal-grid">
+
+            <article class="journal-card">
+
+                <img src="https://images.unsplash.com/photo-1434056886845-dac89ffe9b56?auto=format&fit=crop&w=900&q=85">
+
+                <div class="journal-content">
+
+                    <div class="eyebrow">STYLE / 01</div>
+
+                    <h2 data-fr="Choisir une montre qui vous ressemble" data-en="Choosing a watch that feels like you">
+                        Choisir une montre qui vous ressemble
+                    </h2>
+
+                    <p data-fr="La bonne montre accompagne votre quotidien et souligne votre style."
+                       data-en="The right watch fits your everyday life and complements your style.">
+
+                        La bonne montre accompagne votre quotidien et souligne votre style.
+
+                    </p>
+
+                </div>
+
+            </article>
+
+
+            <article class="journal-card">
+
+                <img src="https://images.unsplash.com/photo-1451859757691-fb2d7c5b5b20?auto=format&fit=crop&w=900&q=85">
+
+                <div class="journal-content">
+
+                    <div class="eyebrow">DETAILS / 02</div>
+
+                    <h2 data-fr="L'importance des détails" data-en="The importance of details">
+                        L'importance des détails
+                    </h2>
+
+                    <p data-fr="Bracelet, cadran, proportions : chaque détail compte."
+                       data-en="Strap, dial, proportions: every detail matters.">
+
+                        Bracelet, cadran, proportions : chaque détail compte.
+
+                    </p>
+
+                </div>
+
+            </article>
+
+
+            <article class="journal-card">
+
+                <img src="https://images.unsplash.com/photo-1509941943102-10c232535736?auto=format&fit=crop&w=900&q=85">
+
+                <div class="journal-content">
+
+                    <div class="eyebrow">GUIDE / 03</div>
+
+                    <h2 data-fr="Entretenir sa montre" data-en="Caring for your watch">
+                        Entretenir sa montre
+                    </h2>
+
+                    <p data-fr="Quelques gestes simples aident à préserver votre accessoire."
+                       data-en="A few simple habits help preserve your accessory.">
+
+                        Quelques gestes simples aident à préserver votre accessoire.
+
+                    </p>
+
+                </div>
+
+            </article>
+
+        </div>
+
+    </section>
+
+</section>
+
+
+<!-- =========================
+     PAGE ABOUT
+========================= -->
+
+<section class="page" id="about">
+
+    <div class="page-heading">
+
+        <div class="eyebrow">CHRONEX / OUR WORLD</div>
+
+        <h1 data-fr="Notre univers" data-en="Our world">Notre univers</h1>
+
+        <p data-fr="Une vision contemporaine de l'élégance horlogère."
+           data-en="A contemporary vision of watch elegance.">
+
+            Une vision contemporaine de l'élégance horlogère.
+
+        </p>
+
+    </div>
+
+    <div class="about-layout">
+
+        <img src="https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?auto=format&fit=crop&w=1200&q=85" alt="Montre">
+
+        <div class="about-content">
+
+            <div class="eyebrow">OUR PHILOSOPHY</div>
+
+            <h2 data-fr="Le temps est personnel." data-en="Time is personal.">
+                Le temps est personnel.
+            </h2>
+
+            <p data-fr="CHRONEX est un univers dédié aux montres et aux accessoires qui donnent du caractère à votre style."
+               data-en="CHRONEX is a world dedicated to watches and accessories that bring character to your style.">
+
+                CHRONEX est un univers dédié aux montres et aux accessoires qui donnent du caractère à votre style.
+
+            </p>
+
+            <p data-fr="Notre approche est simple : mettre en avant des pièces au design affirmé, présenter leurs détails avec clarté et rendre le choix agréable."
+               data-en="Our approach is simple: showcase distinctive designs, present their details clearly and make choosing enjoyable.">
+
+                Notre approche est simple : mettre en avant des pièces au design affirmé, présenter leurs détails avec clarté et rendre le choix agréable.
+
+            </p>
+
+            <p data-fr="Parce que le style ne se mesure pas en secondes. Il se remarque dans chaque détail."
+               data-en="Because style is not measured in seconds. It is noticed in every detail.">
+
+                Parce que le style ne se mesure pas en secondes. Il se remarque dans chaque détail.
+
+            </p>
+
+            <button class="button" onclick="showPage('collection')" data-fr="Explorer la collection ↗" data-en="Explore the collection ↗">
+                Explorer la collection ↗
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     PAGE CONTACT
+========================= -->
+
+<section class="page" id="contact">
+
+    <div class="page-heading">
+
+        <div class="eyebrow">CHRONEX / CONTACT</div>
+
+        <h1 data-fr="Parlons de votre prochaine montre."
+            data-en="Let's talk about your next watch.">
+
+            Parlons de votre prochaine montre.
+
+        </h1>
+
+        <p data-fr="Une question sur un modèle ou une commande ? Écrivez-nous."
+           data-en="Have a question about a model or an order? Get in touch.">
+
+            Une question sur un modèle ou une commande ? Écrivez-nous.
+
+        </p>
+
+    </div>
+
+    <div class="contact-layout">
+
+        <div>
+
+            <div class="eyebrow">DIRECT CONTACT</div>
+
+            <h2 data-fr="Nous sommes là pour vous aider."
+                data-en="We're here to help.">
+
+                Nous sommes là pour vous aider.
+
+            </h2>
+
+            <p data-fr="Pour connaître la disponibilité, les prix et les modalités de livraison, contactez notre équipe."
+               data-en="For availability, pricing and delivery information, contact our team.">
+
+                Pour connaître la disponibilité, les prix et les modalités de livraison, contactez notre équipe.
+
+            </p>
+
+            <a class="button" href="https://wa.me/237640567293" target="_blank">
+                WhatsApp ↗
+            </a>
+
+        </div>
+
+
+        <form class="contact-form" id="contactForm">
+
+            <label>
+
+                <span data-fr="Votre nom" data-en="Your name">Votre nom</span>
+
+                <input type="text" name="name" required>
+
+            </label>
+
+            <label>
+
+                <span data-fr="Votre e-mail" data-en="Your email">Votre e-mail</span>
+
+                <input type="email" name="email" required>
+
+            </label>
+
+            <label>
+
+                <span data-fr="Votre message" data-en="Your message">Votre message</span>
+
+                <textarea name="message" rows="6" required></textarea>
+
+            </label>
+
+            <button class="button" type="submit" data-fr="Envoyer le message ↗" data-en="Send message ↗">
+                Envoyer le message ↗
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+</main>
+
+
+<!-- =========================
+     FOOTER
+========================= -->
 
 <footer>
-  <a href="#accueil" class="logo">CHRONEX.</a>
-  <p>TIME IS YOURS. — © 2026 CHRONEX</p>
-  <p>Élégance. Précision. Identité.</p>
+
+    <a href="#" class="logo" onclick="showPage('home');return false;">
+        CHRON<span>EX</span>
+        <small>TIME IS YOURS</small>
+    </a>
+
+    <p data-fr="L'élégance à chaque seconde."
+       data-en="Elegance in every second.">
+
+        L'élégance à chaque seconde.
+
+    </p>
+
+    <small>© 2026 CHRONEX — ALL RIGHTS RESERVED.</small>
+
 </footer>
 
-<!-- FICHE PRODUIT -->
-
-<div class="modal-overlay" id="product-modal" onclick="closeProductModal(event)">
-  <div class="product-modal" onclick="event.stopPropagation()">
-
-    <button class="modal-close" onclick="closeProductModal()">×</button>
-
-    <div class="modal-image">
-      <img id="modal-image" src="" alt="Montre CHRONEX">
-    </div>
-
-    <div class="modal-info">
-      <div class="small-title">COLLECTION CHRONEX</div>
-
-      <h2 id="modal-name"></h2>
-
-      <p id="modal-description"></p>
-
-      <div class="modal-price" id="modal-price"></div>
-
-      <p id="modal-stock"></p>
-
-      <button class="modal-add" id="modal-add-button">
-        AJOUTER AU PANIER
-      </button>
-    </div>
-
-  </div>
-</div>
-
-<!-- PANIER -->
-
-<div class="overlay" id="overlay" onclick="closeCart()"></div>
-
-<aside class="cart-panel" id="cart-panel">
-
-  <div class="cart-header">
-    <h2>Votre panier</h2>
-    <button class="close-cart" onclick="closeCart()">×</button>
-  </div>
-
-  <div id="cart-items"></div>
-
-  <div class="total">
-    <span>Total</span>
-    <strong id="cart-total">0 FCFA</strong>
-  </div>
-
-  <form class="checkout-form" id="checkout-form">
-
-    <h3>Informations de livraison</h3>
-
-    <label for="customer-name">Votre nom complet</label>
-    <input
-      type="text"
-      id="customer-name"
-      placeholder="Ex : Jean Dupont"
-      autocomplete="name"
-      maxlength="100"
-      required
-    >
-
-    <label for="customer-phone">Votre numéro WhatsApp</label>
-    <input
-      type="tel"
-      id="customer-phone"
-      placeholder="Ex : 6XXXXXXXX"
-      autocomplete="tel"
-      maxlength="25"
-      required
-    >
-
-    <label for="customer-address">Adresse de livraison</label>
-    <textarea
-      id="customer-address"
-      placeholder="Votre quartier, ville, lieu de livraison..."
-      maxlength="500"
-      required
-    ></textarea>
-
-    <label for="customer-note">Informations supplémentaires</label>
-    <textarea
-      id="customer-note"
-      placeholder="Indications facultatives..."
-      maxlength="500"
-    ></textarea>
-
-    <button type="submit" class="whatsapp-button" id="checkout-button">
-      COMMANDER SUR WHATSAPP
-    </button>
-
-  </form>
-
-</aside>
-
-<div class="toast" id="toast"></div>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
-"use strict";
 
-/* CONFIGURATION */
+/* =========================
+   CONFIGURATION
+========================= */
 
-const SUPABASE_URL = "https://gnctjbrlferfltwahivd.supabase.co";
-const SUPABASE_KEY = "sb_publishable_QgGrW7Kn8GYEddO67p_tOQ_qv9EmitL";
 const WHATSAPP_NUMBER = "237640567293";
 
-const db = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
+let currentLanguage = localStorage.getItem("chronex-language") || "fr";
 
-const CART_STORAGE_KEY = "chronex_cart_v2";
+let currentTheme = localStorage.getItem("chronex-theme") || "dark";
 
-let products = [];
-let cart = [];
-let currentProduct = null;
-let checkoutInProgress = false;
+let selectedProduct = null;
 
-const fallbackImage =
-  "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=85";
 
-/* OUTILS */
+/* =========================
+   PRODUCTS
+========================= */
 
-function formatPrice(value) {
-  return new Intl.NumberFormat("fr-FR").format(
-    Number(value) || 0
-  ) + " FCFA";
-}
+const products = [
 
-function safeNumber(value) {
-  const number = Number(value);
-  return Number.isFinite(number) ? number : 0;
-}
+    {
+        id: "01",
+        name: "CLASSIC 01",
+        description: "L'élégance essentielle. Une silhouette intemporelle pensée pour accompagner votre quotidien.",
+        englishDescription: "Essential elegance. A timeless silhouette designed to accompany your everyday life.",
+        price: "85 €",
+        image: "https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=1000&q=85",
+        tag: "NEW ARRIVAL"
+    },
 
-/* LOADER */
+    {
+        id: "02",
+        name: "URBAN 02",
+        description: "Le style en mouvement. Une pièce contemporaine au caractère affirmé.",
+        englishDescription: "Style in motion. A contemporary piece with a distinctive character.",
+        price: "110 €",
+        image: "https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=1000&q=85",
+        tag: "CHRONEX EDITION"
+    },
 
-window.addEventListener("load", () => {
-  setTimeout(() => {
-    document.getElementById("preloader").classList.add("hide");
-  }, 400);
-});
+    {
+        id: "03",
+        name: "MINIMAL 03",
+        description: "La beauté de la simplicité. Des lignes épurées et une esthétique minimaliste.",
+        englishDescription: "The beauty of simplicity. Clean lines and a minimalist aesthetic.",
+        price: "95 €",
+        image: "https://images.unsplash.com/photo-1509592149237-bc44977d96e8?auto=format&fit=crop&w=1000&q=85",
+        tag: "ESSENTIAL"
+    },
 
-/* TOAST */
+    {
+        id: "04",
+        name: "PREMIUM 04",
+        description: "Une présence remarquable et un design élégant.",
+        englishDescription: "A remarkable presence and elegant design.",
+        price: "125 €",
+        image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1000&q=85",
+        tag: "PREMIUM"
+    },
 
-let toastTimer;
+    {
+        id: "05",
+        name: "HERITAGE 05",
+        description: "Une inspiration classique revisitée avec une touche contemporaine.",
+        englishDescription: "Classic inspiration reimagined with a contemporary touch.",
+        price: "145 €",
+        image: "https://images.unsplash.com/photo-1547996160-81dfa63595aa?auto=format&fit=crop&w=1000&q=85",
+        tag: "LIMITED STYLE"
+    },
 
-function showToast(message) {
-  const toast = document.getElementById("toast");
-
-  toast.textContent = message;
-  toast.classList.add("show");
-
-  clearTimeout(toastTimer);
-
-  toastTimer = setTimeout(() => {
-    toast.classList.remove("show");
-  }, 2600);
-}
-
-/* ANIMATIONS */
-
-const observer = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add("visible");
-      observer.unobserve(entry.target);
+    {
+        id: "06",
+        name: "SIGNATURE 06",
+        description: "Une pièce au caractère unique pour affirmer votre personnalité.",
+        englishDescription: "A distinctive piece to express your personality.",
+        price: "160 €",
+        image: "https://images.unsplash.com/photo-1614164185128-e4ec99c436d7?auto=format&fit=crop&w=1000&q=85",
+        tag: "SIGNATURE"
     }
-  });
-}, { threshold:0.12 });
 
-document.querySelectorAll(".reveal").forEach(element => {
-  observer.observe(element);
-});
+];
 
-/* STOCKAGE PANIER */
 
-function saveCart() {
-  try {
-    localStorage.setItem(
-      CART_STORAGE_KEY,
-      JSON.stringify(cart)
+/* =========================
+   NAVIGATION
+========================= */
+
+function showPage(pageId) {
+
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+
+    const target = document.getElementById(pageId);
+
+    if (target) {
+        target.classList.add("active");
+    }
+
+    document.querySelectorAll("nav button").forEach(button => {
+        button.classList.toggle(
+            "active",
+            button.dataset.page === pageId
+        );
+    });
+
+    document.getElementById("navigation").classList.remove("open");
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+    if (pageId === "collection") {
+        renderProducts();
+    }
+
+}
+
+
+/* =========================
+   MOBILE MENU
+========================= */
+
+function toggleMenu() {
+
+    document.getElementById("navigation").classList.toggle("open");
+
+}
+
+
+/* =========================
+   LANGUAGE
+========================= */
+
+function applyLanguage() {
+
+    document.documentElement.lang = currentLanguage;
+
+    document.querySelectorAll("[data-fr]").forEach(element => {
+
+        const translation = element.getAttribute(
+            "data-" + currentLanguage
+        );
+
+        if (translation !== null) {
+            element.innerHTML = translation;
+        }
+
+    });
+
+    document.getElementById("languageButton").textContent =
+        currentLanguage === "fr" ? "EN" : "FR";
+
+    document.getElementById("searchInput")?.setAttribute(
+        "placeholder",
+        currentLanguage === "fr"
+        ? "Rechercher une montre..."
+        : "Search for a watch..."
     );
-  } catch(error) {
-    console.warn("Panier non sauvegardé :", error);
-  }
+
+    localStorage.setItem("chronex-language", currentLanguage);
+
+    renderProducts();
+
 }
 
-function restoreCart() {
-  try {
-    const saved = JSON.parse(
-      localStorage.getItem(CART_STORAGE_KEY) || "[]"
+
+function toggleLanguage() {
+
+    currentLanguage = currentLanguage === "fr" ? "en" : "fr";
+
+    applyLanguage();
+
+    if (selectedProduct) {
+        openProduct(selectedProduct.id);
+    }
+
+}
+
+
+/* =========================
+   THEME
+========================= */
+
+function applyTheme() {
+
+    document.body.classList.toggle(
+        "light",
+        currentTheme === "light"
     );
 
-    if (!Array.isArray(saved)) return;
+    document.getElementById("themeButton").textContent =
+        currentTheme === "light" ? "☾" : "☼";
 
-    cart = saved.filter(item =>
-      item &&
-      item.id !== undefined &&
-      Number.isInteger(Number(item.quantity)) &&
-      Number(item.quantity) > 0
-    ).map(item => ({
-      id:item.id,
-      name:String(item.name || ""),
-      price:safeNumber(item.price),
-      stock:safeNumber(item.stock),
-      quantity:Number(item.quantity)
-    }));
+    localStorage.setItem("chronex-theme", currentTheme);
 
-  } catch(error) {
-    cart = [];
-  }
 }
 
-/* CHARGEMENT PRODUITS */
 
-async function loadProducts() {
+function toggleTheme() {
 
-  const container = document.getElementById("products-list");
+    currentTheme = currentTheme === "dark" ? "light" : "dark";
 
-  container.innerHTML =
-    '<div class="no-results">Chargement de la collection...</div>';
+    applyTheme();
 
-  const { data,error } = await db
-    .from("products")
-    .select("id,name,description,price,stock,image_url,active")
-    .eq("active",true)
-    .order("created_at",{ascending:false});
-
-  if (error) {
-    console.error(error);
-
-    container.innerHTML =
-      '<div class="no-results">Impossible de charger la collection. Vérifie les autorisations Supabase.</div>';
-
-    return;
-  }
-
-  products = data || [];
-
-  refreshCartStock();
-  renderProducts();
 }
 
-/* AFFICHAGE CATALOGUE */
+
+/* =========================
+   PRODUCT CARDS
+========================= */
+
+function createProductCard(product) {
+
+    return `
+
+        <article class="product-card" onclick="openProduct('${product.id}')">
+
+            <div class="product-image">
+
+                <img
+                    src="${product.image}"
+                    alt="${product.name}"
+                    loading="lazy"
+                >
+
+                <span class="product-tag">
+                    ${product.tag}
+                </span>
+
+            </div>
+
+            <div class="product-info">
+
+                <div>
+
+                    <h3>${product.name}</h3>
+
+                    <p>
+                        ${currentLanguage === "fr"
+                        ? "Découvrir le modèle"
+                        : "Discover this model"}
+                    </p>
+
+                </div>
+
+                <strong class="product-price">
+                    ${product.price}
+                </strong>
+
+            </div>
+
+        </article>
+
+    `;
+
+}
+
+
+/* =========================
+   RENDER PRODUCTS
+========================= */
 
 function renderProducts() {
 
-  const container = document.getElementById("products-list");
+    const home = document.getElementById("homeProducts");
 
-  const search = document
-    .getElementById("search-input")
-    .value
-    .trim()
-    .toLowerCase();
+    const collection = document.getElementById("collectionProducts");
 
-  const sort = document.getElementById("sort-select").value;
-  const availability = document.getElementById("availability-select").value;
+    if (home) {
 
-  let filtered = products.filter(product => {
+        home.innerHTML = products
+            .slice(0, 3)
+            .map(createProductCard)
+            .join("");
 
-    const text = (
-      (product.name || "") + " " +
-      (product.description || "")
-    ).toLowerCase();
-
-    if (!text.includes(search)) return false;
-
-    if (availability === "available" && Number(product.stock) <= 0) {
-      return false;
     }
 
-    if (availability === "unavailable" && Number(product.stock) > 0) {
-      return false;
+    if (collection) {
+
+        const search = document.getElementById("searchInput");
+
+        const query = search ? search.value.toLowerCase().trim() : "";
+
+        const filtered = products.filter(product => {
+
+            return product.name.toLowerCase().includes(query);
+
+        });
+
+        collection.innerHTML = filtered.length
+
+            ? filtered.map(createProductCard).join("")
+
+            : `<p>${currentLanguage === "fr"
+                ? "Aucune montre trouvée."
+                : "No watches found."}</p>`;
+
     }
 
-    return true;
-  });
-
-  if (sort === "price-asc") {
-    filtered.sort((a,b) => safeNumber(a.price) - safeNumber(b.price));
-  }
-
-  if (sort === "price-desc") {
-    filtered.sort((a,b) => safeNumber(b.price) - safeNumber(a.price));
-  }
-
-  if (sort === "name") {
-    filtered.sort((a,b) =>
-      String(a.name).localeCompare(String(b.name))
-    );
-  }
-
-  container.innerHTML = "";
-
-  if (!filtered.length) {
-    container.innerHTML =
-      '<div class="no-results">Aucune montre ne correspond à votre recherche.</div>';
-    return;
-  }
-
-  filtered.forEach((product,index) => {
-
-    const article = document.createElement("article");
-    article.className = "product reveal";
-
-    article.addEventListener("click",() => {
-      openProductModal(product.id);
-    });
-
-    const imageBox = document.createElement("div");
-    imageBox.className = "product-image";
-
-    const img = document.createElement("img");
-    img.src = product.image_url || fallbackImage;
-    img.alt = product.name || "Montre CHRONEX";
-    img.loading = "lazy";
-
-    img.onerror = () => {
-      img.onerror = null;
-      img.src = fallbackImage;
-    };
-
-    imageBox.appendChild(img);
-
-    const info = document.createElement("div");
-    info.className = "product-info";
-
-    const title = document.createElement("h3");
-    title.textContent = product.name || "Montre CHRONEX";
-
-    const description = document.createElement("p");
-    description.textContent =
-      product.description || "Une pièce de notre collection.";
-
-    const price = document.createElement("div");
-    price.className = "price";
-    price.textContent = formatPrice(product.price);
-
-    const stock = document.createElement("div");
-    stock.className = "stock-message";
-    stock.textContent = Number(product.stock) > 0
-      ? "Disponible"
-      : "Rupture de stock";
-
-    const button = document.createElement("button");
-    button.className = "add-button";
-
-    button.textContent = Number(product.stock) > 0
-      ? "AJOUTER AU PANIER"
-      : "INDISPONIBLE";
-
-    button.disabled = Number(product.stock) <= 0;
-
-    button.addEventListener("click",event => {
-      event.stopPropagation();
-      addToCart(product.id);
-    });
-
-    info.append(title,description,price,stock,button);
-    article.append(imageBox,info);
-    container.appendChild(article);
-
-    observer.observe(article);
-  });
 }
 
-/* RECHERCHE ET FILTRES */
 
-document.getElementById("search-input")
-  .addEventListener("input",renderProducts);
+/* =========================
+   PRODUCT DETAIL
+========================= */
 
-document.getElementById("sort-select")
-  .addEventListener("change",renderProducts);
+function openProduct(id) {
 
-document.getElementById("availability-select")
-  .addEventListener("change",renderProducts);
+    const product = products.find(item => item.id === id);
 
-/* FICHE PRODUIT */
+    if (!product) return;
 
-function openProductModal(id) {
+    selectedProduct = product;
 
-  const product = products.find(p =>
-    String(p.id) === String(id)
-  );
+    document.getElementById("detailImage").src = product.image;
 
-  if (!product) return;
+    document.getElementById("detailName").textContent = product.name;
 
-  currentProduct = product;
+    document.getElementById("detailDescription").textContent =
+        currentLanguage === "fr"
+        ? product.description
+        : product.englishDescription;
 
-  document.getElementById("modal-name").textContent =
-    product.name || "Montre CHRONEX";
+    document.getElementById("detailPrice").textContent = product.price;
 
-  document.getElementById("modal-description").textContent =
-    product.description || "Une pièce de notre collection.";
+    showPage("product");
 
-  document.getElementById("modal-price").textContent =
-    formatPrice(product.price);
-
-  document.getElementById("modal-stock").textContent =
-    Number(product.stock) > 0
-      ? "Disponible"
-      : "Actuellement indisponible";
-
-  const image = document.getElementById("modal-image");
-
-  image.src = product.image_url || fallbackImage;
-  image.alt = product.name || "Montre CHRONEX";
-
-  image.onerror = () => {
-    image.onerror = null;
-    image.src = fallbackImage;
-  };
-
-  const button = document.getElementById("modal-add-button");
-
-  button.disabled = Number(product.stock) <= 0;
-
-  button.textContent = Number(product.stock) > 0
-    ? "AJOUTER AU PANIER"
-    : "INDISPONIBLE";
-
-  button.onclick = () => {
-    addToCart(product.id);
-    closeProductModal();
-  };
-
-  document.getElementById("product-modal").classList.add("active");
-  document.body.classList.add("locked");
 }
 
-function closeProductModal(event) {
 
-  if (event && event.target !== document.getElementById("product-modal")) {
-    return;
-  }
+/* =========================
+   WHATSAPP ORDER
+========================= */
 
-  document.getElementById("product-modal").classList.remove("active");
-  document.body.classList.remove("locked");
+function orderProduct() {
+
+    if (!selectedProduct) return;
+
+    const message = currentLanguage === "fr"
+
+        ? `Bonjour CHRONEX, je souhaite avoir des informations et commander le modèle ${selectedProduct.name} au prix de ${selectedProduct.price}.`
+
+        : `Hello CHRONEX, I would like information and to order ${selectedProduct.name} at ${selectedProduct.price}.`;
+
+    const url =
+        "https://wa.me/" +
+        WHATSAPP_NUMBER +
+        "?text=" +
+        encodeURIComponent(message);
+
+    window.open(url, "_blank", "noopener");
+
 }
 
-/* PANIER */
 
-function addToCart(id) {
+/* =========================
+   CONTACT FORM
+========================= */
 
-  const product = products.find(p =>
-    String(p.id) === String(id)
-  );
+document.getElementById("contactForm").addEventListener("submit", function(event) {
 
-  if (!product) return;
+    event.preventDefault();
 
-  const existing = cart.find(item =>
-    String(item.id) === String(id)
-  );
+    const form = new FormData(this);
 
-  const quantity = existing ? existing.quantity : 0;
+    const name = form.get("name");
 
-  if (quantity >= Number(product.stock)) {
-    showToast("Stock disponible insuffisant.");
-    return;
-  }
+    const email = form.get("email");
 
-  if (existing) {
-    existing.quantity++;
-  } else {
-    cart.push({
-      id:product.id,
-      name:product.name,
-      price:safeNumber(product.price),
-      stock:safeNumber(product.stock),
-      quantity:1
-    });
-  }
+    const message = form.get("message");
 
-  saveCart();
-  updateCart();
-  openCart();
+    const text = `CHRONEX CONTACT
 
-  showToast("Article ajouté au panier.");
-}
+Nom / Name: ${name}
 
-function updateCart() {
+Email: ${email}
 
-  const container = document.getElementById("cart-items");
+Message:
+${message}`;
 
-  let total = 0;
-  let quantityTotal = 0;
+    const url =
+        "https://wa.me/" +
+        WHATSAPP_NUMBER +
+        "?text=" +
+        encodeURIComponent(text);
 
-  container.innerHTML = "";
-
-  if (!cart.length) {
-    container.innerHTML =
-      '<p class="empty-cart">Votre panier est vide.</p>';
-  }
-
-  cart.forEach(item => {
-
-    const subtotal = item.price * item.quantity;
-
-    total += subtotal;
-    quantityTotal += item.quantity;
-
-    const row = document.createElement("div");
-    row.className = "cart-item";
-
-    const details = document.createElement("div");
-
-    const name = document.createElement("h4");
-    name.textContent = item.name;
-
-    const price = document.createElement("p");
-    price.textContent = formatPrice(subtotal);
-
-    const remove = document.createElement("button");
-    remove.className = "remove-button";
-    remove.textContent = "Supprimer";
-
-    remove.onclick = () => removeItem(item.id);
-
-    details.append(name,price,remove);
-
-    const quantity = document.createElement("div");
-    quantity.className = "quantity";
-
-    const minus = document.createElement("button");
-    minus.textContent = "−";
-    minus.setAttribute("aria-label","Diminuer");
-
-    minus.onclick = () => changeQuantity(item.id,-1);
-
-    const number = document.createElement("span");
-    number.textContent = item.quantity;
-
-    const plus = document.createElement("button");
-    plus.textContent = "+";
-    plus.setAttribute("aria-label","Augmenter");
-
-    plus.onclick = () => changeQuantity(item.id,1);
-
-    quantity.append(minus,number,plus);
-    row.append(details,quantity);
-
-    container.appendChild(row);
-  });
-
-  document.getElementById("cart-count").textContent = quantityTotal;
-  document.getElementById("cart-total").textContent = formatPrice(total);
-}
-
-function changeQuantity(id,change) {
-
-  const item = cart.find(p =>
-    String(p.id) === String(id)
-  );
-
-  if (!item) return;
-
-  if (change > 0 && item.quantity >= item.stock) {
-    showToast("Stock disponible insuffisant.");
-    return;
-  }
-
-  item.quantity += change;
-
-  if (item.quantity <= 0) {
-    cart = cart.filter(p =>
-      String(p.id) !== String(id)
-    );
-  }
-
-  saveCart();
-  updateCart();
-}
-
-function removeItem(id) {
-
-  cart = cart.filter(p =>
-    String(p.id) !== String(id)
-  );
-
-  saveCart();
-  updateCart();
-
-  showToast("Article supprimé.");
-}
-
-/* MISE À JOUR STOCK */
-
-function refreshCartStock() {
-
-  cart = cart.filter(item => {
-
-    const product = products.find(p =>
-      String(p.id) === String(item.id)
-    );
-
-    if (!product || !product.active || Number(product.stock) <= 0) {
-      return false;
-    }
-
-    item.name = product.name;
-    item.price = safeNumber(product.price);
-    item.stock = safeNumber(product.stock);
-
-    if (item.quantity > item.stock) {
-      item.quantity = item.stock;
-    }
-
-    return true;
-  });
-
-  saveCart();
-  updateCart();
-}
-
-/* PANIER PANEL */
-
-function openCart() {
-
-  document.getElementById("cart-panel").classList.add("active");
-  document.getElementById("overlay").classList.add("active");
-
-  document.body.classList.add("locked");
-}
-
-function closeCart() {
-
-  document.getElementById("cart-panel").classList.remove("active");
-  document.getElementById("overlay").classList.remove("active");
-
-  document.body.classList.remove("locked");
-}
-
-document.addEventListener("keydown",event => {
-
-  if (event.key === "Escape") {
-    closeCart();
-    document.getElementById("product-modal").classList.remove("active");
-    document.body.classList.remove("locked");
-  }
+    window.open(url, "_blank", "noopener");
 
 });
 
-/* VALIDATION COMMANDE */
 
-document.getElementById("checkout-form")
-.addEventListener("submit",async function(event) {
+/* =========================
+   INITIALISATION
+========================= */
 
-  event.preventDefault();
+document.addEventListener("DOMContentLoaded", function() {
 
-  if (checkoutInProgress) return;
+    applyLanguage();
 
-  if (!cart.length) {
-    showToast("Votre panier est vide.");
-    return;
-  }
+    applyTheme();
 
-  const name = document.getElementById("customer-name").value.trim();
-  const phone = document.getElementById("customer-phone").value.trim();
-  const address = document.getElementById("customer-address").value.trim();
-  const note = document.getElementById("customer-note").value.trim();
-
-  if (!name || !phone || !address) {
-    showToast("Remplis les informations obligatoires.");
-    return;
-  }
-
-  if (phone.replace(/\D/g,"").length < 8) {
-    showToast("Vérifie ton numéro de téléphone.");
-    return;
-  }
-
-  if (!cart.length) return;
-
-  checkoutInProgress = true;
-
-  const button = document.getElementById("checkout-button");
-
-  button.disabled = true;
-  button.textContent = "VÉRIFICATION EN COURS...";
-
-  /*
-    Ouvre une fenêtre immédiatement pour éviter le blocage
-    des fenêtres WhatsApp par certains navigateurs.
-  */
-
-  const whatsappWindow = window.open("about:blank","_blank");
-
-  try {
-
-    const ids = cart.map(item => item.id);
-
-    const { data:latestProducts,error:productsError } = await db
-      .from("products")
-      .select("id,name,price,stock,active")
-      .in("id",ids);
-
-    if (productsError) {
-      throw new Error("Vérification impossible : " + productsError.message);
-    }
-
-    if (!latestProducts || latestProducts.length !== cart.length) {
-      throw new Error("Un produit n'est plus disponible.");
-    }
-
-    let total = 0;
-    const orderItems = [];
-
-    for (const item of cart) {
-
-      const current = latestProducts.find(p =>
-        String(p.id) === String(item.id)
-      );
-
-      if (!current || !current.active) {
-        throw new Error("Un produit n'est plus disponible.");
-      }
-
-      if (Number(current.stock) < item.quantity) {
-        throw new Error("Stock insuffisant pour : " + item.name);
-      }
-
-      const unitPrice = Number(current.price);
-
-      if (!Number.isFinite(unitPrice) || unitPrice < 0) {
-        throw new Error("Prix invalide pour : " + item.name);
-      }
-
-      total += unitPrice * item.quantity;
-
-      orderItems.push({
-        product_id:current.id,
-        product_name:current.name,
-        quantity:item.quantity,
-        unit_price:unitPrice
-      });
-    }
-
-    if (!window.crypto || !window.crypto.randomUUID) {
-      throw new Error("Navigateur incompatible. Utilise un navigateur récent en HTTPS.");
-    }
-
-    const orderId = window.crypto.randomUUID();
-
-    button.textContent = "ENREGISTREMENT DE LA COMMANDE...";
-
-    const { error:orderError } = await db
-      .from("orders")
-      .insert({
-        id:orderId,
-        customer_name:name,
-        phone:phone,
-        address:address,
-        note:note || null,
-        total:total,
-        status:"pending"
-      });
-
-    if (orderError) {
-      throw new Error(
-        "Impossible d'enregistrer la commande : " +
-        orderError.message
-      );
-    }
-
-    const itemsToInsert = orderItems.map(item => ({
-      ...item,
-      order_id:orderId
-    }));
-
-    const { error:itemsError } = await db
-      .from("order_items")
-      .insert(itemsToInsert);
-
-    if (itemsError) {
-
-      console.error(itemsError);
-
-      throw new Error(
-        "La commande a été créée mais les articles n'ont pas été enregistrés. Contacte CHRONEX avec le numéro : " +
-        orderId
-      );
-    }
-
-    let message = "Bonjour CHRONEX ! Je souhaite confirmer ma commande.\n\n";
-
-    message += "COMMANDE N° : " + orderId + "\n";
-    message += "-------------------------\n";
-    message += "CLIENT : " + name + "\n";
-    message += "TÉLÉPHONE : " + phone + "\n";
-    message += "ADRESSE : " + address + "\n\n";
-    message += "ARTICLES :\n";
-
-    orderItems.forEach(item => {
-
-      message += "\n- " + item.product_name;
-      message += " x " + item.quantity;
-      message += " = " +
-        formatPrice(item.unit_price * item.quantity) + "\n";
-
-    });
-
-    message += "\n-------------------------\n";
-    message += "TOTAL : " + formatPrice(total) + "\n";
-
-    if (note) {
-      message += "\nNOTE : " + note + "\n";
-    }
-
-    message += "\nMerci de confirmer ma commande.";
-
-    const whatsappURL =
-      "https://wa.me/" +
-      WHATSAPP_NUMBER +
-      "?text=" +
-      encodeURIComponent(message);
-
-    cart = [];
-    saveCart();
-    updateCart();
-
-    document.getElementById("checkout-form").reset();
-
-    closeCart();
-
-    showToast("Commande enregistrée.");
-
-    if (whatsappWindow && !whatsappWindow.closed) {
-      whatsappWindow.location.href = whatsappURL;
-    } else {
-      window.location.href = whatsappURL;
-    }
-
-  } catch(error) {
-
-    console.error("Erreur commande :",error);
-
-    if (whatsappWindow && !whatsappWindow.closed) {
-      whatsappWindow.close();
-    }
-
-    alert(error.message || "Une erreur est survenue.");
-
-  } finally {
-
-    checkoutInProgress = false;
-    button.disabled = false;
-    button.textContent = "COMMANDER SUR WHATSAPP";
-
-  }
+    renderProducts();
 
 });
-
-/* INITIALISATION */
-
-restoreCart();
-updateCart();
-loadProducts();
-
-/* SYNCHRONISATION AVEC ADMIN */
-
-db.channel("chronex-products")
-.on("postgres_changes",{
-  event:"*",
-  schema:"public",
-  table:"products"
-},() => {
-  loadProducts();
-})
-.subscribe();
 
 </script>
 
